@@ -1,5 +1,12 @@
 # html-validate changelog
 
+## 11.24.0 (2026-11-29)
+
+### Features
+
+- **api:** deprecate `Rule.report()` taking positional arguments, pass in object instead ([c421527](https://gitlab.com/html-validate/html-validate/commit/c421527ef206a8e361573c8d865d968634568678))
+- **rules:** `no-unknown-elements` ignores foreign elements ([a4585d8](https://gitlab.com/html-validate/html-validate/commit/a4585d89a550cfe9fca846eba057cf960af923aa))
+
 ## 11.23.0 (2026-11-26)
 
 ### Features

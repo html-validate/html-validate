@@ -55,5 +55,5 @@ Supports wildcard with `*` (e.g. `custom-*`) and regexp with `/../` (e.g. `custo
 
 ## Version history
 
-- %version% - Foreign elements are now ignored.
+- 11.24.0 - Foreign elements are now ignored.
 - 7.11.0 - Added support for `include` and `exclude`.
