@@ -90,6 +90,15 @@ export class DOMNode {
 	}
 
 	/**
+	 * Returns `true` if the cache has been enabled for this node.
+	 *
+	 * @internal
+	 */
+	public get cacheEnabled(): boolean {
+		return this.cache !== null;
+	}
+
+	/**
 	 * Fetch cached value from this DOM node.
 	 *
 	 * Cache is not enabled until `cacheEnable()` is called by [[Parser]] (when
