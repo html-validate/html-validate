@@ -16890,7 +16890,7 @@ exports[`HTML elements <optgroup> valid markup 1`] = `[]`;
 exports[`HTML elements <option> invalid markup 1`] = `
 [
   {
-    "errorCount": 2,
+    "errorCount": 3,
     "filePath": "test-files/elements/option-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -16927,6 +16927,23 @@ exports[`HTML elements <option> invalid markup 1`] = `
         "selector": "select > option",
         "severity": 2,
         "size": 6,
+      },
+      {
+        "column": 11,
+        "context": {
+          "child": "<span>",
+          "kind": "content",
+          "parent": "<option>",
+        },
+        "line": 13,
+        "message": "<span> element is not permitted as content under <option>",
+        "offset": 322,
+        "related": [],
+        "ruleId": "element-permitted-content",
+        "ruleUrl": "https://html-validate.org/rules/element-permitted-content.html",
+        "selector": "datalist > option > span",
+        "severity": 2,
+        "size": 4,
       },
     ],
     "source": "",
