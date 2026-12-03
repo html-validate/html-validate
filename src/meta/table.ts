@@ -29,6 +29,7 @@ const dynamicKeys = [
 	"interactive",
 	"labelable",
 	"submitButton",
+	"textContent",
 ] satisfies Array<keyof MetaElement>;
 
 /* keyed by serialized schema as hashing it is slower than native string keys */

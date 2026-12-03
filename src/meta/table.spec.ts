@@ -247,6 +247,26 @@ describe("MetaTable", () => {
 		expect(elements[1].meta?.interactive).toBeTruthy();
 	});
 
+	it("should resolve text content independently for each element", () => {
+		expect.assertions(2);
+		const metaTable = new MetaTable();
+		metaTable.loadFromObject({
+			foo: mockEntry({
+				textContent(node) {
+					return node.hasAttribute("label") ? "none" : "default";
+				},
+			}),
+		});
+		const config = new ResolvedConfig(
+			{ metaTable, plugins: [], rules: new Map(), transformers: [], ariaVersion: "1.2" },
+			{},
+		);
+		const dom = new Parser(config).parseHtml("<foo></foo><foo label></foo>");
+		const elements = dom.querySelectorAll("foo");
+		expect(elements[0].meta?.textContent).toBe("default");
+		expect(elements[1].meta?.textContent).toBe("none");
+	});
+
 	it("should expose matches to metadata callbacks", () => {
 		expect.assertions(2);
 		const metaTable = new MetaTable();

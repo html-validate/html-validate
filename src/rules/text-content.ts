@@ -1,14 +1,15 @@
 import { type DOMNode, type HtmlElement, isTextNode } from "../dom";
-import { type ElementReadyEvent } from "../event";
-import { type MetaElement, TextContent as TextContentEnum } from "../meta";
+import { type DOMReadyEvent } from "../event";
+import { type MetaElement, type TextContent as TextContentEnum } from "../meta";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
+import { walk } from "../utils/walk";
 import { classifyNodeText } from "./helper";
 import { inAccessibilityTree } from "./helper/a11y";
 import { TextClassification } from "./helper/text";
 
-interface RuleContext {
+export interface RuleContext {
 	tagName: string;
-	textContent?: TextContentEnum;
+	textContent: Exclude<`${TextContentEnum}`, "default">;
 }
 
 /**
@@ -106,22 +107,23 @@ export default class TextContent extends Rule<RuleContext> {
 			url: ruleDocumentationUrl(__filename),
 		};
 		switch (context.textContent) {
-			case TextContentEnum.NONE:
+			case "none":
 				doc.description = `The \`<${context.tagName}>\` element must not have textual content.`;
 				break;
-			case TextContentEnum.REQUIRED:
+			case "required":
 				doc.description = `The \`<${context.tagName}>\` element must have textual content.`;
 				break;
-			case TextContentEnum.ACCESSIBLE:
+			case "accessible":
 				doc.description = `The \`<${context.tagName}>\` element must have accessible text.`;
 				break;
 		}
 		return doc;
 	}
 
-	private static filter(this: void, event: ElementReadyEvent): boolean {
-		const { target } = event;
-
+	private static filter(
+		this: void,
+		target: HtmlElement,
+	): target is HtmlElement & { meta: MetaElement } {
 		/* skip elements without metadata */
 		if (!target.meta) {
 			return false;
@@ -129,7 +131,7 @@ export default class TextContent extends Rule<RuleContext> {
 
 		/* skip elements without explicit and default textContent */
 		const { textContent } = target.meta;
-		if (!textContent || textContent === TextContentEnum.DEFAULT) {
+		if (!textContent || textContent === "default") {
 			return false;
 		}
 
@@ -137,21 +139,28 @@ export default class TextContent extends Rule<RuleContext> {
 	}
 
 	public setup(): void {
-		this.on("element:ready", TextContent.filter, (event: ElementReadyEvent) => {
-			const target = event.target as HtmlElement & { meta: MetaElement };
-			const { textContent } = target.meta;
-			switch (textContent) {
-				case TextContentEnum.NONE:
-					this.validateNone(target);
-					break;
-				case TextContentEnum.REQUIRED:
-					this.validateRequired(target);
-					break;
-				case TextContentEnum.ACCESSIBLE:
-					this.validateAccessible(target);
-					break;
-			}
+		this.on("dom:ready", (event: DOMReadyEvent) => {
+			const { document } = event;
+			walk.depthFirst(document, (target) => {
+				if (TextContent.filter(target)) {
+					this.validate(target);
+				}
+			});
 		});
+	}
+
+	private validate(node: HtmlElement & { meta: MetaElement }): void {
+		switch (node.meta.textContent) {
+			case "none":
+				this.validateNone(node);
+				break;
+			case "required":
+				this.validateRequired(node);
+				break;
+			case "accessible":
+				this.validateAccessible(node);
+				break;
+		}
 	}
 
 	/**
@@ -161,7 +170,14 @@ export default class TextContent extends Rule<RuleContext> {
 		if (classifyNodeText(node) === TextClassification.EMPTY_TEXT) {
 			return;
 		}
-		this.reportError(node, node.meta, `${node.annotatedName} must not have text content`);
+		this.report({
+			node,
+			message: `${node.annotatedName} must not have text content`,
+			context: {
+				tagName: node.tagName,
+				textContent: "none",
+			},
+		});
 	}
 
 	/**
@@ -171,7 +187,14 @@ export default class TextContent extends Rule<RuleContext> {
 		if (classifyNodeText(node) !== TextClassification.EMPTY_TEXT) {
 			return;
 		}
-		this.reportError(node, node.meta, `${node.annotatedName} must have text content`);
+		this.report({
+			node,
+			message: `${node.annotatedName} must have text content`,
+			context: {
+				tagName: node.tagName,
+				textContent: "required",
+			},
+		});
 	}
 
 	/**
@@ -190,17 +213,12 @@ export default class TextContent extends Rule<RuleContext> {
 			return;
 		}
 
-		this.reportError(node, node.meta, `${node.annotatedName} must have accessible text`);
-	}
-
-	private reportError(node: HtmlElement, meta: MetaElement, message: string): void {
 		this.report({
 			node,
-			message,
-			location: null,
+			message: `${node.annotatedName} must have accessible text`,
 			context: {
 				tagName: node.tagName,
-				textContent: meta.textContent,
+				textContent: "accessible",
 			},
 		});
 	}

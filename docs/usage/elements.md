@@ -69,7 +69,12 @@ export interface MetaElement {
   permittedParent?: Permitted;
   requiredAncestors?: string[];
   requiredContent?: string[];
-  textContent?: "none" | "default" | "required" | "accessible";
+  textContent?:
+    | "none"
+    | "default"
+    | "required"
+    | "accessible"
+    | ((node: HtmlElementLike) => "none" | "default" | "required" | "accessible");
 
   /* inheritance */
   inherit?: string;
@@ -882,6 +887,20 @@ Must be set to one of the following values:
 - `accessible` - the element must have accessible text, either regular text or using aria attributes such as `aria-label`.
 
 This is used by [text-content](/rules/text-content.html) rule.
+
+Since v%version%, when using Javascript to define metadata the property can also be a callback receiving a {@link api:HtmlElementLike}:
+
+```ts
+import { defineMetadata } from "html-validate";
+
+export default defineMetadata({
+  "my-element": {
+    textContent(node) {
+      return node.hasAttribute("data-empty") ? "none" : "default";
+    },
+  },
+});
+```
 
 ## Global element
 

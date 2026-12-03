@@ -122,6 +122,7 @@ export {
 	type MetaLookupableProperty,
 	type MetaPermittedCallback,
 	type MetaSubmitButtonCallback,
+	type MetaTextContentCallback,
 	type MetadataHelper,
 	type NormalizedMetaAria,
 	type NormalizedPatternAttribute,

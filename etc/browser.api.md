@@ -973,7 +973,7 @@ export interface MetaData {
     submitButton?: boolean | MetaSubmitButtonCallback;
     templateRoot?: boolean;
     // (undocumented)
-    textContent?: TextContent | `${TextContent}`;
+    textContent?: TextContent | `${TextContent}` | MetaTextContentCallback;
     // (undocumented)
     transparent?: boolean | string[];
     // (undocumented)
@@ -1011,8 +1011,6 @@ export interface MetaElement extends Omit<MetaData, "deprecatedAttributes" | "re
     // (undocumented)
     tagName: string;
     templateRoot: boolean;
-    // (undocumented)
-    textContent?: TextContent;
 }
 
 // @public
@@ -1049,6 +1047,9 @@ export class MetaTable {
     // @internal (undocumented)
     resolve(node: HtmlElement): void;
 }
+
+// @public
+export type MetaTextContentCallback = (node: HtmlElementLike) => `${TextContent}`;
 
 // @public (undocumented)
 export class NestedError extends Error {

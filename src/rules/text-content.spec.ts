@@ -3,6 +3,7 @@ import { type HtmlElement } from "../dom";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
 import { TextContent } from "../meta";
+import { type RuleContext } from "./text-content";
 
 function processElement(node: HtmlElement): void {
 	if (node.hasAttribute("bind-text")) {
@@ -358,9 +359,9 @@ describe("rule text-content", () => {
 	});
 
 	describe("should contain documentation", () => {
-		it.each(Object.values(TextContent))("%s", async (textContent: string) => {
+		it.each(["none", "required", "accessible"] as const)("textContent %j", async (textContent) => {
 			expect.assertions(1);
-			const context = {
+			const context: RuleContext = {
 				tagName: "my-element",
 				textContent,
 			};

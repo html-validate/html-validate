@@ -20,6 +20,7 @@ export {
 	type MetaLookupableProperty,
 	type MetaPermittedCallback,
 	type MetaSubmitButtonCallback,
+	type MetaTextContentCallback,
 	type NormalizedPatternAttribute,
 	type Permitted,
 	type PermittedAttribute,

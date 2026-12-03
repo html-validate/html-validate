@@ -67,6 +67,15 @@ export enum TextContent {
 }
 
 /**
+ * Callback for the `textContent` property of `MetaData`.
+ *
+ * @public
+ * @since %version%
+ * @param node - The node to determine the text content model for.
+ */
+export type MetaTextContentCallback = (node: HtmlElementLike) => `${TextContent}`;
+
+/**
  * Callback for content category properties of `MetaData`. It takes a node and
  * returns whenever the element belongs to the content group or not.
  *
@@ -376,7 +385,7 @@ export interface MetaData {
 	permittedParent?: Permitted;
 	requiredAncestors?: RequiredAncestors;
 	requiredContent?: RequiredContent;
-	textContent?: TextContent | `${TextContent}`;
+	textContent?: TextContent | `${TextContent}` | MetaTextContentCallback;
 }
 
 /**
@@ -459,7 +468,6 @@ export interface MetaElement extends Omit<MetaData, "deprecatedAttributes" | "re
 
 	attributes: Record<string, MetaAttribute>;
 	patternAttributes: NormalizedPatternAttribute[];
-	textContent?: TextContent;
 }
 
 /**

@@ -46,8 +46,8 @@ describe("toHTMLValidate()", () => {
 			  Anchor link must have a text describing its purpose [wcag/h30]
 			  Unclosed element '<button>' [close-order]
 			  <button> is missing recommended "type" attribute [no-implicit-button-type]
-			  <button> must have accessible text [text-content]
-			  <button> element is not permitted as a descendant of <a> [element-permitted-content]"
+			  <button> element is not permitted as a descendant of <a> [element-permitted-content]
+			  <button> must have accessible text [text-content]"
 		`);
 	});
 
