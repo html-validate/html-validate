@@ -1,8 +1,6 @@
 // @ts-check
 
-"use strict";
-
-const indentFor = (string, indentation) => {
+export const indentFor = (string, indentation) => {
 	// eslint-disable-next-line security/detect-non-literal-regexp -- indentation is a rule option
 	const regex = new RegExp(`^(?<indents>(${indentation})*)(?<adds>- |> |>|\\* |\\d+\\. )?`);
 	const match = regex.exec(string);
@@ -21,5 +19,3 @@ const indentFor = (string, indentation) => {
 	}
 	return indentation.repeat(indentSize);
 };
-
-module.exports.indentFor = indentFor;

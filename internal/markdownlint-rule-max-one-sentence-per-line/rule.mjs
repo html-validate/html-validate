@@ -1,10 +1,7 @@
 // @ts-check
 
-"use strict";
-
-const { addError } = require("markdownlint-rule-helpers");
-
-const { indentFor } = require("./helper");
+import { addError } from "markdownlint-rule-helpers";
+import { indentFor } from "./helper.mjs";
 
 const isAfterIgnoredWord = (ignoredWords, line, i) => {
 	for (const ignoredWord of ignoredWords) {
@@ -35,7 +32,7 @@ const getParagraphs = (tokens) => {
 	return relevantTokens;
 };
 
-module.exports = {
+export default {
 	names: ["max-one-sentence-per-line"],
 	description: "Max 1 sentence should be on a line",
 	information: new URL("https://github.com/aepfli/markdownlint-rule-max-one-sentence-per-line"),
