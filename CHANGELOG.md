@@ -1,5 +1,17 @@
 # html-validate changelog
 
+## 11.25.0 (2026-12-03)
+
+### Features
+
+- **meta:** support textContent callbacks ([e60ce9b](https://gitlab.com/html-validate/html-validate/commit/e60ce9b56270646cbeb95876075164c03e367dd5))
+
+### Bug Fixes
+
+- **html5:** disallow `<option>` text content when both `label` and `value` attributes are given ([7e9055e](https://gitlab.com/html-validate/html-validate/commit/7e9055e8aa902af2680349eead3b6648f292fc06))
+- **html5:** restrict `<option>` descendants when used in `<select>` ([50ebdd2](https://gitlab.com/html-validate/html-validate/commit/50ebdd29c6122c9352950b33787ab9aab22e26f9))
+- **html5:** restrict `<option>` descendants when using in `<datalist>` ([9405dfa](https://gitlab.com/html-validate/html-validate/commit/9405dfa1f676fe11fab1f278790875a66e0bd9cd))
+
 ## 11.24.0 (2026-11-29)
 
 ### Features

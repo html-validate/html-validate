@@ -888,7 +888,7 @@ Must be set to one of the following values:
 
 This is used by [text-content](/rules/text-content.html) rule.
 
-Since v%version%, when using Javascript to define metadata the property can also be a callback receiving a {@link api:HtmlElementLike}:
+Since v11.25.0, when using Javascript to define metadata the property can also be a callback receiving a {@link api:HtmlElementLike}:
 
 ```ts
 import { defineMetadata } from "html-validate";

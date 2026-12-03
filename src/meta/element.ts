@@ -70,7 +70,7 @@ export enum TextContent {
  * Callback for the `textContent` property of `MetaData`.
  *
  * @public
- * @since %version%
+ * @since 11.25.0
  * @param node - The node to determine the text content model for.
  */
 export type MetaTextContentCallback = (node: HtmlElementLike) => `${TextContent}`;
