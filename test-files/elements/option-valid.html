@@ -39,7 +39,17 @@
 	<option><span></span></option>
 </select>
 
-<!-- label attribute -->
+<!-- should allow text content when only label attribute is present -->
+<select>
+	<option label="Option A">Option A</option>
+</select>
+
+<!-- should allow text content when only value attribute is present -->
+<select>
+	<option value="a">Option A</option>
+</select>
+
+<!-- should allow label and value attributes with no content -->
 <select>
 	<option value="a" label="Option A"></option>
 </select>

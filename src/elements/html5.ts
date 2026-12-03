@@ -2624,6 +2624,10 @@ export default {
 		aria: {
 			implicitRole: "option",
 		},
+		textContent(node) {
+			/* "If the element has a label attribute and a value attribute: Nothing." */
+			return node.hasAttribute("label") && node.hasAttribute("value") ? "none" : "default";
+		},
 		permittedContent: ["@phrasing", "div"],
 		permittedDescendants: [{ exclude: ["@interactive", "datalist", "object"] }],
 	},
