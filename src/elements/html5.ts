@@ -2629,6 +2629,11 @@ export default {
 			return node.hasAttribute("label") && node.hasAttribute("value") ? "none" : "default";
 		},
 		permittedContent(node) {
+			/* "If the element has a label attribute and a value attribute: Nothing."" */
+			/* "If the element has a label attribute but no value attribute: Text." */
+			if (node.hasAttribute("label")) {
+				return [];
+			}
 			/* "If the element has no label attribute and is a descendant of a datalist element: Text." */
 			if (node.closest("datalist")) {
 				return [];
@@ -2636,10 +2641,17 @@ export default {
 			return ["@phrasing", "div"];
 		},
 		permittedDescendants(node) {
-			if (node.closest("datalist")) {
+			if (node.hasAttribute("label") || node.closest("datalist")) {
 				return [];
 			}
-			return [{ exclude: ["@interactive", "datalist", "object"] }];
+			/* "If the element has no label attribute and is not a descendant of a
+			 * datalist element: [..] but there must be no:
+			 * - interactive content descendant
+			 * - datalist element descendant
+			 * - object element descendant, or
+			 * - descendant with the tabindex attribute specified"
+			 */
+			return [{ exclude: ["@interactive", "datalist", "object", "[tabindex]"] }];
 		},
 	},
 

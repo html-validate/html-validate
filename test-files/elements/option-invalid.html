@@ -12,3 +12,28 @@
 <datalist>
 	<option><span>Option A</span></option>
 </datalist>
+
+<!-- should not allow element content when only label attribute is present -->
+<select>
+	<option label="Option A"><span>Option A</span></option>
+</select>
+
+<!-- should not allow interactive descendants -->
+<select>
+	<option><a href="#option">Option A</a></option>
+</select>
+
+<!-- should not allow datalist descendants -->
+<select>
+	<option><datalist></datalist></option>
+</select>
+
+<!-- should not allow object descendants -->
+<select>
+	<option><object data="example"></object></option>
+</select>
+
+<!-- should not allow descendants with tabindex -->
+<select>
+	<option><span tabindex="0">Option A</span></option>
+</select>
