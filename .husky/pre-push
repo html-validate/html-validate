@@ -11,6 +11,7 @@ npm test
 echo Run linting
 npm exec eslint -- --max-warnings 0 .
 npm run prettier:check
+npm run markdownlint
 
 echo Lint documentation
 npm run htmlvalidate -- --formatter codeframe --config docs/htmlvalidate-public.json 'public/**/*.html'
