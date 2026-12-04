@@ -343,9 +343,25 @@ describe("HTML elements", () => {
 			expect(meta?.submitButton).toBe(true);
 		});
 
+		it("should not be submit button when type is omitted and parent is select", () => {
+			expect.assertions(1);
+			const markup = "<select><button></button></select>";
+			const button = getElement(markup, "button");
+			const meta = button.meta;
+			expect(meta?.submitButton).toBe(false);
+		});
+
 		it("should be submit button when type is submit and commandfor is present", () => {
 			expect.assertions(1);
 			const markup = '<button type="submit" commandfor="target"></button>';
+			const button = getElement(markup, "button");
+			const meta = button.meta;
+			expect(meta?.submitButton).toBe(true);
+		});
+
+		it("should be submit button when type is submit and parent is select", () => {
+			expect.assertions(1);
+			const markup = '<select><button type="submit"></button></select>';
 			const button = getElement(markup, "button");
 			const meta = button.meta;
 			expect(meta?.submitButton).toBe(true);

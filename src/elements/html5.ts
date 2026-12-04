@@ -92,7 +92,11 @@ function isButtonSubmitButton(node: HtmlElementLike): boolean {
 	if (type) {
 		return false;
 	}
-	return !node.hasAttribute("command") && !node.hasAttribute("commandfor");
+	return (
+		!node.hasAttribute("command") &&
+		!node.hasAttribute("commandfor") &&
+		!node.matches("select > button")
+	);
 }
 
 function hasWidthDescriptor(srcset: string): boolean {
