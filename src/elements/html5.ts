@@ -919,7 +919,7 @@ export default {
 			 * with the following keywords and states: [..]"
 			 * https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-attributes */
 			formenctype: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 				enum: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"],
 			},
 			formmethod: {

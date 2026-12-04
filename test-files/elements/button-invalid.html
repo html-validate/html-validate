@@ -66,3 +66,12 @@
 <select>
 	<button formaction="/action">lorem ipsum</button>
 </select>
+
+<!-- should not allow formenctype on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formenctype="multipart/form-data" command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formenctype="multipart/form-data" commandfor="target">lorem ipsum</button>
+<select>
+	<button formenctype="multipart/form-data">lorem ipsum</button>
+</select>
