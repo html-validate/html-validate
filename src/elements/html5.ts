@@ -1,3 +1,4 @@
+import { type DynamicValue } from "../dom";
 import { type MetaAttributeNamedRegex, type MetaDataTable } from "../meta";
 import { metadataHelper } from "../meta/helper";
 import { type HtmlElementLike } from "../meta/html-element-like";
@@ -96,6 +97,30 @@ function isButtonSubmitButton(node: HtmlElementLike): boolean {
 		!node.hasAttribute("command") &&
 		!node.hasAttribute("commandfor") &&
 		!node.matches("select > button")
+	);
+}
+
+/* "The formaction, formenctype, formmethod, formnovalidate, and formtarget must
+ * not be specified if the element is not a submit button."
+ * https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element */
+function allowedIfButtonIsSubmitButton(
+	node: HtmlElementLike,
+	attr: string | DynamicValue | null | undefined,
+): string | null {
+	if (isButtonSubmitButton(node)) {
+		return null;
+	}
+	const type = node.getAttribute("type");
+	/* istanbul ignore next: tests run without dynamic elements */
+	if (type && typeof type !== "string") {
+		return null;
+	}
+	if (type) {
+		return allowedIfAttributeHasValue("type", ["submit"])(node, attr) ?? null;
+	}
+	return (
+		allowedIfAttributeIsAbsent("command", "commandfor")(node, attr) ??
+		"cannot be used when <button> is a child of <select>"
 	);
 }
 
@@ -888,7 +913,7 @@ export default {
 				reference: "id",
 			},
 			formaction: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 			},
 			/* "The enctype and formenctype content attributes are enumerated attributes
 			 * with the following keywords and states: [..]"

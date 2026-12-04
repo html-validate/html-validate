@@ -100,3 +100,7 @@
 <button type="submit" formenctype="application/x-www-form-urlencoded">lorem ipsum</button>
 <button type="submit" formenctype="multipart/form-data">lorem ipsum</button>
 <button type="submit" formenctype="text/plain">lorem ipsum</button>
+
+<!-- should allow formaction when type is submit even with command or commandfor -->
+<button type="submit" formaction="/action" command="show-modal">lorem ipsum</button>
+<button type="submit" formaction="/action" commandfor="target">lorem ipsum</button>

@@ -57,3 +57,12 @@
 <!-- disallow invalid formenctype -->
 <button type="submit" formenctype="invalid">lorem ipsum</button>
 <button type="submit" formenctype>lorem ipsum</button>
+
+<!-- should not allow formaction on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formaction="/action" command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formaction="/action" commandfor="target">lorem ipsum</button>
+<select>
+	<button formaction="/action">lorem ipsum</button>
+</select>
