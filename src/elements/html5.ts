@@ -927,7 +927,7 @@ export default {
 				enum: ["get", "post", "dialog"],
 			},
 			formnovalidate: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 				boolean: true,
 			},
 			formtarget: {

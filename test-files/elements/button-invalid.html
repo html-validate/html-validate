@@ -84,3 +84,12 @@
 <select>
 	<button formmethod="post">lorem ipsum</button>
 </select>
+
+<!-- should not allow formnovalidate on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formnovalidate command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formnovalidate commandfor="target">lorem ipsum</button>
+<select>
+	<button formnovalidate>lorem ipsum</button>
+</select>
