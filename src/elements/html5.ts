@@ -931,7 +931,7 @@ export default {
 				boolean: true,
 			},
 			formtarget: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 				enum: [validBrowsingContextName, "_blank", "_self", "_parent", "_top"],
 			},
 			name: {
