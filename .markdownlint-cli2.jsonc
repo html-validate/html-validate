@@ -2,7 +2,7 @@
 	"gitignore": true,
 	"globs": ["**/*.md"],
 	"ignores": ["**/node_modules/**", "etc/*.api.md", "etc/docs-manifest.md"],
-	"customRules": ["markdownlint-rule-max-one-sentence-per-line"],
+	"customRules": ["./internal/markdownlint-rule-max-one-sentence-per-line/rule.mjs"],
 	"config": {
 		/* enable all rules by default */
 		"default": true,
