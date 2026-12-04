@@ -872,8 +872,12 @@ export default {
 			formaction: {
 				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
 			},
+			/* "The enctype and formenctype content attributes are enumerated attributes
+			 * with the following keywords and states: [..]"
+			 * https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-attributes */
 			formenctype: {
 				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				enum: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"],
 			},
 			formmethod: {
 				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),

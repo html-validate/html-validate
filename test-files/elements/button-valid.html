@@ -39,11 +39,11 @@
 
 <!-- should be allowed if type="submit" or omitted -->
 <div id="valid-form-overrides">
-	<button type="submit" formaction formenctype formmethod="post" formnovalidate formtarget="_blank">
+	<button type="submit" formaction formenctype="multipart/form-data" formmethod="post" formnovalidate formtarget="_blank">
 		lorem ipsum
 	</button>
 	<!-- [html-validate-disable-next no-implicit-button-type] -->
-	<button formaction formenctype formmethod="post" formnovalidate formtarget="_blank">
+	<button formaction formenctype="multipart/form-data" formmethod="post" formnovalidate formtarget="_blank">
 		lorem ipsum
 	</button>
 </div>
@@ -95,3 +95,8 @@
 
 <!-- should allow tabindex on the button itself -->
 <button type="button" tabindex="0">foo</button>
+
+<!-- should allow valid formenctype values -->
+<button type="submit" formenctype="application/x-www-form-urlencoded">lorem ipsum</button>
+<button type="submit" formenctype="multipart/form-data">lorem ipsum</button>
+<button type="submit" formenctype="text/plain">lorem ipsum</button>

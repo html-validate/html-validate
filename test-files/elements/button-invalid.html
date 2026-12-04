@@ -37,7 +37,7 @@
 
 <!-- should not be allowed if type isn't submit -->
 <div id="invalid-form-overrides">
-	<button type="button" formaction formenctype formmethod="post" formnovalidate formtarget="_blank">
+	<button type="button" formaction formenctype="multipart/form-data" formmethod="post" formnovalidate formtarget="_blank">
 		lorem ipsum
 	</button>
 </div>
@@ -53,3 +53,7 @@
 <button type="button">
 	<span><span tabindex="-1">foo</span></span>
 </button>
+
+<!-- disallow invalid formenctype -->
+<button type="submit" formenctype="invalid">lorem ipsum</button>
+<button type="submit" formenctype>lorem ipsum</button>
