@@ -906,7 +906,10 @@ export default {
 			implicitRole: "button",
 		},
 		permittedContent: ["@phrasing"],
-		permittedDescendants: [{ exclude: ["@interactive"] }],
+		/* "Phrasing content, but there must be no interactive content descendant and
+		 * no descendant with the tabindex attribute specified."
+		 * https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element */
+		permittedDescendants: [{ exclude: ["@interactive", "[tabindex]"] }],
 		textContent: "accessible",
 	},
 

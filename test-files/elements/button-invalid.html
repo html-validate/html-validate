@@ -47,3 +47,9 @@
 
 <!-- invalid popovertargetaction value -->
 <button type="button" popovertargetaction="invalid">foo</button>
+
+<!-- should not allow descendant with tabindex -->
+<button type="button"><span tabindex="0">foo</span></button>
+<button type="button">
+	<span><span tabindex="-1">foo</span></span>
+</button>
