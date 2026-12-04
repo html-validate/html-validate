@@ -75,3 +75,12 @@
 <select>
 	<button formenctype="multipart/form-data">lorem ipsum</button>
 </select>
+
+<!-- should not allow formmethod on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formmethod="post" command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formmethod="post" commandfor="target">lorem ipsum</button>
+<select>
+	<button formmethod="post">lorem ipsum</button>
+</select>

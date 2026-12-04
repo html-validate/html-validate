@@ -923,7 +923,7 @@ export default {
 				enum: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"],
 			},
 			formmethod: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 				enum: ["get", "post", "dialog"],
 			},
 			formnovalidate: {
