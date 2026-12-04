@@ -1,6 +1,5 @@
 // @ts-check
 
-import { addError } from "markdownlint-rule-helpers";
 import { indentFor } from "./helper.mjs";
 
 const isAfterIgnoredWord = (ignoredWords, line, i) => {
@@ -32,6 +31,37 @@ const getParagraphs = (tokens) => {
 	return relevantTokens;
 };
 
+const reportSentence = (
+	onError,
+	token,
+	{ contentStart, i, sentence, contextSize, indentation },
+) => {
+	const { lineNumber, content } = token;
+	const spaces = /^[ \t]+/.exec(sentence[0])?.[0];
+	const pointInLine = contentStart + i;
+	// Decoded text may not occur verbatim in the source, so do not guess an edit.
+	const location =
+		contentStart !== -1
+			? {
+					range: [pointInLine + 1, 1],
+					...(spaces && {
+						fixInfo: {
+							lineNumber,
+							editColumn: pointInLine + 2,
+							deleteCount: spaces.length,
+							insertText: `\n${indentation}`,
+						},
+					}),
+				}
+			: {};
+	onError({
+		lineNumber,
+		// eslint-disable-next-line unicorn/prefer-string-slice -- preserve substr length semantics
+		context: content.substr(Math.max(0, i - contextSize / 2), contextSize),
+		...location,
+	});
+};
+
 export default {
 	names: ["max-one-sentence-per-line"],
 	description: "Max 1 sentence should be on a line",
@@ -46,12 +76,20 @@ export default {
 		const sentenceStart = new RegExp(sentenceStartRegex);
 
 		for (const relevantToken of getParagraphs(params.tokens)) {
+			let currentLine = 0;
+			let searchFrom = 0;
 			for (const token of relevantToken.children) {
 				if (token.type !== "text") {
 					continue;
 				}
 				const lineNumber = token.lineNumber;
 				const content = token.content;
+				if (lineNumber !== currentLine) {
+					currentLine = lineNumber;
+					searchFrom = 0;
+				}
+				const contentStart = token.line.indexOf(content, searchFrom);
+				searchFrom = contentStart === -1 ? token.line.length : contentStart + content.length;
 				for (let i = 0; i < content.length - 2; i += 1) {
 					if (!lineEndings.includes(content[i])) {
 						continue;
@@ -61,22 +99,13 @@ export default {
 					if (sentence === null || isAfterIgnoredWord(ignoredWords, content, i)) {
 						continue;
 					}
-					const spaces = sentence[1];
-					const pointInLine = token.line.indexOf(content) + i;
-					addError(
-						onError,
-						lineNumber,
-						null,
-						// eslint-disable-next-line unicorn/prefer-string-slice -- preserve substr length semantics
-						content.substr(Math.max(0, i - contextSize / 2), contextSize),
-						[pointInLine, spaces.length],
-						{
-							lineNumber,
-							editColumn: pointInLine + 2,
-							deleteCount: spaces.length,
-							insertText: `\n${indentFor(relevantToken.line, indentation)}`,
-						},
-					);
+					reportSentence(onError, token, {
+						contentStart,
+						i,
+						sentence,
+						contextSize,
+						indentation: indentFor(relevantToken.line, indentation),
+					});
 				}
 			}
 		}
