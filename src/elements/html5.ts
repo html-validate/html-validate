@@ -78,6 +78,23 @@ function isInsideLandmark(node: HtmlElementLike): boolean {
 	return Boolean(node.closest(selectors.join(",")));
 }
 
+/* "A button element is said to be a submit button if any of the following are true:
+ * - the type attribute is in the Auto state, both the command and commandfor
+ *   content attributes are not present, and the parent node is not a select
+ *   element; or
+ * - the type attribute is in the Submit Button state."
+ * https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element */
+function isButtonSubmitButton(node: HtmlElementLike): boolean {
+	const type = node.getAttribute("type");
+	if (type === "submit") {
+		return true;
+	}
+	if (type) {
+		return false;
+	}
+	return !node.hasAttribute("command") && !node.hasAttribute("commandfor");
+}
+
 function hasWidthDescriptor(srcset: string): boolean {
 	return parseImageCandidateString(srcset).some((it) => it.descriptor === "width");
 }
@@ -830,10 +847,7 @@ export default {
 			listed: true,
 		},
 		labelable: true,
-		submitButton(node) {
-			const type = node.getAttribute("type");
-			return !type || type === "submit";
-		},
+		submitButton: isButtonSubmitButton,
 		attributes: {
 			autofocus: {
 				boolean: true,

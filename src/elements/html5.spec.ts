@@ -318,6 +318,38 @@ describe("HTML elements", () => {
 			const meta = button.meta;
 			expect(meta?.submitButton).toBe(false);
 		});
+
+		it("should not be submit button when type is omitted and command is present", () => {
+			expect.assertions(1);
+			const markup = '<button command="show-modal"></button>';
+			const button = getElement(markup, "button");
+			const meta = button.meta;
+			expect(meta?.submitButton).toBe(false);
+		});
+
+		it("should not be submit button when type is omitted and commandfor is present", () => {
+			expect.assertions(1);
+			const markup = '<button commandfor="target"></button>';
+			const button = getElement(markup, "button");
+			const meta = button.meta;
+			expect(meta?.submitButton).toBe(false);
+		});
+
+		it("should be submit button when type is submit and command is present", () => {
+			expect.assertions(1);
+			const markup = '<button type="submit" command="show-modal"></button>';
+			const button = getElement(markup, "button");
+			const meta = button.meta;
+			expect(meta?.submitButton).toBe(true);
+		});
+
+		it("should be submit button when type is submit and commandfor is present", () => {
+			expect.assertions(1);
+			const markup = '<button type="submit" commandfor="target"></button>';
+			const button = getElement(markup, "button");
+			const meta = button.meta;
+			expect(meta?.submitButton).toBe(true);
+		});
 	});
 
 	describe("<input>", () => {
