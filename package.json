@@ -141,6 +141,7 @@
         2,
         "always",
         [
+          "agents",
           "api",
           "cli",
           "config",

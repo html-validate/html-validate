@@ -56,7 +56,7 @@ Run any additional focused tests; fix failures and repeat before committing.
 Confirm the metadata comment includes the relevant quotation and specification link.
 Stage the specific files for this change and inspect the staged diff; do not include unrelated changes.
 Run `git commit` for this change and its tests, fixtures and snapshots before starting the next change.
-Use `feat(html5)` or `fix(html5)` according to its impact, for example `feat(html5): support <attribute> on <element>` or `fix(html5): fix typo in <element> <attribute>`.
+Use `feat(html5)` or `fix(html5)` according to its impact, for example ``feat(html5): support `<attribute>` on `<element>` `` or ``fix(html5): fix typo in `<element>` `<attribute>` attribute``.
 Verify the commit contains only the intended changes.
 If unrelated changes are already staged, ask the user how to proceed.
 If the commit fails, resolve the cause and retry; if blocked, stop and report the failure rather than skipping the commit.
