@@ -1,16 +1,11 @@
 import { DOMTokenList, DynamicValue } from "../dom";
 import { type AttributeEvent } from "../event";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
+import { ariaSpecificationUrl } from "./helper";
 
 interface RuleContext {
 	role: string;
 }
-
-const ariaSpecificationUrl = {
-	"1.2": "https://www.w3.org/TR/wai-aria-1.2/#abstract_roles",
-	"1.3": "https://www.w3.org/TR/wai-aria-1.3/#abstract_roles",
-	latest: "https://w3c.github.io/aria/#abstract_roles",
-} as const;
 
 function isRelevant(event: AttributeEvent): boolean {
 	return event.key === "role";
@@ -20,7 +15,7 @@ export default class NoAbstractRole extends Rule<RuleContext> {
 	public override documentation(context: RuleContext): RuleDocumentation {
 		const ariaVersion = this.getAriaVersion();
 		const abstractRoles = this.getAriaRoles((role) => role.category === "abstract");
-		const url = ariaSpecificationUrl[ariaVersion];
+		const url = ariaSpecificationUrl(ariaVersion, "abstract_roles");
 		return {
 			description: [
 				`Role \`"${context.role}"\` is abstract and must not be used.`,

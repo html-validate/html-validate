@@ -1,4 +1,5 @@
 export { ariaNaming } from "./aria-naming";
+export { ariaSpecificationUrl, ariaVersionTag, ariaVersionTitle } from "./aria-specification";
 export { findPatternAttribute } from "./find-pattern-attribute";
 export { isForeign } from "./is-foreign";
 export { isInputDisabled } from "./is-input-disabled";
