@@ -1,0 +1,52 @@
+import { type NormalizedRole } from "@html-validate/w3c-data/aria";
+import { type HtmlElement, DOMTokenList } from "../../dom";
+
+/**
+ * @internal
+ */
+export interface ResolvedAriaRole {
+	/** ARIA metadata for the resolved role */
+	readonly data: NormalizedRole;
+	/** `true` if the role is set with the `role` attribute, `false` if it is the implicit role of the element */
+	readonly explicit: boolean;
+}
+
+/**
+ * Resolve the ARIA role for an element, either the explicit role from the
+ * `role` attribute or the implicit role from the element metadata.
+ *
+ * When the `role` attribute holds multiple tokens the first role defined in
+ * the specification is used (fallback roles). Abstract roles are skipped as
+ * they cannot be used by authors.
+ *
+ * Returns `null` when the role cannot be determined:
+ *
+ * - the element has no explicit role and no implicit role.
+ * - the `role` attribute is dynamic.
+ * - the `role` attribute does not contain any non-abstract role defined in
+ *   the specification.
+ *
+ * @internal
+ * @param element - Element to resolve role for.
+ * @param getRoleData - Callback to get ARIA metadata for a role, typically `Rule.getAriaRoleData()`.
+ */
+export function resolveAriaRole(
+	element: HtmlElement,
+	getRoleData: (role: string) => NormalizedRole | null,
+): ResolvedAriaRole | null {
+	const { role } = element;
+	if (role === null || typeof role !== "string") {
+		return null;
+	}
+
+	const explicit = element.hasAttribute("role");
+	const tokens = new DOMTokenList(role, null);
+	for (const token of tokens) {
+		const data = getRoleData(token.toLowerCase());
+		if (data && data.category !== "abstract") {
+			return { data, explicit };
+		}
+	}
+
+	return null;
+}
