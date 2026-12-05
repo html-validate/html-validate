@@ -46,6 +46,7 @@ migration/index.html
 pattern.html
 rules/allowed-links.html
 rules/area-alt.html
+rules/aria-allowed-attr.html
 rules/aria-hidden-body.html
 rules/aria-hidden-html.html
 rules/aria-label-misuse.html

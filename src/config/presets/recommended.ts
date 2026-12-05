@@ -5,6 +5,7 @@ import { type ConfigData } from "../config-data";
 const config = {
 	rules: {
 		"area-alt": ["error", { accessible: true }],
+		"aria-allowed-attr": "error",
 		"aria-hidden-body": "error",
 		"aria-hidden-html": "error",
 		"aria-label-misuse": ["error", { allowAnyNamable: false }],
