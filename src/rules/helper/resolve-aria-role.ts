@@ -11,6 +11,15 @@ export interface ResolvedAriaRole {
 	readonly explicit: boolean;
 }
 
+function resolveImplicitRole(
+	element: HtmlElement,
+	getRoleData: (role: string) => NormalizedRole | null,
+): ResolvedAriaRole | null {
+	const implicitRole = element.meta?.aria.implicitRole(element._adapter);
+	const data = implicitRole ? getRoleData(implicitRole) : null;
+	return data ? { data, explicit: false } : null;
+}
+
 /**
  * Resolve the ARIA role for an element, either the explicit role from the
  * `role` attribute or the implicit role from the element metadata.
@@ -18,6 +27,9 @@ export interface ResolvedAriaRole {
  * When the `role` attribute holds multiple tokens the first role defined in
  * the specification is used (fallback roles). Abstract roles are skipped as
  * they cannot be used by authors.
+ *
+ * An empty or whitespace-only `role` attribute falls back to the implicit
+ * role.
  *
  * Returns `null` when the role cannot be determined:
  *
@@ -41,6 +53,12 @@ export function resolveAriaRole(
 
 	const explicit = element.hasAttribute("role");
 	const tokens = new DOMTokenList(role, null);
+
+	/* empty or whitespace-only role attribute falls back to the implicit role */
+	if (explicit && tokens.length === 0) {
+		return resolveImplicitRole(element, getRoleData);
+	}
+
 	for (const token of tokens) {
 		const data = getRoleData(token.toLowerCase());
 		if (data && data.category !== "abstract") {

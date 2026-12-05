@@ -75,9 +75,23 @@ it("should skip abstract roles", () => {
 	expect(result?.data.role).toBe("checkbox");
 });
 
-it.each(["invalid", "widget", "", "  "])("should return null for role %j", (role) => {
+it.each(["invalid", "widget"])("should return null for role %j", (role) => {
 	expect.assertions(1);
 	const element = createElement("implicit-generic", role);
+	expect(resolveAriaRole(element, getRoleData)).toBeNull();
+});
+
+it.each(["", "  "])("should fall back to implicit role for empty role %j", (role) => {
+	expect.assertions(2);
+	const element = createElement("implicit-generic", role);
+	const result = resolveAriaRole(element, getRoleData);
+	expect(result?.data.role).toBe("generic");
+	expect(result?.explicit).toBe(false);
+});
+
+it("should return null for empty role when element has no implicit role", () => {
+	expect.assertions(1);
+	const element = createElement("no-role", "");
 	expect(resolveAriaRole(element, getRoleData)).toBeNull();
 });
 
