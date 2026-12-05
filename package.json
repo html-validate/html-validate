@@ -258,7 +258,7 @@
     "@jest/globals": "30.5.2",
     "@microsoft/api-extractor": "7.60.2",
     "@rollup/plugin-commonjs": "29.0.3",
-    "@rollup/plugin-json": "6.1.0",
+    "@rollup/plugin-json": "6.2.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@rollup/plugin-replace": "6.0.3",
     "@rollup/plugin-virtual": "3.0.3",
