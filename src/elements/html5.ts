@@ -1,3 +1,4 @@
+import { type DynamicValue } from "../dom";
 import { type MetaAttributeNamedRegex, type MetaDataTable } from "../meta";
 import { metadataHelper } from "../meta/helper";
 import { type HtmlElementLike } from "../meta/html-element-like";
@@ -76,6 +77,51 @@ function isInsideLandmark(node: HtmlElementLike): boolean {
 		'[role="region"]',
 	];
 	return Boolean(node.closest(selectors.join(",")));
+}
+
+/* "A button element is said to be a submit button if any of the following are true:
+ * - the type attribute is in the Auto state, both the command and commandfor
+ *   content attributes are not present, and the parent node is not a select
+ *   element; or
+ * - the type attribute is in the Submit Button state."
+ * https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element */
+function isButtonSubmitButton(node: HtmlElementLike): boolean {
+	const type = node.getAttribute("type");
+	if (type === "submit") {
+		return true;
+	}
+	if (type) {
+		return false;
+	}
+	return (
+		!node.hasAttribute("command") &&
+		!node.hasAttribute("commandfor") &&
+		!node.matches("select > button")
+	);
+}
+
+/* "The formaction, formenctype, formmethod, formnovalidate, and formtarget must
+ * not be specified if the element is not a submit button."
+ * https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element */
+function allowedIfButtonIsSubmitButton(
+	node: HtmlElementLike,
+	attr: string | DynamicValue | null | undefined,
+): string | null {
+	if (isButtonSubmitButton(node)) {
+		return null;
+	}
+	const type = node.getAttribute("type");
+	/* istanbul ignore next: tests run without dynamic elements */
+	if (type && typeof type !== "string") {
+		return null;
+	}
+	if (type) {
+		return allowedIfAttributeHasValue("type", ["submit"])(node, attr) ?? null;
+	}
+	return (
+		allowedIfAttributeIsAbsent("command", "commandfor")(node, attr) ??
+		"cannot be used when <button> is a child of <select>"
+	);
 }
 
 function hasWidthDescriptor(srcset: string): boolean {
@@ -830,10 +876,7 @@ export default {
 			listed: true,
 		},
 		labelable: true,
-		submitButton(node) {
-			const type = node.getAttribute("type");
-			return !type || type === "submit";
-		},
+		submitButton: isButtonSubmitButton,
 		attributes: {
 			autofocus: {
 				boolean: true,
@@ -870,21 +913,25 @@ export default {
 				reference: "id",
 			},
 			formaction: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 			},
+			/* "The enctype and formenctype content attributes are enumerated attributes
+			 * with the following keywords and states: [..]"
+			 * https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-attributes */
 			formenctype: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
+				enum: ["application/x-www-form-urlencoded", "multipart/form-data", "text/plain"],
 			},
 			formmethod: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 				enum: ["get", "post", "dialog"],
 			},
 			formnovalidate: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 				boolean: true,
 			},
 			formtarget: {
-				allowed: allowedIfAttributeHasValue("type", ["submit"], { defaultValue: "submit" }),
+				allowed: allowedIfButtonIsSubmitButton,
 				enum: [validBrowsingContextName, "_blank", "_self", "_parent", "_top"],
 			},
 			name: {
@@ -906,7 +953,10 @@ export default {
 			implicitRole: "button",
 		},
 		permittedContent: ["@phrasing"],
-		permittedDescendants: [{ exclude: ["@interactive"] }],
+		/* "Phrasing content, but there must be no interactive content descendant and
+		 * no descendant with the tabindex attribute specified."
+		 * https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element */
+		permittedDescendants: [{ exclude: ["@interactive", "[tabindex]"] }],
 		textContent: "accessible",
 	},
 

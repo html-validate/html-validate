@@ -37,7 +37,7 @@
 
 <!-- should not be allowed if type isn't submit -->
 <div id="invalid-form-overrides">
-	<button type="button" formaction formenctype formmethod="post" formnovalidate formtarget="_blank">
+	<button type="button" formaction formenctype="multipart/form-data" formmethod="post" formnovalidate formtarget="_blank">
 		lorem ipsum
 	</button>
 </div>
@@ -47,3 +47,58 @@
 
 <!-- invalid popovertargetaction value -->
 <button type="button" popovertargetaction="invalid">foo</button>
+
+<!-- should not allow descendant with tabindex -->
+<button type="button"><span tabindex="0">foo</span></button>
+<button type="button">
+	<span><span tabindex="-1">foo</span></span>
+</button>
+
+<!-- disallow invalid formenctype -->
+<button type="submit" formenctype="invalid">lorem ipsum</button>
+<button type="submit" formenctype>lorem ipsum</button>
+
+<!-- should not allow formaction on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formaction="/action" command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formaction="/action" commandfor="target">lorem ipsum</button>
+<select>
+	<button formaction="/action">lorem ipsum</button>
+</select>
+
+<!-- should not allow formenctype on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formenctype="multipart/form-data" command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formenctype="multipart/form-data" commandfor="target">lorem ipsum</button>
+<select>
+	<button formenctype="multipart/form-data">lorem ipsum</button>
+</select>
+
+<!-- should not allow formmethod on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formmethod="post" command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formmethod="post" commandfor="target">lorem ipsum</button>
+<select>
+	<button formmethod="post">lorem ipsum</button>
+</select>
+
+<!-- should not allow formnovalidate on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formnovalidate command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formnovalidate commandfor="target">lorem ipsum</button>
+<select>
+	<button formnovalidate>lorem ipsum</button>
+</select>
+
+<!-- should not allow formtarget on a button that is not a submit button -->
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formtarget="_blank" command="show-modal">lorem ipsum</button>
+<!-- [html-validate-disable-next no-implicit-button-type] -->
+<button formtarget="_blank" commandfor="target">lorem ipsum</button>
+<select>
+	<button formtarget="_blank">lorem ipsum</button>
+</select>
