@@ -1,4 +1,6 @@
 export { ariaNaming } from "./aria-naming";
+export { getAriaAttributeData, getKnownAriaAttributes } from "./aria-attributes";
+export { ariaSpecificationUrl, ariaVersionTag, ariaVersionTitle } from "./aria-specification";
 export { findPatternAttribute } from "./find-pattern-attribute";
 export { isForeign } from "./is-foreign";
 export { isInputDisabled } from "./is-input-disabled";
@@ -12,3 +14,4 @@ export { type TextClassificationOptions, TextClassification, classifyNodeText } 
 export { hasAltText } from "./has-alt-text";
 export { hasAriaLabel } from "./has-aria-label";
 export { partition } from "./partition";
+export { type ResolvedAriaRole, resolveAriaRole } from "./resolve-aria-role";
