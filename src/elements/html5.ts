@@ -446,8 +446,9 @@ export default {
 		permittedDescendants: [
 			/* "Transparent, but there must be no interactive content descendant, a
 			 * element descendant, or descendant with the tabindex attribute
-			 * specified." */
-			{ exclude: ["@interactive", "a"] },
+			 * specified."
+			 * https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element */
+			{ exclude: ["@interactive", "a", "[tabindex]"] },
 		],
 		aria: {
 			implicitRole(node) {

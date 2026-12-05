@@ -4,6 +4,9 @@
 <!-- should not allow interactive as content or descendant-->
 <a href="target"><button type="button">foo</button></a>
 <a href="target"><span><button type="button">foo</button></span></a>
+<a href="target"><span tabindex="0">foo</span></a>
+<a href="target"><span tabindex="-1">foo</span></a>
+<a href="target"><span><span tabindex="0">foo</span></span></a>
 
 <!-- should not allow nesting -->
 <a href="target"><span><a href="target">foo</a></span></a>
