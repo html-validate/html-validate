@@ -1,8 +1,11 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { describe, expect, it } from "@jest/globals";
 import { DOMTree, HtmlElement } from "../dom";
 import { type Location } from "../location";
 import { MetaTable } from "../meta";
 import { walk } from "./walk";
+
+const aria = getAriaData("1.2");
 
 const location: Location = {
 	filename: "mock",
@@ -15,10 +18,10 @@ const location: Location = {
 describe("walk.depthFirst()", () => {
 	it("should visit all nodes in correct order", () => {
 		expect.assertions(1);
-		const root = HtmlElement.rootNode(location);
-		const a = HtmlElement.createElement("a", location, { parent: root });
-		const b = HtmlElement.createElement("b", location, { parent: root });
-		const c = HtmlElement.createElement("c", location, { parent: b });
+		const root = HtmlElement.rootNode(location, aria);
+		const a = HtmlElement.createElement("a", location, { parent: root, aria });
+		const b = HtmlElement.createElement("b", location, { parent: root, aria });
+		const c = HtmlElement.createElement("c", location, { parent: b, aria });
 		const order: string[] = [];
 		walk.depthFirst(root, (node) => {
 			order.push(node.tagName);
@@ -28,11 +31,11 @@ describe("walk.depthFirst()", () => {
 
 	it("should handle DOMTree instance", () => {
 		expect.assertions(1);
-		const tree = new DOMTree(location);
+		const tree = new DOMTree(location, aria);
 		const table = new MetaTable();
-		const a = HtmlElement.createElement("a", location, { parent: tree.root });
-		const b = HtmlElement.createElement("b", location, { parent: tree.root });
-		const c = HtmlElement.createElement("c", location, { parent: b });
+		const a = HtmlElement.createElement("a", location, { parent: tree.root, aria });
+		const b = HtmlElement.createElement("b", location, { parent: tree.root, aria });
+		const c = HtmlElement.createElement("c", location, { parent: b, aria });
 		tree.resolveMeta(table);
 		const order: string[] = [];
 		walk.depthFirst(tree, (node) => {
@@ -43,7 +46,7 @@ describe("walk.depthFirst()", () => {
 
 	it("should throw error if DOMTree isn't ready", () => {
 		expect.assertions(1);
-		const tree = new DOMTree(location);
+		const tree = new DOMTree(location, aria);
 		expect(() => {
 			walk.depthFirst(tree, () => {
 				/* do nothing */

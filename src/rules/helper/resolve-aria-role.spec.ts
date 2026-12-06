@@ -5,6 +5,8 @@ import { type Location } from "../../location";
 import { MetaTable } from "../../meta";
 import { resolveAriaRole } from "./resolve-aria-role";
 
+const aria = getAriaData("1.2");
+
 const location: Location = {
 	filename: "inline",
 	line: 1,
@@ -29,6 +31,7 @@ table.init();
 function createElement(tagName: string, role?: string | DynamicValue | null): HtmlElement {
 	const element = HtmlElement.createElement(tagName, location, {
 		meta: table.getMetaFor(tagName),
+		aria,
 	});
 	if (role !== undefined) {
 		element.setAttribute("role", role, location, location, location);

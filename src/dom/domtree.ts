@@ -1,3 +1,4 @@
+import { type AriaModule } from "@html-validate/w3c-data/aria";
 import { type Location } from "../location";
 import { type MetaTable } from "../meta";
 import { walk } from "../utils/walk";
@@ -15,8 +16,8 @@ export class DOMTree {
 	/**
 	 * @internal
 	 */
-	public constructor(location: Location) {
-		this.root = HtmlElement.rootNode(location);
+	public constructor(location: Location, aria: AriaModule) {
+		this.root = HtmlElement.rootNode(location, aria);
 		this.active = this.root;
 		this.doctype = null;
 		this._readyState = "loading";

@@ -1,3 +1,4 @@
+import { type AriaModule } from "@html-validate/w3c-data/aria";
 import { type ResolvedConfig } from "../config";
 import { type Source } from "../context";
 import { type ProcessAttributeCallback, type ProcessElementContext } from "../context/source";
@@ -157,6 +158,7 @@ function parseDirectiveData(directive: string): [data: string, separator: string
 export class Parser {
 	private readonly event: EventHandler;
 	private readonly metaTable: MetaTable;
+	private readonly ariaData: AriaModule;
 	private currentNamespace: string = "";
 	private dom: DOMTree;
 
@@ -170,6 +172,7 @@ export class Parser {
 		this.event = new EventHandler();
 		this.dom = null as unknown as DOMTree;
 		this.metaTable = config.getMetaTable();
+		this.ariaData = config.getAriaData();
 	}
 
 	/**
@@ -196,13 +199,14 @@ export class Parser {
 		});
 
 		/* reset DOM in case there are multiple calls in the same session */
-		this.dom = new DOMTree({
+		const treeLocation = {
 			filename: source.filename,
 			offset: source.offset,
 			line: source.line,
 			column: source.column,
 			size: 0,
-		});
+		};
+		this.dom = new DOMTree(treeLocation, this.ariaData);
 
 		/* trigger any rules waiting for DOM load event */
 		this.trigger("dom:load", {
@@ -377,6 +381,7 @@ export class Parser {
 					closed: Node.CLOSED_OPEN,
 					meta: intermediaryMeta,
 					parent,
+					aria: this.ariaData,
 				});
 				element._setImplicit(true);
 				return element;
@@ -478,13 +483,10 @@ export class Parser {
 		const implicitParent = isStartTag ? this.peekImplicitOpen(startToken, baseParent) : null;
 		const parent = implicitParent ?? baseParent;
 
-		const node = HtmlElement.fromTokens(
-			startToken,
-			endToken,
-			parent,
-			this.metaTable,
-			this.currentNamespace,
-		);
+		const node = HtmlElement.fromTokens(startToken, endToken, parent, this.metaTable, {
+			aria: this.ariaData,
+			namespace: this.currentNamespace,
+		});
 		const isClosing = !isStartTag || node.closed !== Node.CLOSED_OPEN;
 		const isForeign = node.meta?.foreign;
 
@@ -691,7 +693,9 @@ export class Parser {
 		}
 
 		const active = this.dom.getActive();
-		const node = HtmlElement.fromTokens(startToken, endToken, active, this.metaTable);
+		const node = HtmlElement.fromTokens(startToken, endToken, active, this.metaTable, {
+			aria: this.ariaData,
+		});
 
 		active._setEndTagLocation(sliceLocation(startToken.location, 2));
 		this.closeElement(source, node, active, endToken.location);

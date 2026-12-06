@@ -1,3 +1,4 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { type Resolver, Config, staticResolver } from "../config";
 import { ConfigError } from "../config/error";
@@ -10,6 +11,8 @@ import { Parser } from "../parser";
 import { Rule } from "../rule";
 import { type Transformer, TRANSFORMER_API, transformSource } from "../transform";
 import { type Plugin } from "./plugin";
+
+const aria = getAriaData("1.2");
 
 let mockPlugin: Plugin;
 let config: Config;
@@ -323,7 +326,7 @@ describe("Plugin", () => {
 			const metaTable = await config.getMetaTable();
 			const a = metaTable.getMetaFor("my-element");
 			const b = metaTable.getMetaFor("my-element:real");
-			const node = HtmlElement.createElement("my-element", location, { meta: a });
+			const node = HtmlElement.createElement("my-element", location, { meta: a, aria });
 			node.loadMeta(b!);
 			expect(node.meta).toEqual({
 				tagName: "my-element",

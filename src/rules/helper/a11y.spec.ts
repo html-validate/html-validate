@@ -1,3 +1,4 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { beforeAll, describe, expect, it, jest } from "@jest/globals";
 import { Config } from "../../config";
 import { HtmlElement } from "../../dom";
@@ -12,6 +13,8 @@ import {
 	isPresentation,
 	isStyleHidden,
 } from "./a11y";
+
+const aria = getAriaData("1.2");
 
 const location: Location = {
 	filename: "inline",
@@ -136,7 +139,7 @@ describe("a11y helpers", () => {
 
 		it("should handle missing parent", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(inAccessibilityTree(node)).toBeTruthy();
 		});
 	});
@@ -210,7 +213,7 @@ describe("a11y helpers", () => {
 
 		it("should handle missing parent", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(isAriaHidden(node)).toBeFalsy();
 		});
 
@@ -299,7 +302,7 @@ describe("a11y helpers", () => {
 
 		it("should handle missing parent", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(isHTMLHidden(node)).toBeFalsy();
 		});
 
@@ -389,7 +392,7 @@ describe("a11y helpers", () => {
 
 		it("should handle missing parent", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(isInert(node)).toBeFalsy();
 		});
 
@@ -582,7 +585,7 @@ describe("a11y helpers", () => {
 
 		it("should handle missing parent", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(isPresentation(node)).toBeFalsy();
 		});
 	});

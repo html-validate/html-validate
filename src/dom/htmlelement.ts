@@ -1,3 +1,4 @@
+import { type AriaModule, getAriaData } from "@html-validate/w3c-data/aria";
 import { type TagCloseToken, type TagOpenToken } from "../lexer";
 import { type Location, sliceLocation } from "../location";
 import { type MetaElement, MetaCopyableProperty, setMetaProperty } from "../meta/element";
@@ -31,11 +32,13 @@ interface HtmlElementDetails {
 	closed: NodeClosed;
 	meta: MetaElement | null;
 	location: Location;
+	aria: AriaModule;
 }
 
 interface HtmlElementRootDetails {
 	nodeType: typeof Node.DOCUMENT_NODE;
 	location: Location;
+	aria: AriaModule;
 }
 
 /**
@@ -83,6 +86,7 @@ export class HtmlElement extends DOMNode {
 	private _ownerDocument: HtmlElement | null;
 	private _endTagLocation: Location | null;
 	private _implicit: boolean;
+	private readonly ariaData: AriaModule;
 
 	/** @internal */
 	public readonly _adapter: HtmlElementLike;
@@ -95,6 +99,7 @@ export class HtmlElement extends DOMNode {
 		closed?: NodeClosed;
 		meta?: MetaElement | null;
 		location: Location;
+		aria: AriaModule;
 	}) {
 		const {
 			nodeType,
@@ -103,6 +108,7 @@ export class HtmlElement extends DOMNode {
 			closed = Node.CLOSED_END_TAG,
 			meta = null,
 			location,
+			aria,
 		} = details;
 		super(nodeType, tagName, location);
 
@@ -121,6 +127,7 @@ export class HtmlElement extends DOMNode {
 		this._ownerDocument = null;
 		this._endTagLocation = null;
 		this._implicit = false;
+		this.ariaData = aria;
 		this._adapter = createAdapter(this);
 
 		if (!parent) {
@@ -149,14 +156,63 @@ export class HtmlElement extends DOMNode {
 	 * @since 8.22.0
 	 * @param tagName - Element tagname.
 	 * @param location - Element location.
+	 * @param details - Additional element details. `aria` must be the configured
+	 * ARIA data (`ResolvedConfig.getAriaData()`).
+	 */
+	public static createElement(
+		tagName: string,
+		location: Location,
+		details: {
+			closed?: NodeClosed;
+			meta?: MetaElement | null;
+			parent?: HtmlElement;
+			aria: AriaModule;
+		},
+	): HtmlElement;
+
+	/**
+	 * Manually create a new element without passing ARIA data. This is primary
+	 * useful for test-cases. While the API is public it is not meant for general
+	 * consumption and is not guaranteed to be stable across versions.
+	 *
+	 * Use at your own risk. Prefer to use [[Parser]] to parse a string of markup
+	 * instead.
+	 *
+	 * @public
+	 * @since 8.22.0
+	 * @deprecated Pass the configured ARIA data (`ResolvedConfig.getAriaData()`)
+	 * as `details.aria`. When omitted it defaults to WAI-ARIA 1.2. It will be
+	 * required in the next major version.
+	 * @param tagName - Element tagname.
+	 * @param location - Element location.
 	 * @param details - Additional element details.
 	 */
 	public static createElement(
 		tagName: string,
 		location: Location,
-		details: { closed?: NodeClosed; meta?: MetaElement | null; parent?: HtmlElement } = {},
+		details?: {
+			closed?: NodeClosed;
+			meta?: MetaElement | null;
+			parent?: HtmlElement;
+		},
+	): HtmlElement;
+
+	public static createElement(
+		tagName: string,
+		location: Location,
+		details: {
+			closed?: NodeClosed;
+			meta?: MetaElement | null;
+			parent?: HtmlElement;
+			aria?: AriaModule;
+		} = {},
 	): HtmlElement {
-		const { closed = Node.CLOSED_END_TAG, meta = null, parent = null } = details;
+		const {
+			closed = Node.CLOSED_END_TAG,
+			meta = null,
+			parent = null,
+			aria = getAriaData("1.2"),
+		} = details;
 		return new HtmlElement({
 			nodeType: Node.ELEMENT_NODE,
 			tagName,
@@ -164,16 +220,18 @@ export class HtmlElement extends DOMNode {
 			closed,
 			meta,
 			location,
+			aria,
 		});
 	}
 
 	/**
 	 * @internal
 	 */
-	public static rootNode(location: Location): HtmlElement {
+	public static rootNode(location: Location, aria: AriaModule): HtmlElement {
 		const root = new HtmlElement({
 			nodeType: Node.DOCUMENT_NODE,
 			location,
+			aria,
 		});
 		root.setAnnotation("#document");
 		return root;
@@ -182,15 +240,17 @@ export class HtmlElement extends DOMNode {
 	/**
 	 * @internal
 	 *
-	 * @param namespace - If given it is appended to the tagName.
+	 * @param options - `aria` is the ARIA data module for the configured ARIA
+	 * version, `namespace` is appended to the tagName if given.
 	 */
 	public static fromTokens(
 		startToken: TagOpenToken,
 		endToken: TagCloseToken,
 		parent: HtmlElement | null,
 		metaTable: MetaTable | null,
-		namespace: string = "",
+		options: { aria: AriaModule; namespace?: string },
 	): HtmlElement {
+		const { aria, namespace = "" } = options;
 		const name = startToken.data[2];
 		if (!name) {
 			throw new Error("tagName cannot be empty");
@@ -211,6 +271,7 @@ export class HtmlElement extends DOMNode {
 			closed,
 			meta,
 			location,
+			aria,
 		});
 	}
 

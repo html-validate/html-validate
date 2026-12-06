@@ -1,9 +1,12 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { describe, expect, it } from "@jest/globals";
 import { type Location } from "../location";
 import { DynamicValue } from "./dynamic-value";
 import { HtmlElement } from "./htmlelement";
 import { Node } from "./nodetype";
 import { TextNode, isTextNode } from "./text";
+
+const aria = getAriaData("1.2");
 
 const location: Location = {
 	filename: "inline",
@@ -60,8 +63,8 @@ describe("isTextNode()", () => {
 
 	it("should return false for other nodes", () => {
 		expect.assertions(2);
-		const element = HtmlElement.createElement("div", location);
-		const document = HtmlElement.rootNode(location);
+		const element = HtmlElement.createElement("div", location, { aria });
+		const document = HtmlElement.rootNode(location, aria);
 		expect(isTextNode(element)).toBeFalsy();
 		expect(isTextNode(document)).toBeFalsy();
 	});

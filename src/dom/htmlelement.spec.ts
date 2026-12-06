@@ -1,3 +1,4 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { beforeAll, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { Config } from "../config";
 import { type Source } from "../context";
@@ -8,6 +9,8 @@ import { Parser } from "../parser";
 import { processAttribute } from "../transform/mocks/attribute";
 import { DynamicValue } from "./dynamic-value";
 import { Attribute, HtmlElement, Node } from ".";
+
+const aria = getAriaData("1.2");
 
 interface LocationSpec {
 	column: number;
@@ -81,7 +84,7 @@ describe("HtmlElement", () => {
 		it("should create HtmlElement from tokens", () => {
 			expect.assertions(4);
 			const [startToken, endToken] = createTokens("foo"); // <foo>
-			const node = HtmlElement.fromTokens(startToken, endToken, null, null);
+			const node = HtmlElement.fromTokens(startToken, endToken, null, null, { aria });
 			expect(node.nodeName).toBe("foo");
 			expect(node.tagName).toBe("foo");
 			expect(node.location).toEqual({
@@ -98,7 +101,7 @@ describe("HtmlElement", () => {
 			expect.assertions(1);
 			const [startToken, endToken] = createTokens(""); // <foo>
 			expect(() => {
-				HtmlElement.fromTokens(startToken, endToken, null, null);
+				HtmlElement.fromTokens(startToken, endToken, null, null, { aria });
 			}).toThrow("tagName cannot be empty");
 		});
 
@@ -106,9 +109,9 @@ describe("HtmlElement", () => {
 			expect.assertions(2);
 			const [startToken1, endToken1] = createTokens("foo", true); //  <foo>
 			const [startToken2, endToken2] = createTokens("foo", false); // </foo>
-			const parent = HtmlElement.createElement("parent", location);
-			const open = HtmlElement.fromTokens(startToken1, endToken1, parent, null);
-			const close = HtmlElement.fromTokens(startToken2, endToken2, parent, null);
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const open = HtmlElement.fromTokens(startToken1, endToken1, parent, null, { aria });
+			const close = HtmlElement.fromTokens(startToken2, endToken2, parent, null, { aria });
 			expect(open.parent).toBeDefined();
 			expect(close.parent).toBeNull();
 		});
@@ -119,7 +122,7 @@ describe("HtmlElement", () => {
 			const foo: MetaData = mockEntry();
 			const table = new MetaTable();
 			table.loadFromObject({ foo });
-			const node = HtmlElement.fromTokens(startToken, endToken, null, table);
+			const node = HtmlElement.fromTokens(startToken, endToken, null, table, { aria });
 			expect(node.meta).toEqual(expect.objectContaining(foo));
 		});
 
@@ -129,14 +132,14 @@ describe("HtmlElement", () => {
 			const foo: MetaData = mockEntry({ void: true });
 			const table = new MetaTable();
 			table.loadFromObject({ foo });
-			const node = HtmlElement.fromTokens(startToken, endToken, null, table);
+			const node = HtmlElement.fromTokens(startToken, endToken, null, table, { aria });
 			expect(node.closed).toEqual(Node.CLOSED_VOID_OMITTED);
 		});
 
 		it("should set closed for self-closed end tag", () => {
 			expect.assertions(1);
 			const [startToken, endToken] = createTokens("foo", true, true); // <foo/>
-			const node = HtmlElement.fromTokens(startToken, endToken, null, null);
+			const node = HtmlElement.fromTokens(startToken, endToken, null, null, { aria });
 			expect(node.closed).toEqual(Node.CLOSED_VOID_SELF_CLOSED);
 		});
 
@@ -147,7 +150,10 @@ describe("HtmlElement", () => {
 			const svgTitle: MetaData = mockEntry();
 			const table = new MetaTable();
 			table.loadFromObject({ title, "svg:title": svgTitle });
-			const node = HtmlElement.fromTokens(startToken, endToken, null, table, "svg");
+			const node = HtmlElement.fromTokens(startToken, endToken, null, table, {
+				aria,
+				namespace: "svg",
+			});
 			expect(node.nodeName).toBe("svg:title");
 			expect(node.tagName).toBe("svg:title");
 			expect(node.meta).toEqual(
@@ -161,14 +167,14 @@ describe("HtmlElement", () => {
 	describe("annotatedName", () => {
 		it("should use annotation if set", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("my-element", location);
+			const node = HtmlElement.createElement("my-element", location, { aria });
 			node.setAnnotation("my annotation");
 			expect(node.annotatedName).toBe("my annotation");
 		});
 
 		it("should default to <tagName>", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("my-element", location);
+			const node = HtmlElement.createElement("my-element", location, { aria });
 			expect(node.annotatedName).toBe("<my-element>");
 		});
 	});
@@ -176,21 +182,21 @@ describe("HtmlElement", () => {
 	describe("ariaLabelledby", () => {
 		it("should return list of id's", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("div", location);
+			const node = HtmlElement.createElement("div", location, { aria });
 			node.setAttribute("aria-labelledby", "foo bar baz", location, location, location);
 			expect(node.ariaLabelledby).toEqual(["foo", "bar", "baz"]);
 		});
 
 		it("should trim whitespace", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("div", location);
+			const node = HtmlElement.createElement("div", location, { aria });
 			node.setAttribute("aria-labelledby", " foo bar ", location, location, location);
 			expect(node.ariaLabelledby).toEqual(["foo", "bar"]);
 		});
 
 		it("should return dynamic attribute as is", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("div", location);
+			const node = HtmlElement.createElement("div", location, { aria });
 			const attr = new DynamicValue("expr");
 			node.setAttribute("aria-labelledby", attr, location, location, location);
 			expect(node.ariaLabelledby).toBe(attr);
@@ -198,20 +204,20 @@ describe("HtmlElement", () => {
 
 		it("should return null if attribute is unset", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("div", location);
+			const node = HtmlElement.createElement("div", location, { aria });
 			expect(node.ariaLabelledby).toBeNull();
 		});
 
 		it("should return null if attribute is empty", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("div", location);
+			const node = HtmlElement.createElement("div", location, { aria });
 			node.setAttribute("aria-labelledby", "", location, location, location);
 			expect(node.ariaLabelledby).toBeNull();
 		});
 
 		it("should return null if attribute is whitespace only", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("div", location);
+			const node = HtmlElement.createElement("div", location, { aria });
 			node.setAttribute("aria-labelledby", " ", location, location, location);
 			expect(node.ariaLabelledby).toBeNull();
 		});
@@ -219,7 +225,7 @@ describe("HtmlElement", () => {
 
 	it("rootNode()", () => {
 		expect.assertions(4);
-		const node = HtmlElement.rootNode(location);
+		const node = HtmlElement.rootNode(location, aria);
 		expect(node.isRootElement()).toBeTruthy();
 		expect(node.nodeType).toEqual(Node.DOCUMENT_NODE);
 		expect(node.nodeName).toBe("#document");
@@ -237,23 +243,23 @@ describe("HtmlElement", () => {
 
 		it("should return null for a detached element", () => {
 			expect.assertions(1);
-			const element = HtmlElement.createElement("div", location);
+			const element = HtmlElement.createElement("div", location, { aria });
 			expect(element.ownerDocument).toBeNull();
 		});
 
 		it("should stay unowned when attached to an ownerless parent", () => {
 			expect.assertions(2);
-			const parent = HtmlElement.createElement("div", location);
-			const child = HtmlElement.createElement("span", location, { parent });
+			const parent = HtmlElement.createElement("div", location, { aria });
+			const child = HtmlElement.createElement("span", location, { parent, aria });
 			expect(child.parent).toBe(parent);
 			expect(child.ownerDocument).toBeNull();
 		});
 
 		it("should assign ownership when an unowned subtree is attached", () => {
 			expect.assertions(2);
-			const root = HtmlElement.rootNode(location);
-			const parent = HtmlElement.createElement("div", location);
-			const child = HtmlElement.createElement("span", location, { parent });
+			const root = HtmlElement.rootNode(location, aria);
+			const parent = HtmlElement.createElement("div", location, { aria });
+			const child = HtmlElement.createElement("span", location, { parent, aria });
 			root.append(parent);
 			expect(parent.ownerDocument).toBe(root);
 			expect(child.ownerDocument).toBe(root);
@@ -261,9 +267,9 @@ describe("HtmlElement", () => {
 
 		it("should not reassign ownership to an already-owned descendant", () => {
 			expect.assertions(3);
-			const root = HtmlElement.rootNode(location);
-			const parent = HtmlElement.createElement("div", location, { parent: root });
-			const child = HtmlElement.createElement("span", location, { parent: root });
+			const root = HtmlElement.rootNode(location, aria);
+			const parent = HtmlElement.createElement("div", location, { parent: root, aria });
+			const child = HtmlElement.createElement("span", location, { parent: root, aria });
 			parent.append(child);
 			expect(parent.ownerDocument).toBe(root);
 			expect(child.ownerDocument).toBe(root);
@@ -272,9 +278,9 @@ describe("HtmlElement", () => {
 
 		it("should throw when attaching an owned node to an ownerless parent", () => {
 			expect.assertions(5);
-			const ownerDocument = HtmlElement.rootNode(location);
-			const parent = HtmlElement.createElement("div", location);
-			const child = HtmlElement.createElement("span", location, { parent: ownerDocument });
+			const ownerDocument = HtmlElement.rootNode(location, aria);
+			const parent = HtmlElement.createElement("div", location, { aria });
+			const child = HtmlElement.createElement("span", location, { parent: ownerDocument, aria });
 			expect(() => {
 				parent.append(child);
 			}).toThrow("DOMException: cannot reassign ownerDocument");
@@ -286,9 +292,9 @@ describe("HtmlElement", () => {
 
 		it("should throw when appending an owned node into another document", () => {
 			expect.assertions(5);
-			const ownerDocument = HtmlElement.rootNode(location);
-			const destination = HtmlElement.rootNode(location);
-			const element = HtmlElement.createElement("div", location, { parent: ownerDocument });
+			const ownerDocument = HtmlElement.rootNode(location, aria);
+			const destination = HtmlElement.rootNode(location, aria);
+			const element = HtmlElement.createElement("div", location, { parent: ownerDocument, aria });
 			expect(() => {
 				destination.append(element);
 			}).toThrow("DOMException: cannot reassign ownerDocument");
@@ -300,9 +306,9 @@ describe("HtmlElement", () => {
 
 		it("should throw before inserting an owned node into another document", () => {
 			expect.assertions(5);
-			const ownerDocument = HtmlElement.rootNode(location);
-			const destination = HtmlElement.rootNode(location);
-			const element = HtmlElement.createElement("div", location, { parent: ownerDocument });
+			const ownerDocument = HtmlElement.rootNode(location, aria);
+			const destination = HtmlElement.rootNode(location, aria);
+			const element = HtmlElement.createElement("div", location, { parent: ownerDocument, aria });
 			expect(() => {
 				destination.insertBefore(element, null);
 			}).toThrow("DOMException: cannot reassign ownerDocument");
@@ -315,14 +321,14 @@ describe("HtmlElement", () => {
 
 	it("id property should return element id", () => {
 		expect.assertions(1);
-		const el = HtmlElement.createElement("foo", location);
+		const el = HtmlElement.createElement("foo", location, { aria });
 		el.setAttribute("id", "bar", location, location, null);
 		expect(el.id).toBe("bar");
 	});
 
 	it("id property should return null if no id attribute exists", () => {
 		expect.assertions(1);
-		const el = HtmlElement.createElement("foo", location);
+		const el = HtmlElement.createElement("foo", location, { aria });
 		expect(el.id).toBeNull();
 	});
 
@@ -333,10 +339,10 @@ describe("HtmlElement", () => {
 		let c: HtmlElement;
 
 		beforeAll(() => {
-			root = HtmlElement.createElement("root", location);
-			a = HtmlElement.createElement("a", location, { parent: root });
-			b = HtmlElement.createElement("b", location, { parent: root });
-			c = HtmlElement.createElement("c", location, { parent: root });
+			root = HtmlElement.createElement("root", location, { aria });
+			a = HtmlElement.createElement("a", location, { parent: root, aria });
+			b = HtmlElement.createElement("b", location, { parent: root, aria });
+			c = HtmlElement.createElement("c", location, { parent: root, aria });
 		});
 
 		it("firstElementChild should return first child element", () => {
@@ -362,10 +368,10 @@ describe("HtmlElement", () => {
 
 	it("previousSibling should return node before this node", () => {
 		expect.assertions(3);
-		const root = HtmlElement.createElement("root", location);
-		const a = HtmlElement.createElement("a", location, { parent: root });
-		const b = HtmlElement.createElement("b", location, { parent: root });
-		const c = HtmlElement.createElement("c", location, { parent: root });
+		const root = HtmlElement.createElement("root", location, { aria });
+		const a = HtmlElement.createElement("a", location, { parent: root, aria });
+		const b = HtmlElement.createElement("b", location, { parent: root, aria });
+		const c = HtmlElement.createElement("c", location, { parent: root, aria });
 		expect(c.previousSibling).toEqual(b);
 		expect(b.previousSibling).toEqual(a);
 		expect(a.previousSibling).toBeNull();
@@ -373,10 +379,10 @@ describe("HtmlElement", () => {
 
 	it("nextSibling should return node after this node", () => {
 		expect.assertions(3);
-		const root = HtmlElement.createElement("root", location);
-		const a = HtmlElement.createElement("a", location, { parent: root });
-		const b = HtmlElement.createElement("b", location, { parent: root });
-		const c = HtmlElement.createElement("c", location, { parent: root });
+		const root = HtmlElement.createElement("root", location, { aria });
+		const a = HtmlElement.createElement("a", location, { parent: root, aria });
+		const b = HtmlElement.createElement("b", location, { parent: root, aria });
+		const c = HtmlElement.createElement("c", location, { parent: root, aria });
 		expect(a.nextSibling).toEqual(b);
 		expect(b.nextSibling).toEqual(c);
 		expect(c.nextSibling).toBeNull();
@@ -386,10 +392,10 @@ describe("HtmlElement", () => {
 		it("should return list of siblings", () => {
 			expect.assertions(1);
 			expect.assertions(3);
-			const root = HtmlElement.createElement("root", location);
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
-			const c = HtmlElement.createElement("c", location, { parent: root });
+			const root = HtmlElement.createElement("root", location, { aria });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
+			const c = HtmlElement.createElement("c", location, { parent: root, aria });
 			expect(a.siblings).toEqual([a, b, c]);
 			expect(b.siblings).toEqual([a, b, c]);
 			expect(c.siblings).toEqual([a, b, c]);
@@ -397,7 +403,7 @@ describe("HtmlElement", () => {
 
 		it("should handle detached elements", () => {
 			expect.assertions(1);
-			const element = HtmlElement.createElement("span", location);
+			const element = HtmlElement.createElement("span", location, { aria });
 			expect(element.siblings).toEqual([element]);
 		});
 	});
@@ -405,7 +411,7 @@ describe("HtmlElement", () => {
 	describe("attributes getter", () => {
 		it("should return list of all attributes", () => {
 			expect.assertions(2);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.setAttribute("foo", "a", location, location, location);
 			node.setAttribute("bar", "b", location, location, location);
 			expect(node.attributes).toEqual([expect.any(Attribute), expect.any(Attribute)]);
@@ -417,7 +423,7 @@ describe("HtmlElement", () => {
 
 		it("should handle duplicated or aliased attributes", () => {
 			expect.assertions(2);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.setAttribute("foo", "a", location, location, location);
 			node.setAttribute("foo", "b", location, location, location);
 			expect(node.attributes).toEqual([expect.any(Attribute), expect.any(Attribute)]);
@@ -430,7 +436,7 @@ describe("HtmlElement", () => {
 
 	it("hasAttribute()", () => {
 		expect.assertions(2);
-		const node = HtmlElement.createElement("foo", location);
+		const node = HtmlElement.createElement("foo", location, { aria });
 		node.setAttribute("foo", "", location, location, null);
 		expect(node.hasAttribute("foo")).toBeTruthy();
 		expect(node.hasAttribute("bar")).toBeFalsy();
@@ -439,7 +445,7 @@ describe("HtmlElement", () => {
 	describe("getAttribute()", () => {
 		it("should get attribute", () => {
 			expect.assertions(3);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			const keyLocation = createLocation({ column: 1, size: 3 });
 			const valueLocation = createLocation({ column: 5, size: 5 });
 			node.setAttribute("foo", "value", location, keyLocation, valueLocation);
@@ -456,7 +462,7 @@ describe("HtmlElement", () => {
 
 		it("should return first instance if attribute is duplicated", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			const keyLocation = createLocation({ column: 1, size: 3 });
 			const valueLocation = createLocation({ column: 5, size: 5 });
 			node.setAttribute("foo", "a", location, keyLocation, valueLocation);
@@ -471,7 +477,7 @@ describe("HtmlElement", () => {
 
 		it("should get duplicated attributes if requested", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			const keyLocation = createLocation({ column: 1, size: 3 });
 			const valueLocation = createLocation({ column: 5, size: 5 });
 			node.setAttribute("foo", "a", location, keyLocation, valueLocation);
@@ -490,7 +496,7 @@ describe("HtmlElement", () => {
 
 		it("should ignore case", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			const keyLocation = createLocation({ column: 1, size: 3 });
 			const valueLocation = createLocation({ column: 5, size: 5 });
 			node.setAttribute("foo", "bar", location, keyLocation, valueLocation);
@@ -506,14 +512,14 @@ describe("HtmlElement", () => {
 	describe("getAttributeValue", () => {
 		it("should get attribute value", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.setAttribute("bar", "value", location, location, null);
 			expect(node.getAttributeValue("bar")).toBe("value");
 		});
 
 		it("should get attribute expression for dynamic values", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			const dynamic = new DynamicValue("{{ interpolated }}");
 			node.setAttribute("bar", dynamic, location, location, null);
 			expect(node.getAttributeValue("bar")).toBe("{{ interpolated }}");
@@ -521,13 +527,13 @@ describe("HtmlElement", () => {
 
 		it("should return null for missing attributes", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(node.getAttributeValue("bar")).toBeNull();
 		});
 
 		it("should return null for boolean attributes", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.setAttribute("bar", null, location, location, null);
 			expect(node.getAttributeValue("bar")).toBeNull();
 		});
@@ -536,20 +542,20 @@ describe("HtmlElement", () => {
 	describe("classList", () => {
 		it("should return list of classes", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.setAttribute("class", "foo bar baz", location, location, null);
 			expect(Array.from(node.classList)).toEqual(["foo", "bar", "baz"]);
 		});
 
 		it("should return empty list when class is missing", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(Array.from(node.classList)).toEqual([]);
 		});
 
 		it("should handle duplicate (or aliased) class attribute", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.setAttribute("class", "foo", location, location, null);
 			node.setAttribute("class", "bar", location, location, null);
 			expect(Array.from(node.classList)).toEqual(["foo", "bar"]);
@@ -557,7 +563,7 @@ describe("HtmlElement", () => {
 
 		it("should ignore dynamic values", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.setAttribute("class", new DynamicValue("dynamic"), location, location, null);
 			expect(Array.from(node.classList)).toEqual([]);
 		});
@@ -566,7 +572,7 @@ describe("HtmlElement", () => {
 	describe("appendText()", () => {
 		it("should add text to element", () => {
 			expect.assertions(2);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.appendText("foo", location);
 			node.appendText("bar", location);
 			expect(node.childNodes).toHaveLength(2);
@@ -575,7 +581,7 @@ describe("HtmlElement", () => {
 
 		it("should handle dynamic text", () => {
 			expect.assertions(2);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			node.appendText({ dynamic: "expr" }, location);
 			expect(node.childNodes).toHaveLength(1);
 			expect(node.textContent).toBe("expr");
@@ -583,7 +589,7 @@ describe("HtmlElement", () => {
 
 		it("should handle DynamicValue (deprecated)", () => {
 			expect.assertions(2);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- need to ensure deprecated function still works as intended */
 			node.appendText(new DynamicValue("expr"), location);
 			expect(node.childNodes).toHaveLength(1);
@@ -594,7 +600,7 @@ describe("HtmlElement", () => {
 	describe("should calculate depth", () => {
 		it("for nodes without parent", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("foo", location);
+			const node = HtmlElement.createElement("foo", location, { aria });
 			expect(node.depth).toBe(0);
 		});
 
@@ -769,7 +775,7 @@ describe("HtmlElement", () => {
 
 		it("root element should not receive selector", () => {
 			expect.assertions(1);
-			const el = HtmlElement.rootNode(location);
+			const el = HtmlElement.rootNode(location, aria);
 			expect(el.generateSelector()).toBeNull();
 		});
 	});
@@ -777,15 +783,15 @@ describe("HtmlElement", () => {
 	describe("is()", () => {
 		it("should match tagname", () => {
 			expect.assertions(2);
-			const el = HtmlElement.createElement("foo", location);
+			const el = HtmlElement.createElement("foo", location, { aria });
 			expect(el.is("foo")).toBeTruthy();
 			expect(el.is("bar")).toBeFalsy();
 		});
 
 		it("should match case-insensitive", () => {
 			expect.assertions(4);
-			const a = HtmlElement.createElement("foo", location);
-			const b = HtmlElement.createElement("BAR", location);
+			const a = HtmlElement.createElement("foo", location, { aria });
+			const b = HtmlElement.createElement("BAR", location, { aria });
 			expect(a.is("foo")).toBeTruthy();
 			expect(a.is("FOO")).toBeTruthy();
 			expect(b.is("bar")).toBeTruthy();
@@ -794,7 +800,7 @@ describe("HtmlElement", () => {
 
 		it("should match any tag when using asterisk", () => {
 			expect.assertions(1);
-			const el = HtmlElement.createElement("foo", location);
+			const el = HtmlElement.createElement("foo", location, { aria });
 			expect(el.is("*")).toBeTruthy();
 		});
 	});
@@ -807,7 +813,7 @@ describe("HtmlElement", () => {
 		} as MetaElement;
 
 		beforeEach(() => {
-			node = HtmlElement.createElement("my-element", location, { meta: original });
+			node = HtmlElement.createElement("my-element", location, { meta: original, aria });
 		});
 
 		it("should overwrite copyable properties", () => {
@@ -830,7 +836,7 @@ describe("HtmlElement", () => {
 
 		it("should handle when original meta is null", () => {
 			expect.assertions(1);
-			const node = HtmlElement.createElement("my-element", location);
+			const node = HtmlElement.createElement("my-element", location, { aria });
 			node.loadMeta({ flow: false } as MetaElement);
 			expect(node.meta?.flow).toBe(false);
 		});
@@ -921,6 +927,7 @@ describe("HtmlElement", () => {
 			expect.assertions(1);
 			const element = HtmlElement.createElement("button", location, {
 				meta: { labelable: true } as MetaElement,
+				aria,
 			});
 			expect(element.isLabelable).toBe(true);
 		});
@@ -933,6 +940,7 @@ describe("HtmlElement", () => {
 						return node.hasAttribute("data-labelable");
 					},
 				} as MetaElement,
+				aria,
 			});
 			expect(element.isLabelable).toBe(false);
 			element.setAttribute("data-labelable", null, location, location, null);
@@ -941,7 +949,7 @@ describe("HtmlElement", () => {
 
 		it("should return false when metadata is missing", () => {
 			expect.assertions(1);
-			const element = HtmlElement.createElement("custom-element", location);
+			const element = HtmlElement.createElement("custom-element", location, { aria });
 			expect(element.isLabelable).toBe(false);
 		});
 	});
@@ -1252,22 +1260,22 @@ describe("HtmlElement", () => {
 	describe("someChildren()", () => {
 		it("should return true if any child node evaluates to true", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
+			const root = HtmlElement.createElement("root", location, { aria });
 			/* eslint-disable-next-line @typescript-eslint/no-unused-vars -- for consistency */
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
-			const c = HtmlElement.createElement("c", location, { parent: b });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
+			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			const result = root.someChildren((node: HtmlElement) => node.tagName === c.tagName);
 			expect(result).toBeTruthy();
 		});
 
 		it("should return false if no child node evaluates to true", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
+			const root = HtmlElement.createElement("root", location, { aria });
 			/* eslint-disable @typescript-eslint/no-unused-vars -- for consistency */
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
-			const c = HtmlElement.createElement("c", location, { parent: b });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
+			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			/* eslint-enable @typescript-eslint/no-unused-vars */
 			const result = root.someChildren(() => false);
 			expect(result).toBeFalsy();
@@ -1275,11 +1283,11 @@ describe("HtmlElement", () => {
 
 		it("should short-circuit when first node evalutes to true", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
+			const root = HtmlElement.createElement("root", location, { aria });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
 			/* eslint-disable-next-line @typescript-eslint/no-unused-vars -- for consistency */
-			const c = HtmlElement.createElement("c", location, { parent: b });
+			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			const order: string[] = [];
 			root.someChildren((node: HtmlElement) => {
 				order.push(node.tagName);
@@ -1292,11 +1300,11 @@ describe("HtmlElement", () => {
 	describe("everyChildren()", () => {
 		it("should return true if all nodes evaluates to true", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
+			const root = HtmlElement.createElement("root", location, { aria });
 			/* eslint-disable @typescript-eslint/no-unused-vars -- for consistency */
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
-			const c = HtmlElement.createElement("c", location, { parent: b });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
+			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			/* eslint-enable @typescript-eslint/no-unused-vars */
 			const result = root.everyChildren(() => true);
 			expect(result).toBeTruthy();
@@ -1304,11 +1312,11 @@ describe("HtmlElement", () => {
 
 		it("should return false if any nodes evaluates to false", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
+			const root = HtmlElement.createElement("root", location, { aria });
 			/* eslint-disable @typescript-eslint/no-unused-vars -- for consistency */
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
-			const c = HtmlElement.createElement("c", location, { parent: b });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
+			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			/* eslint-enable @typescript-eslint/no-unused-vars */
 			const result = root.everyChildren((node: HtmlElement) => node.tagName !== b.tagName);
 			expect(result).toBeFalsy();
@@ -1318,37 +1326,61 @@ describe("HtmlElement", () => {
 	describe("find()", () => {
 		it("should visit all nodes until callback evaluates to true", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
+			const root = HtmlElement.createElement("root", location, { aria });
 			/* eslint-disable @typescript-eslint/no-unused-vars -- for consistency */
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
-			const c = HtmlElement.createElement("c", location, { parent: b });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
+			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			/* eslint-enable @typescript-eslint/no-unused-vars */
 			const result = root.find((node: HtmlElement) => node.tagName === b.tagName);
 			expect(result?.tagName).toBe(b.tagName);
 		});
 	});
 
+	describe("createElement()", () => {
+		it("should use given ARIA data", () => {
+			expect.assertions(1);
+			const aria13 = getAriaData("1.3");
+			const node = HtmlElement.createElement("foo", location, { aria: aria13 });
+			expect(getPrivateAriaData(node)).toBe(aria13);
+		});
+
+		it("should default to ARIA 1.2 when ARIA data is omitted (deprecated)", () => {
+			expect.assertions(2);
+			let node: HtmlElement | undefined;
+			expect(() => {
+				// eslint-disable-next-line @typescript-eslint/no-deprecated -- testing deprecated variant
+				node = HtmlElement.createElement("foo", location);
+			}).not.toThrow();
+			expect(node && getPrivateAriaData(node)).toBe(getAriaData("1.2"));
+		});
+	});
+
 	it("should not throw error if tagName is undefined", () => {
 		expect.assertions(1);
 		// @ts-expect-error not allowed by typing but runtime checks for this condition
-		expect(() => HtmlElement.createElement(undefined, location)).not.toThrow();
+		expect(() => HtmlElement.createElement(undefined, location, { aria })).not.toThrow();
 	});
 
 	it("should throw error if tagName is empty string", () => {
 		expect.assertions(1);
-		expect(() => HtmlElement.createElement("", location)).toThrow(
+		expect(() => HtmlElement.createElement("", location, { aria })).toThrow(
 			`The tag name provided ("") is not a valid name`,
 		);
 	});
 
 	it("should throw error if tagName is asterisk", () => {
 		expect.assertions(1);
-		expect(() => HtmlElement.createElement("*", location)).toThrow(
+		expect(() => HtmlElement.createElement("*", location, { aria })).toThrow(
 			`The tag name provided ("*") is not a valid name`,
 		);
 	});
 });
+
+function getPrivateAriaData(node: HtmlElement): unknown {
+	// eslint-disable-next-line @typescript-eslint/dot-notation -- bracket notation is required to access private property
+	return node["ariaData"];
+}
 
 function mockEntry(stub: Partial<MetaData> = {}): MetaData {
 	return {
