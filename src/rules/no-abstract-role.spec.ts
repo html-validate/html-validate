@@ -101,6 +101,123 @@ describe("rule no-abstract-role", () => {
 		);
 	});
 
+	it("should report error for WAI-ARIA validator test-file", async () => {
+		expect.assertions(1);
+		const report = await htmlvalidate.validateFile(
+			"test-files/wai-aria/abstract-roles-prohibited.html",
+		);
+		expect(report).toMatchInlineCodeframe(`
+		"error: Role "command" is abstract and must not be used (no-abstract-role)
+		   8 |     ROLES: https://www.w3.org/TR/wai-aria-1.2/#abstract_roles
+		   9 |     -->
+		> 10 |     <div role="command" id="abstract-role-command">command</div>
+		     |                ^^^^^^^
+		  11 |     <div role="composite" id="abstract-role-composite">composite</div>
+		  12 |     <div role="input" id="abstract-role-input">input</div>
+		  13 |     <div role="landmark" id="abstract-role-landmark">landmark</div>
+		Selector: #abstract-role-command
+		error: Role "composite" is abstract and must not be used (no-abstract-role)
+		   9 |     -->
+		  10 |     <div role="command" id="abstract-role-command">command</div>
+		> 11 |     <div role="composite" id="abstract-role-composite">composite</div>
+		     |                ^^^^^^^^^
+		  12 |     <div role="input" id="abstract-role-input">input</div>
+		  13 |     <div role="landmark" id="abstract-role-landmark">landmark</div>
+		  14 |     <div role="range" id="abstract-role-range">range</div>
+		Selector: #abstract-role-composite
+		error: Role "input" is abstract and must not be used (no-abstract-role)
+		  10 |     <div role="command" id="abstract-role-command">command</div>
+		  11 |     <div role="composite" id="abstract-role-composite">composite</div>
+		> 12 |     <div role="input" id="abstract-role-input">input</div>
+		     |                ^^^^^
+		  13 |     <div role="landmark" id="abstract-role-landmark">landmark</div>
+		  14 |     <div role="range" id="abstract-role-range">range</div>
+		  15 |     <div role="roletype" id="abstract-role-roletype">roletype</div>
+		Selector: #abstract-role-input
+		error: Role "landmark" is abstract and must not be used (no-abstract-role)
+		  11 |     <div role="composite" id="abstract-role-composite">composite</div>
+		  12 |     <div role="input" id="abstract-role-input">input</div>
+		> 13 |     <div role="landmark" id="abstract-role-landmark">landmark</div>
+		     |                ^^^^^^^^
+		  14 |     <div role="range" id="abstract-role-range">range</div>
+		  15 |     <div role="roletype" id="abstract-role-roletype">roletype</div>
+		  16 |     <div role="section" id="abstract-role-section">section</div>
+		Selector: #abstract-role-landmark
+		error: Role "range" is abstract and must not be used (no-abstract-role)
+		  12 |     <div role="input" id="abstract-role-input">input</div>
+		  13 |     <div role="landmark" id="abstract-role-landmark">landmark</div>
+		> 14 |     <div role="range" id="abstract-role-range">range</div>
+		     |                ^^^^^
+		  15 |     <div role="roletype" id="abstract-role-roletype">roletype</div>
+		  16 |     <div role="section" id="abstract-role-section">section</div>
+		  17 |     <div role="sectionhead" id="abstract-role-sectionhead">sectionhead</div>
+		Selector: #abstract-role-range
+		error: Role "roletype" is abstract and must not be used (no-abstract-role)
+		  13 |     <div role="landmark" id="abstract-role-landmark">landmark</div>
+		  14 |     <div role="range" id="abstract-role-range">range</div>
+		> 15 |     <div role="roletype" id="abstract-role-roletype">roletype</div>
+		     |                ^^^^^^^^
+		  16 |     <div role="section" id="abstract-role-section">section</div>
+		  17 |     <div role="sectionhead" id="abstract-role-sectionhead">sectionhead</div>
+		  18 |     <div role="select" id="abstract-role-select">select</div>
+		Selector: #abstract-role-roletype
+		error: Role "section" is abstract and must not be used (no-abstract-role)
+		  14 |     <div role="range" id="abstract-role-range">range</div>
+		  15 |     <div role="roletype" id="abstract-role-roletype">roletype</div>
+		> 16 |     <div role="section" id="abstract-role-section">section</div>
+		     |                ^^^^^^^
+		  17 |     <div role="sectionhead" id="abstract-role-sectionhead">sectionhead</div>
+		  18 |     <div role="select" id="abstract-role-select">select</div>
+		  19 |     <div role="structure" id="abstract-role-structure">structure</div>
+		Selector: #abstract-role-section
+		error: Role "sectionhead" is abstract and must not be used (no-abstract-role)
+		  15 |     <div role="roletype" id="abstract-role-roletype">roletype</div>
+		  16 |     <div role="section" id="abstract-role-section">section</div>
+		> 17 |     <div role="sectionhead" id="abstract-role-sectionhead">sectionhead</div>
+		     |                ^^^^^^^^^^^
+		  18 |     <div role="select" id="abstract-role-select">select</div>
+		  19 |     <div role="structure" id="abstract-role-structure">structure</div>
+		  20 |     <div role="widget" id="abstract-role-widget">widget</div>
+		Selector: #abstract-role-sectionhead
+		error: Role "select" is abstract and must not be used (no-abstract-role)
+		  16 |     <div role="section" id="abstract-role-section">section</div>
+		  17 |     <div role="sectionhead" id="abstract-role-sectionhead">sectionhead</div>
+		> 18 |     <div role="select" id="abstract-role-select">select</div>
+		     |                ^^^^^^
+		  19 |     <div role="structure" id="abstract-role-structure">structure</div>
+		  20 |     <div role="widget" id="abstract-role-widget">widget</div>
+		  21 |     <div role="window" id="abstract-role-window">window</div>
+		Selector: #abstract-role-select
+		error: Role "structure" is abstract and must not be used (no-abstract-role)
+		  17 |     <div role="sectionhead" id="abstract-role-sectionhead">sectionhead</div>
+		  18 |     <div role="select" id="abstract-role-select">select</div>
+		> 19 |     <div role="structure" id="abstract-role-structure">structure</div>
+		     |                ^^^^^^^^^
+		  20 |     <div role="widget" id="abstract-role-widget">widget</div>
+		  21 |     <div role="window" id="abstract-role-window">window</div>
+		  22 |   </body>
+		Selector: #abstract-role-structure
+		error: Role "widget" is abstract and must not be used (no-abstract-role)
+		  18 |     <div role="select" id="abstract-role-select">select</div>
+		  19 |     <div role="structure" id="abstract-role-structure">structure</div>
+		> 20 |     <div role="widget" id="abstract-role-widget">widget</div>
+		     |                ^^^^^^
+		  21 |     <div role="window" id="abstract-role-window">window</div>
+		  22 |   </body>
+		  23 | </html>
+		Selector: #abstract-role-widget
+		error: Role "window" is abstract and must not be used (no-abstract-role)
+		  19 |     <div role="structure" id="abstract-role-structure">structure</div>
+		  20 |     <div role="widget" id="abstract-role-widget">widget</div>
+		> 21 |     <div role="window" id="abstract-role-window">window</div>
+		     |                ^^^^^^
+		  22 |   </body>
+		  23 | </html>
+		  24 |
+		Selector: #abstract-role-window"
+	`);
+	});
+
 	it.each<[AriaVersion, string]>([
 		["1.2", "https://www.w3.org/TR/wai-aria-1.2/#abstract_roles"],
 		["1.3", "https://www.w3.org/TR/wai-aria-1.3/#abstract_roles"],
