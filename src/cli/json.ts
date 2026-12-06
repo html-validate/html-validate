@@ -2,6 +2,7 @@ import { type EventDump, type Location } from "..";
 
 const jsonIgnored = new Set([
 	"annotation",
+	"ariaData",
 	"blockedRules",
 	"cache",
 	"closed",

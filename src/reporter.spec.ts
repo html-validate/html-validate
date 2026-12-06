@@ -1,3 +1,4 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { describe, expect, it, jest } from "@jest/globals";
 import { applyFix, createAutofix } from "./autofix";
 import { Severity } from "./config";
@@ -5,6 +6,8 @@ import { type Source } from "./context";
 import { HtmlElement } from "./dom";
 import { type ErrorFixer } from "./error-fixer";
 import { type DeferredMessage, type Result, Reporter } from "./reporter";
+
+const aria = getAriaData("1.2");
 
 describe("Reporter", () => {
 	describe("add()", () => {
@@ -142,7 +145,7 @@ describe("Reporter", () => {
 		};
 
 		function createNode(selector: string | null): HtmlElement {
-			const node = HtmlElement.createElement("div", location);
+			const node = HtmlElement.createElement("div", location, { aria });
 			jest.spyOn(node, "generateSelector").mockReturnValue(selector);
 			return node;
 		}

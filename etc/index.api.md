@@ -484,7 +484,7 @@ export { DOMTokenList_2 as DOMTokenList }
 // @public (undocumented)
 export class DOMTree {
     // @internal
-    constructor(location: Location_2);
+    constructor(location: Location_2, aria: AriaModule);
     // (undocumented)
     doctype: string | null;
     // @internal (undocumented)
@@ -709,6 +709,13 @@ export class HtmlElement extends DOMNode {
     // (undocumented)
     closed: NodeClosed;
     closest(selectors: string): HtmlElement | null;
+    static createElement(tagName: string, location: Location_2, details: {
+        closed?: NodeClosed;
+        meta?: MetaElement | null;
+        parent?: HtmlElement;
+        aria: AriaModule;
+    }): HtmlElement;
+    // @deprecated
     static createElement(tagName: string, location: Location_2, details?: {
         closed?: NodeClosed;
         meta?: MetaElement | null;
@@ -723,7 +730,10 @@ export class HtmlElement extends DOMNode {
     find(callback: (node: HtmlElement) => boolean): HtmlElement | null;
     get firstElementChild(): HtmlElement | null;
     // @internal (undocumented)
-    static fromTokens(startToken: TagOpenToken, endToken: TagCloseToken, parent: HtmlElement | null, metaTable: MetaTable | null, namespace?: string): HtmlElement;
+    static fromTokens(startToken: TagOpenToken, endToken: TagCloseToken, parent: HtmlElement | null, metaTable: MetaTable | null, options: {
+        aria: AriaModule;
+        namespace?: string;
+    }): HtmlElement;
     generateSelector(): string | null;
     getAttribute(key: string): Attribute | null;
     // (undocumented)
@@ -760,7 +770,7 @@ export class HtmlElement extends DOMNode {
     removeChild<T extends DOMNode>(node: T): T;
     get role(): string | DynamicValue | null;
     // @internal (undocumented)
-    static rootNode(location: Location_2): HtmlElement;
+    static rootNode(location: Location_2, aria: AriaModule): HtmlElement;
     setAnnotation(text: string): void;
     setAttribute(key: string, value: string | DynamicValue | null, location: Location_2, keyLocation: Location_2, valueLocation: Location_2 | null, originalAttribute?: string): void;
     // @internal (undocumented)

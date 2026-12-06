@@ -1,3 +1,4 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { Config } from "../../config";
 import { type Source } from "../../context";
@@ -5,6 +6,8 @@ import { HtmlElement } from "../../dom";
 import { Parser } from "../../parser";
 import { processAttribute } from "../../transform/mocks/attribute";
 import { hasAccessibleName } from "./has-accessible-name";
+
+const aria = getAriaData("1.2");
 
 let parser: Parser;
 
@@ -50,13 +53,17 @@ function parse(
 
 it("should return false for detached element", () => {
 	expect.assertions(1);
-	const node = HtmlElement.createElement("div", {
-		filename: "inline",
-		line: 1,
-		column: 1,
-		offset: 0,
-		size: 5,
-	});
+	const node = HtmlElement.createElement(
+		"div",
+		{
+			filename: "inline",
+			line: 1,
+			column: 1,
+			offset: 0,
+			size: 5,
+		},
+		{ aria },
+	);
 	expect(hasAccessibleName(node)).toBeFalsy();
 });
 

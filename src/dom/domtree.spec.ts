@@ -1,8 +1,11 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { beforeAll, describe, expect, it, jest } from "@jest/globals";
 import { type Location } from "../location";
 import { MetaTable } from "../meta";
 import { DOMTree } from "./domtree";
 import { HtmlElement } from "./htmlelement";
+
+const aria = getAriaData("1.2");
 
 const location: Location = {
 	filename: "inline",
@@ -17,8 +20,8 @@ describe("DOMTree", () => {
 	let node: HtmlElement;
 
 	beforeAll(() => {
-		tree = new DOMTree(location);
-		node = HtmlElement.createElement("foo", location);
+		tree = new DOMTree(location, aria);
+		node = HtmlElement.createElement("foo", location, { aria });
 		tree.root.append(node);
 	});
 

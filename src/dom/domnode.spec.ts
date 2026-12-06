@@ -1,3 +1,4 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { describe, expect, it } from "@jest/globals";
 import { Config } from "../config";
 import { type Location } from "../location";
@@ -6,6 +7,8 @@ import { DOMNode } from "./domnode";
 import { HtmlElement } from "./htmlelement";
 import { Node } from "./nodetype";
 import { TextNode } from "./text";
+
+const aria = getAriaData("1.2");
 
 const location: Location = {
 	filename: "inline",
@@ -42,8 +45,8 @@ describe("DOMNode", () => {
 	describe("append()", () => {
 		it("should add node as child", () => {
 			expect.assertions(3);
-			const parent = HtmlElement.createElement("parent", location);
-			const child = HtmlElement.createElement("child", location);
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const child = HtmlElement.createElement("child", location, { aria });
 			expect(parent.childNodes).toHaveLength(0);
 			parent.append(child);
 			expect(parent.childNodes).toHaveLength(1);
@@ -52,9 +55,9 @@ describe("DOMNode", () => {
 
 		it("should not append a document root", () => {
 			expect.assertions(3);
-			const parent = HtmlElement.createElement("parent", location);
-			const document = HtmlElement.rootNode(location);
-			const child = HtmlElement.createElement("child", location, { parent: document });
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const document = HtmlElement.rootNode(location, aria);
+			const child = HtmlElement.createElement("child", location, { parent: document, aria });
 			parent.append(document);
 			expect(parent.childNodes).toHaveLength(0);
 			expect(document.parent).toBeNull();
@@ -63,8 +66,8 @@ describe("DOMNode", () => {
 
 		it("should set parent", () => {
 			expect.assertions(2);
-			const parent = HtmlElement.createElement("parent", location);
-			const child = HtmlElement.createElement("child", location);
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const child = HtmlElement.createElement("child", location, { aria });
 			expect(child.parent).toBeNull();
 			parent.append(child);
 			expect(child.parent?.tagName).toBe("parent");
@@ -72,8 +75,8 @@ describe("DOMNode", () => {
 
 		it("should be idempotent", () => {
 			expect.assertions(3);
-			const parent = HtmlElement.createElement("parent", location);
-			const child = HtmlElement.createElement("child", location);
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const child = HtmlElement.createElement("child", location, { aria });
 			expect(parent.childNodes).toHaveLength(0);
 			parent.append(child);
 			parent.append(child);
@@ -84,9 +87,9 @@ describe("DOMNode", () => {
 
 		it("should replace existing parent", () => {
 			expect.assertions(8);
-			const oldParent = HtmlElement.createElement("old", location);
-			const newParent = HtmlElement.createElement("new", location);
-			const child = HtmlElement.createElement("child", location);
+			const oldParent = HtmlElement.createElement("old", location, { aria });
+			const newParent = HtmlElement.createElement("new", location, { aria });
+			const child = HtmlElement.createElement("child", location, { aria });
 			expect(oldParent.childNodes).toHaveLength(0);
 			expect(newParent.childNodes).toHaveLength(0);
 			oldParent.append(child);
@@ -103,10 +106,10 @@ describe("DOMNode", () => {
 	describe("insertBefore", () => {
 		it("should not insert a document root", () => {
 			expect.assertions(3);
-			const parent = HtmlElement.createElement("parent", location);
-			const reference = HtmlElement.createElement("reference", location, { parent });
-			const document = HtmlElement.rootNode(location);
-			const child = HtmlElement.createElement("child", location, { parent: document });
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const reference = HtmlElement.createElement("reference", location, { parent, aria });
+			const document = HtmlElement.rootNode(location, aria);
+			const child = HtmlElement.createElement("child", location, { parent: document, aria });
 			parent.insertBefore(document, reference);
 			expect(parent.childElements).toEqual([reference]);
 			expect(document.parent).toBeNull();
@@ -115,9 +118,9 @@ describe("DOMNode", () => {
 
 		it("should insert node before reference node", () => {
 			expect.assertions(5);
-			const parent = HtmlElement.createElement("parent", location);
-			const a = HtmlElement.createElement("a", location);
-			const b = HtmlElement.createElement("b", location);
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const a = HtmlElement.createElement("a", location, { aria });
+			const b = HtmlElement.createElement("b", location, { aria });
 			parent.insertBefore(a, null);
 			parent.insertBefore(b, a);
 			expect(parent.childElements).toHaveLength(2);
@@ -129,9 +132,9 @@ describe("DOMNode", () => {
 
 		it("should handle null as reference", () => {
 			expect.assertions(5);
-			const parent = HtmlElement.createElement("parent", location);
-			const a = HtmlElement.createElement("a", location);
-			const b = HtmlElement.createElement("b", location);
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const a = HtmlElement.createElement("a", location, { aria });
+			const b = HtmlElement.createElement("b", location, { aria });
 			parent.insertBefore(a, null);
 			parent.insertBefore(b, null);
 			expect(parent.childElements).toHaveLength(2);
@@ -143,9 +146,9 @@ describe("DOMNode", () => {
 
 		it("should handle missing reference", () => {
 			expect.assertions(3);
-			const parent = HtmlElement.createElement("parent", location);
-			const a = HtmlElement.createElement("a", location);
-			const b = HtmlElement.createElement("b", location);
+			const parent = HtmlElement.createElement("parent", location, { aria });
+			const a = HtmlElement.createElement("a", location, { aria });
+			const b = HtmlElement.createElement("b", location, { aria });
 			parent.insertBefore(b, a);
 			expect(parent.childElements).toHaveLength(1);
 			expect(parent.childElements[0].tagName).toBe("b");
@@ -154,9 +157,9 @@ describe("DOMNode", () => {
 
 		it("should change existing parent", () => {
 			expect.assertions(4);
-			const newParent = HtmlElement.createElement("new", location);
-			const oldParent = HtmlElement.createElement("old", location);
-			const element = HtmlElement.createElement("element", location);
+			const newParent = HtmlElement.createElement("new", location, { aria });
+			const oldParent = HtmlElement.createElement("old", location, { aria });
+			const element = HtmlElement.createElement("element", location, { aria });
 			oldParent.insertBefore(element, null);
 			newParent.insertBefore(element, null);
 			expect(oldParent.childElements).toHaveLength(0);
@@ -234,8 +237,8 @@ describe("DOMNode", () => {
 	describe("removeChild", () => {
 		it("should remove child node", () => {
 			expect.assertions(4);
-			const root = HtmlElement.createElement("root", location);
-			const element = HtmlElement.createElement("element", location, { parent: root });
+			const root = HtmlElement.createElement("root", location, { aria });
+			const element = HtmlElement.createElement("element", location, { parent: root, aria });
 			expect(root.childNodes).toHaveLength(1);
 			expect(element.parent?.tagName).toBe("root");
 			root.removeChild(element);
@@ -245,8 +248,8 @@ describe("DOMNode", () => {
 
 		it("should return removed child node", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
-			const element = HtmlElement.createElement("element", location);
+			const root = HtmlElement.createElement("root", location, { aria });
+			const element = HtmlElement.createElement("element", location, { aria });
 			root.append(element);
 			const removed = root.removeChild(element);
 			expect(removed.isSameNode(element)).toBeTruthy();
@@ -254,8 +257,8 @@ describe("DOMNode", () => {
 
 		it("should retain ownerDocument when removing a child", () => {
 			expect.assertions(2);
-			const root = HtmlElement.rootNode(location);
-			const element = HtmlElement.createElement("element", location);
+			const root = HtmlElement.rootNode(location, aria);
+			const element = HtmlElement.createElement("element", location, { aria });
 			root.append(element);
 			root.removeChild(element);
 			expect(element.parent).toBeNull();
@@ -264,8 +267,8 @@ describe("DOMNode", () => {
 
 		it("should throw error if removing element which is not a child", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
-			const element = HtmlElement.createElement("element", location);
+			const root = HtmlElement.createElement("root", location, { aria });
+			const element = HtmlElement.createElement("element", location, { aria });
 			expect(() => root.removeChild(element)).toThrow(
 				"DOMException: _removeChild(..) could not find child to remove",
 			);
@@ -275,9 +278,9 @@ describe("DOMNode", () => {
 	describe("textContent", () => {
 		it("should get text from children", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
+			const root = HtmlElement.createElement("root", location, { aria });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
 			a.appendText("foo", location);
 			b.appendText("bar", location);
 			expect(root.textContent).toBe("foobar");
@@ -285,10 +288,10 @@ describe("DOMNode", () => {
 
 		it("should get text from children (recursive)", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
-			const a = HtmlElement.createElement("a", location, { parent: root });
-			const b = HtmlElement.createElement("b", location, { parent: root });
-			const c = HtmlElement.createElement("b", location, { parent: b });
+			const root = HtmlElement.createElement("root", location, { aria });
+			const a = HtmlElement.createElement("a", location, { parent: root, aria });
+			const b = HtmlElement.createElement("b", location, { parent: root, aria });
+			const c = HtmlElement.createElement("b", location, { parent: b, aria });
 			a.appendText("foo", location);
 			c.appendText("bar", location);
 			expect(root.textContent).toBe("foobar");
@@ -296,10 +299,10 @@ describe("DOMNode", () => {
 
 		it("should get text from children intermixed with text", () => {
 			expect.assertions(1);
-			const root = HtmlElement.createElement("root", location);
-			const a = HtmlElement.createElement("a", location);
+			const root = HtmlElement.createElement("root", location, { aria });
+			const a = HtmlElement.createElement("a", location, { aria });
 			const b = new TextNode(" bar ", location);
-			const c = HtmlElement.createElement("c", location);
+			const c = HtmlElement.createElement("c", location, { aria });
 			a.appendText("foo", location);
 			c.appendText("baz", location);
 			root.append(a);
