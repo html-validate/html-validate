@@ -1,5 +1,25 @@
 # html-validate changelog
 
+## 11.26.0 (2026-12-06)
+
+### Features
+
+- **api:** deprecate calling `HtmlElement.createElement()` without aria data ([f6bbf40](https://gitlab.com/html-validate/html-validate/commit/f6bbf4058066a9a01e324523f1ac11bfa7edd0f3))
+- **html5:** `<button>` is not an implicit submit button when `command` or `commandfor` is present ([fa557df](https://gitlab.com/html-validate/html-validate/commit/fa557df166f6b72aeae363cbe5174ff7b21c4e2b))
+- **html5:** `<button>` is not an implicit submit button when a descendant of `<select>` ([a694dd1](https://gitlab.com/html-validate/html-validate/commit/a694dd115994ce0cc43cf5ed51f43cd1962344ed))
+- **html5:** disallow `<button> `formenctype` unless it is a submit button ([40056db](https://gitlab.com/html-validate/html-validate/commit/40056dbc2b94883fa7d47a5a04b377b12f7bb70a))
+- **html5:** disallow `<button>` `formaction` unless it is a submit button ([1d4a4da](https://gitlab.com/html-validate/html-validate/commit/1d4a4da354e8865a66171a1fa90f3339795f82a9))
+- **html5:** disallow `<button>` `formmethod` unless it is a submit button ([7acdeea](https://gitlab.com/html-validate/html-validate/commit/7acdeea8b438cf28008f18c91d822fa43a4fea5c))
+- **html5:** disallow `<button>` `formnovalidate` unless it is a submit button ([4de4575](https://gitlab.com/html-validate/html-validate/commit/4de4575b1398e4eea43d3a4cefb74c45f06dc0f4))
+- **html5:** disallow `<button>` `formtarget` unless it is a submit button ([b20ebd8](https://gitlab.com/html-validate/html-validate/commit/b20ebd807cde064154f900f1ae56b84620c7be7f))
+- **html5:** disallow descendants with `tabindex` in `<a>` ([fd0ad2b](https://gitlab.com/html-validate/html-validate/commit/fd0ad2b8040432cfbdcfbc980e645080b20bb3de))
+- **html5:** disallow descendants with `tabindex` in `<button>` ([4b14f0c](https://gitlab.com/html-validate/html-validate/commit/4b14f0c857b85c8129966d209426995122d93775))
+- **html5:** stricter `<button>` `formenctype` attribute ([2715801](https://gitlab.com/html-validate/html-validate/commit/27158011900e2b1d8f84128e7bb3f5ec5baff991))
+
+### Bug Fixes
+
+- **deps:** update dependency @html-validate/w3c-data to v1.20261205.1 ([cf00fc5](https://gitlab.com/html-validate/html-validate/commit/cf00fc5800cd1319ac9d9daa3fe6785e4ae68a74))
+
 ## 11.25.0 (2026-12-03)
 
 ### Features
