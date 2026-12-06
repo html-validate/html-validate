@@ -96,6 +96,7 @@ rules/name-pattern.html
 rules/no-abstract-role.html
 rules/no-autoplay.html
 rules/no-conditional-comment.html
+rules/no-deprecated-aria-attr.html
 rules/no-deprecated-attr.html
 rules/no-dup-attr.html
 rules/no-dup-class.html

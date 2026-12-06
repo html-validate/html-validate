@@ -17,6 +17,7 @@ const config = {
 		"multiple-labeled-controls": "error",
 		"no-abstract-role": "error",
 		"no-autoplay": ["error", { include: ["audio", "video"] }],
+		"no-deprecated-aria-attr": "error",
 		"no-dup-id": "error",
 		"no-implicit-button-type": "error",
 		"no-redundant-aria-label": "error",

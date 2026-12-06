@@ -50,6 +50,7 @@ import NamePattern from "./name-pattern";
 import NoAbstractRole from "./no-abstract-role";
 import NoAutoplay from "./no-autoplay";
 import NoConditionalComment from "./no-conditional-comment";
+import NoDeprecatedAriaAttr from "./no-deprecated-aria-attr";
 import NoDeprecatedAttr from "./no-deprecated-attr";
 import NoDupAttr from "./no-dup-attr";
 import NoDupClass from "./no-dup-class";
@@ -147,6 +148,7 @@ const bundledRules: Record<string, RuleConstructor<any, any>> = {
 	"no-abstract-role": NoAbstractRole,
 	"no-autoplay": NoAutoplay,
 	"no-conditional-comment": NoConditionalComment,
+	"no-deprecated-aria-attr": NoDeprecatedAriaAttr,
 	"no-deprecated-attr": NoDeprecatedAttr,
 	"no-dup-attr": NoDupAttr,
 	"no-dup-class": NoDupClass,

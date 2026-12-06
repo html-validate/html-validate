@@ -46,6 +46,7 @@ const config = {
 		"no-abstract-role": "error",
 		"no-autoplay": ["error", { include: ["audio", "video"] }],
 		"no-conditional-comment": "error",
+		"no-deprecated-aria-attr": "error",
 		"no-deprecated-attr": "error",
 		"no-dup-attr": "error",
 		"no-dup-class": "error",
