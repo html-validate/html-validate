@@ -5,7 +5,7 @@ exports[`docs/rules/no-unknown-attributes.md inline validation: correct 1`] = `[
 exports[`docs/rules/no-unknown-attributes.md inline validation: incorrect 1`] = `
 [
   {
-    "errorCount": 1,
+    "errorCount": 2,
     "filePath": "inline",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -22,12 +22,30 @@ exports[`docs/rules/no-unknown-attributes.md inline validation: incorrect 1`] = 
         "related": [],
         "ruleId": "no-unknown-attributes",
         "ruleUrl": "https://html-validate.org/rules/no-unknown-attributes.html",
-        "selector": "div",
+        "selector": "div:nth-child(1)",
         "severity": 2,
         "size": 7,
       },
+      {
+        "column": 6,
+        "context": {
+          "aria": true,
+          "attr": "aria-hiden",
+          "tagName": "div",
+        },
+        "line": 2,
+        "message": "Attribute "aria-hiden" is not a known WAI-ARIA state or property (aria-1.2)",
+        "offset": 33,
+        "related": [],
+        "ruleId": "no-unknown-attributes",
+        "ruleUrl": "https://html-validate.org/rules/no-unknown-attributes.html",
+        "selector": "div:nth-child(2)",
+        "severity": 2,
+        "size": 10,
+      },
     ],
-    "source": "<div unknown="value"></div>",
+    "source": "<div unknown="value"></div>
+<div aria-hiden="true"></div>",
     "warningCount": 0,
   },
 ]

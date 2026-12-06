@@ -46,6 +46,7 @@ migration/index.html
 pattern.html
 rules/allowed-links.html
 rules/area-alt.html
+rules/aria-allowed-attr.html
 rules/aria-hidden-body.html
 rules/aria-hidden-html.html
 rules/aria-label-misuse.html
@@ -95,6 +96,7 @@ rules/name-pattern.html
 rules/no-abstract-role.html
 rules/no-autoplay.html
 rules/no-conditional-comment.html
+rules/no-deprecated-aria-attr.html
 rules/no-deprecated-attr.html
 rules/no-dup-attr.html
 rules/no-dup-class.html

@@ -5,6 +5,7 @@ import { type ConfigData } from "../config-data";
 const config = {
 	rules: {
 		"area-alt": ["error", { accessible: true }],
+		"aria-allowed-attr": "error",
 		"aria-hidden-body": "error",
 		"aria-hidden-html": "error",
 		"aria-label-misuse": ["error", { allowAnyNamable: false }],
@@ -45,6 +46,7 @@ const config = {
 		"no-abstract-role": "error",
 		"no-autoplay": ["error", { include: ["audio", "video"] }],
 		"no-conditional-comment": "error",
+		"no-deprecated-aria-attr": "error",
 		"no-deprecated-attr": "error",
 		"no-dup-attr": "error",
 		"no-dup-class": "error",

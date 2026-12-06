@@ -1,0 +1,55 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`docs/rules/aria-allowed-attr.md inline validation: correct 1`] = `[]`;
+
+exports[`docs/rules/aria-allowed-attr.md inline validation: incorrect 1`] = `
+[
+  {
+    "errorCount": 2,
+    "filePath": "inline",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 6,
+        "context": {
+          "attribute": "aria-checked",
+          "explicit": false,
+          "role": "generic",
+          "tagName": "div",
+        },
+        "line": 1,
+        "message": ""aria-checked" is not supported on role "generic" (aria-1.2)",
+        "offset": 5,
+        "related": [],
+        "ruleId": "aria-allowed-attr",
+        "ruleUrl": "https://html-validate.org/rules/aria-allowed-attr.html",
+        "selector": "div:nth-child(1)",
+        "severity": 2,
+        "size": 12,
+      },
+      {
+        "column": 20,
+        "context": {
+          "attribute": "aria-checked",
+          "explicit": true,
+          "role": "button",
+          "tagName": "div",
+        },
+        "line": 2,
+        "message": ""aria-checked" is not supported on role "button" (aria-1.2)",
+        "offset": 62,
+        "related": [],
+        "ruleId": "aria-allowed-attr",
+        "ruleUrl": "https://html-validate.org/rules/aria-allowed-attr.html",
+        "selector": "div:nth-child(2)",
+        "severity": 2,
+        "size": 12,
+      },
+    ],
+    "source": "<div aria-checked="true">Lorem ipsum</div>
+<div role="button" aria-checked="true">Lorem ipsum</div>",
+    "warningCount": 0,
+  },
+]
+`;

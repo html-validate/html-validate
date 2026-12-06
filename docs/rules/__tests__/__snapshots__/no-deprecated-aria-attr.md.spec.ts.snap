@@ -1,0 +1,37 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`docs/rules/no-deprecated-aria-attr.md inline validation: correct 1`] = `[]`;
+
+exports[`docs/rules/no-deprecated-aria-attr.md inline validation: incorrect 1`] = `
+[
+  {
+    "errorCount": 1,
+    "filePath": "inline",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 46,
+        "context": {
+          "attribute": "aria-invalid",
+          "explicit": false,
+          "kind": "state",
+          "role": "radio",
+          "tagName": "input",
+        },
+        "line": 1,
+        "message": ""aria-invalid" is deprecated on role "radio" (aria-1.2)",
+        "offset": 45,
+        "related": [],
+        "ruleId": "no-deprecated-aria-attr",
+        "ruleUrl": "https://html-validate.org/rules/no-deprecated-aria-attr.html",
+        "selector": "input",
+        "severity": 2,
+        "size": 12,
+      },
+    ],
+    "source": "<input type="radio" name="color" value="red" aria-invalid="true" />",
+    "warningCount": 0,
+  },
+]
+`;

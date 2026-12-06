@@ -14,4 +14,5 @@ export { isPatternAttribute } from "./is-pattern-attribute";
 export { type TextClassificationOptions, TextClassification, classifyNodeText } from "./text";
 export { hasAltText } from "./has-alt-text";
 export { hasAriaLabel } from "./has-aria-label";
+export { hasExplicitRole } from "./has-explicit-role";
 export { partition } from "./partition";

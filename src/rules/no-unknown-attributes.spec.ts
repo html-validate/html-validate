@@ -90,6 +90,67 @@ describe("rule no-unknown-attributes", () => {
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeValid();
 		});
+
+		it("attribute defined by configured WAI-ARIA version", async () => {
+			expect.assertions(1);
+			const htmlvalidate = new HtmlValidate({
+				root: true,
+				aria: "1.3",
+				rules: { "no-unknown-attributes": "error" },
+			});
+			const markup = /* HTML */ `<div aria-description="lorem ipsum"></div>`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("attribute declared in element metadata", async () => {
+			expect.assertions(1);
+			const htmlvalidate = new HtmlValidate({
+				root: true,
+				elements: ["html5", { "custom-element": { attributes: { "aria-custom": {} } } }],
+				rules: { "no-unknown-attributes": "error" },
+			});
+			const markup = /* HTML */ `<custom-element aria-custom="value"></custom-element>`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+	});
+
+	describe("should report unknown aria-* attributes", () => {
+		it("misspelled attribute", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ `<div aria-hiden="true"></div>`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "aria-hiden" is not a known WAI-ARIA state or property (aria-1.2) (no-unknown-attributes)
+				> 1 | <div aria-hiden="true"></div>
+				    |      ^^^^^^^^^^
+				Selector: div"
+			`);
+		});
+
+		it("in original case", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ `<div ARIA-HIDEN="true"></div>`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toHaveError(
+				"no-unknown-attributes",
+				`Attribute "ARIA-HIDEN" is not a known WAI-ARIA state or property (aria-1.2)`,
+			);
+		});
+
+		it("attribute not defined by configured WAI-ARIA version", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ `<div aria-description="lorem ipsum"></div>`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toHaveError(
+				"no-unknown-attributes",
+				`Attribute "aria-description" is not a known WAI-ARIA state or property (aria-1.2)`,
+			);
+		});
 	});
 
 	describe("should not report on* event handler attributes", () => {
@@ -199,5 +260,23 @@ describe("rule no-unknown-attributes", () => {
 		expect(docs?.description).toMatchInlineSnapshot(
 			`"The \`unknown\` attribute is not a known attribute on \`<div>\`."`,
 		);
+	});
+
+	it("should contain documentation for unknown aria-* attribute", async () => {
+		expect.assertions(1);
+		const context: RuleContext = {
+			tagName: "div",
+			attr: "aria-hiden",
+			aria: true,
+		};
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "no-unknown-attributes",
+			context,
+		});
+		expect(docs?.description).toMatchInlineSnapshot(`
+			"The \`aria-hiden\` attribute is not a known WAI-ARIA state or property when configured with WAI-ARIA 1.2.
+
+			Check the attribute for spelling errors, see the [list of states and properties](https://www.w3.org/TR/wai-aria-1.2/#state_prop_def) for all valid \`aria-*\` attributes."
+		`);
 	});
 });

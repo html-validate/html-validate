@@ -2,7 +2,8 @@ import { describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../../../src/htmlvalidate";
 
 const markup: Record<string, string> = {};
-markup["incorrect"] = `<div unknown="value"></div>`;
+markup["incorrect"] = `<div unknown="value"></div>
+<div aria-hiden="true"></div>`;
 markup["correct"] = `<div id="foo" class="bar" hidden></div>
 <input type="text" name="username" />`;
 

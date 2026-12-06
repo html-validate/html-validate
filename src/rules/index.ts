@@ -1,6 +1,7 @@
 import { type RuleConstructor } from "../rule";
 import AllowedLinks from "./allowed-links";
 import AreaAlt from "./area-alt";
+import AriaAllowedAttr from "./aria-allowed-attr";
 import AriaHiddenBody from "./aria-hidden-body";
 import AriaHiddenHtml from "./aria-hidden-html";
 import AriaLabelMisuse from "./aria-label-misuse";
@@ -49,6 +50,7 @@ import NamePattern from "./name-pattern";
 import NoAbstractRole from "./no-abstract-role";
 import NoAutoplay from "./no-autoplay";
 import NoConditionalComment from "./no-conditional-comment";
+import NoDeprecatedAriaAttr from "./no-deprecated-aria-attr";
 import NoDeprecatedAttr from "./no-deprecated-attr";
 import NoDupAttr from "./no-dup-attr";
 import NoDupClass from "./no-dup-class";
@@ -97,6 +99,7 @@ import WCAG from "./wcag";
 const bundledRules: Record<string, RuleConstructor<any, any>> = {
 	"allowed-links": AllowedLinks,
 	"area-alt": AreaAlt,
+	"aria-allowed-attr": AriaAllowedAttr,
 	"aria-hidden-body": AriaHiddenBody,
 	"aria-hidden-html": AriaHiddenHtml,
 	"aria-label-misuse": AriaLabelMisuse,
@@ -145,6 +148,7 @@ const bundledRules: Record<string, RuleConstructor<any, any>> = {
 	"no-abstract-role": NoAbstractRole,
 	"no-autoplay": NoAutoplay,
 	"no-conditional-comment": NoConditionalComment,
+	"no-deprecated-aria-attr": NoDeprecatedAriaAttr,
 	"no-deprecated-attr": NoDeprecatedAttr,
 	"no-dup-attr": NoDupAttr,
 	"no-dup-class": NoDupClass,
