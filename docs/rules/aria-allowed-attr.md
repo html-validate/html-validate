@@ -26,7 +26,7 @@ The following are not validated by this rule:
 
 - `aria-label` and `aria-labelledby`, use {@link rule:aria-label-misuse `aria-label-misuse`} to validate them.
 - Elements with a dynamic, unknown or abstract role.
-- Unknown `aria-*` attributes not defined by the configured WAI-ARIA version.
+- Unknown `aria-*` attributes not defined by the configured WAI-ARIA version, use {@link rule:no-unknown-attributes `no-unknown-attributes`} to validate them.
 - States and properties deprecated on the role, use {@link rule:no-deprecated-aria-attr `no-deprecated-aria-attr`} to validate them.
 
 ## Rule details

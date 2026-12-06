@@ -14,12 +14,17 @@ Global HTML attributes (e.g. `id`, `class`, `style`, `hidden`) are included auto
 
 Elements without metadata (e.g. custom elements) are ignored.
 
+`aria-*` attributes must be a state or property defined by the configured WAI-ARIA version, e.g. `aria-hiden` (misspelled `aria-hidden`) is not allowed.
+By default WAI-ARIA version 1.2 is used but can be configured with the {@link getting-started#aria aria property}.
+Use {@link rule:aria-allowed-attr `aria-allowed-attr`} to validate that the attribute is also supported by the role of the element.
+
 ## Rule details
 
 Examples of **incorrect** code for this rule:
 
 ```html validate name="incorrect" rules="no-unknown-attributes"
 <div unknown="value"></div>
+<div aria-hiden="true"></div>
 ```
 
 Examples of **correct** code for this rule:
@@ -43,4 +48,5 @@ Currently this rule ignores:
 
 ## Version history
 
+- %version% - Validates `aria-*` attributes against the configured WAI-ARIA version.
 - 10.17.0 - Rule added.
