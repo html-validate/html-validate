@@ -179,6 +179,9 @@ export function isStyleHidden(node: HtmlElement): boolean {
 /**
  * Tests if this element has `role="presentation"` or `role="none"`.
  *
+ * Fallback roles are resolved, e.g. `role="foo none"` yields `true` but
+ * `role="checkbox none"` yields `false`. Only explicit roles are considered.
+ *
  * Dynamic values yields `false` just as if the attribute wasn't present.
  */
 export function isPresentation(node: HtmlElement): boolean {
@@ -198,8 +201,10 @@ export function isPresentation(node: HtmlElement): boolean {
 		return node.cacheSet(ROLE_PRESENTATION_CACHE, false);
 	}
 
-	const role = node.getAttribute("role");
-	if (role && (role.value === "presentation" || role.value === "none")) {
+	/* only explicit roles are considered, `nominalRole` handles fallback
+	 * roles, case and dynamic values (yields null) */
+	const role = node.hasAttribute("role") ? node.nominalRole : null;
+	if (role === "presentation" || role === "none") {
 		return node.cacheSet(ROLE_PRESENTATION_CACHE, true);
 	}
 	return node.cacheSet(ROLE_PRESENTATION_CACHE, false);
