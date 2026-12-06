@@ -7,7 +7,7 @@
 - **api:** deprecate calling `HtmlElement.createElement()` without aria data ([f6bbf40](https://gitlab.com/html-validate/html-validate/commit/f6bbf4058066a9a01e324523f1ac11bfa7edd0f3))
 - **html5:** `<button>` is not an implicit submit button when `command` or `commandfor` is present ([fa557df](https://gitlab.com/html-validate/html-validate/commit/fa557df166f6b72aeae363cbe5174ff7b21c4e2b))
 - **html5:** `<button>` is not an implicit submit button when a descendant of `<select>` ([a694dd1](https://gitlab.com/html-validate/html-validate/commit/a694dd115994ce0cc43cf5ed51f43cd1962344ed))
-- **html5:** disallow `<button> `formenctype` unless it is a submit button ([40056db](https://gitlab.com/html-validate/html-validate/commit/40056dbc2b94883fa7d47a5a04b377b12f7bb70a))
+- **html5:** disallow `<button>` formenctype` unless it is a submit button ([40056db](https://gitlab.com/html-validate/html-validate/commit/40056dbc2b94883fa7d47a5a04b377b12f7bb70a))
 - **html5:** disallow `<button>` `formaction` unless it is a submit button ([1d4a4da](https://gitlab.com/html-validate/html-validate/commit/1d4a4da354e8865a66171a1fa90f3339795f82a9))
 - **html5:** disallow `<button>` `formmethod` unless it is a submit button ([7acdeea](https://gitlab.com/html-validate/html-validate/commit/7acdeea8b438cf28008f18c91d822fa43a4fea5c))
 - **html5:** disallow `<button>` `formnovalidate` unless it is a submit button ([4de4575](https://gitlab.com/html-validate/html-validate/commit/4de4575b1398e4eea43d3a4cefb74c45f06dc0f4))
