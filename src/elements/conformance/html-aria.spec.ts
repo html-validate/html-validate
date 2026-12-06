@@ -3,6 +3,7 @@
  * https://www.w3.org/TR/html-aria
  */
 
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { type Source } from "../../context";
 import { type HtmlElement } from "../../dom";
@@ -50,7 +51,7 @@ function naming(markup: string, selector: string): string | null {
 	if (!element) {
 		return null;
 	}
-	return ariaNaming(element);
+	return ariaNaming(element, getAriaData("1.2"));
 }
 
 describe("§4 ARIA Semantics", () => {

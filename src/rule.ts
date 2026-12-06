@@ -150,6 +150,16 @@ export abstract class Rule<ContextType = void, OptionsType = void> {
 	}
 
 	/**
+	 * Get the configured ARIA data.
+	 *
+	 * @internal
+	 * @returns The ARIA data module for the configured ARIA version.
+	 */
+	public getAriaData(): AriaModule {
+		return this.ariaData;
+	}
+
+	/**
 	 * Check if an ARIA role is defined in the configured specification version.
 	 *
 	 * @param role - Role name to check.
