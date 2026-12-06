@@ -573,7 +573,7 @@ export class HtmlElement extends DOMNode {
 	 * element has neither an explicit nor an implicit role.
 	 *
 	 * @public
-	 * @since %version%
+	 * @since 11.27.0
 	 */
 	public get nominalRole(): string | null {
 		const cached = this.cacheGet(NOMINAL_ROLE);

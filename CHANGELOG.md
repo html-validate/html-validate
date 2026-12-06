@@ -1,5 +1,24 @@
 # html-validate changelog
 
+## 11.27.0 (2026-12-06)
+
+### Features
+
+- **api:** `ariaNaming()` accepts ARIA data from `@html-validate/w3c-data` ([68c388e](https://gitlab.com/html-validate/html-validate/commit/68c388e4a8da1a21c41ed970192604e4d8640db6))
+- **dom:** add `HtmlElement.nominalRole` ([4592360](https://gitlab.com/html-validate/html-validate/commit/4592360d42bcff118554b4d975aa7f84b83676ea))
+- **rules:** `no-unknown-attributes` validates `aria-*` attributes ([80a4673](https://gitlab.com/html-validate/html-validate/commit/80a4673b1bd2f0818113946127a8a1f74b452cf2)), references [#347](https://gitlab.com/html-validate/html-validate/issues/347)
+- **rules:** new rule `aria-allowed-attr` ([6a8dcac](https://gitlab.com/html-validate/html-validate/commit/6a8dcacf51197a88d3f4b0c337ebe5f55ef4398b)), references [#347](https://gitlab.com/html-validate/html-validate/issues/347)
+- **rules:** new rule `no-deprecated-aria-attr` ([e524273](https://gitlab.com/html-validate/html-validate/commit/e5242739948053d4b276271f2e5fa473807841ea)), closes [#347](https://gitlab.com/html-validate/html-validate/issues/347)
+
+### Bug Fixes
+
+- **api:** `ariaNaming()` resolves fallback roles and role case ([6a106c2](https://gitlab.com/html-validate/html-validate/commit/6a106c210cb6a297826bd206f1991abdf107f97e))
+- **api:** `ariaNaming()` treats `role="none"` as name-prohibited ([680b33b](https://gitlab.com/html-validate/html-validate/commit/680b33b17caef0df98be4bf103c1f35201332e32))
+- **dom:** valueless `role` attribute falls back to implicit role ([e18ba6f](https://gitlab.com/html-validate/html-validate/commit/e18ba6fd1ca02fc8e51421144bb63a0c60ef2223))
+- enable element cache after `processElement` hook ([94583fd](https://gitlab.com/html-validate/html-validate/commit/94583fddc7ffb8600d8527dc5004b2b385551106))
+- **rules:** `unique-landmark` handles fallback roles and role case ([145700e](https://gitlab.com/html-validate/html-validate/commit/145700e1dddbe19a07713d414c6c4fac8a5e276b))
+- **rules:** resolve fallback roles and case when testing for presentational role ([9cc19a6](https://gitlab.com/html-validate/html-validate/commit/9cc19a613c79142fe4260fecd3be68d58b2e9489))
+
 ## 11.26.0 (2026-12-06)
 
 ### Features

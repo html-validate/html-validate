@@ -48,5 +48,5 @@ Currently this rule ignores:
 
 ## Version history
 
-- %version% - Validates `aria-*` attributes against the configured WAI-ARIA version.
+- 11.27.0 - Validates `aria-*` attributes against the configured WAI-ARIA version.
 - 10.17.0 - Rule added.
