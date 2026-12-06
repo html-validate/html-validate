@@ -71,6 +71,16 @@ describe("rule unique-landmark", () => {
 		expect(report).toBeValid();
 	});
 
+	it("should not report error for elements where the role cannot be determined", async () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<div role="foobar"></div>
+			<div role="foobar"></div>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
+	});
+
 	it("should not report error when <header> or <footer> is nested in <main> or sectioning content", async () => {
 		expect.assertions(1);
 		const markup = /* HTML */ `
@@ -320,6 +330,68 @@ describe("rule unique-landmark", () => {
 				},
 			]);
 		});
+	});
+
+	it("should report error when role is given with fallback roles", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ `
+			<nav></nav>
+			<div role="foobar navigation"></div>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby) (unique-landmark)
+			  1 |
+			> 2 | 			<nav></nav>
+			    | 			 ^^^
+			  3 | 			<div role="foobar navigation"></div>
+			  4 |
+			Selector: nav
+			error: Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby) (unique-landmark)
+			  1 |
+			  2 | 			<nav></nav>
+			> 3 | 			<div role="foobar navigation"></div>
+			    | 			 ^^^
+			  4 |
+			Selector: div"
+		`);
+	});
+
+	it("should report error when role is given in uppercase", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ `
+			<nav></nav>
+			<div role="NAVIGATION"></div>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby) (unique-landmark)
+			  1 |
+			> 2 | 			<nav></nav>
+			    | 			 ^^^
+			  3 | 			<div role="NAVIGATION"></div>
+			  4 |
+			Selector: nav
+			error: Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby) (unique-landmark)
+			  1 |
+			  2 | 			<nav></nav>
+			> 3 | 			<div role="NAVIGATION"></div>
+			    | 			 ^^^
+			  4 |
+			Selector: div"
+		`);
+	});
+
+	it("should not report error when landmark role is only a fallback for a valid role", async () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<nav role="button navigation"></nav>
+			<nav role="button navigation"></nav>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
 	});
 
 	it("should handle interpolated aria-label", async () => {
