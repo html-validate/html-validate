@@ -98,9 +98,17 @@ it("should return null for empty role when element has no implicit role", () => 
 	expect(resolveAriaRole(element, getRoleData)).toBeNull();
 });
 
-it("should return null for boolean role attribute", () => {
-	expect.assertions(1);
+it("should fall back to implicit role for valueless role attribute", () => {
+	expect.assertions(2);
 	const element = createElement("implicit-generic", null);
+	const result = resolveAriaRole(element, getRoleData);
+	expect(result?.data.role).toBe("generic");
+	expect(result?.explicit).toBe(false);
+});
+
+it("should return null for valueless role when element has no implicit role", () => {
+	expect.assertions(1);
+	const element = createElement("no-role", null);
 	expect(resolveAriaRole(element, getRoleData)).toBeNull();
 });
 

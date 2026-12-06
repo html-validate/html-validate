@@ -559,8 +559,8 @@ export class HtmlElement extends DOMNode {
 	 * - When the `role` attribute holds multiple tokens the first role defined in
 	 *   the specification is used (fallback roles).
 	 * - Abstract and unknown roles are skipped.
-	 * - An empty or whitespace-only `role` attribute falls back to the implicit
-	 *   role.
+	 * - An empty, whitespace-only or valueless `role` attribute falls back to the
+	 *   implicit role.
 	 *
 	 * Role conflicts are not resolved: `role="presentation"` or `role="none"` is
 	 * returned as-is even when the element is focusable or has global ARIA

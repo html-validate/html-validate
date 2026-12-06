@@ -972,6 +972,12 @@ describe("HtmlElement", () => {
 			expect(element.nominalRole).toBe("button");
 		});
 
+		it("should fall back to implicit role for valueless role attribute", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <nav id="target" role></nav> `);
+			expect(element.nominalRole).toBe("navigation");
+		});
+
 		it("should fall back to implicit role for empty role attribute", () => {
 			expect.assertions(1);
 			const element = parse(/* HTML */ `

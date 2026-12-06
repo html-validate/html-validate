@@ -71,6 +71,32 @@ describe("rule unique-landmark", () => {
 		expect(report).toBeValid();
 	});
 
+	it("should report error when landmarks have valueless role attribute", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ `
+			<nav role></nav>
+			<nav role></nav>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby) (unique-landmark)
+			  1 |
+			> 2 | 			<nav role></nav>
+			    | 			 ^^^
+			  3 | 			<nav role></nav>
+			  4 |
+			Selector: nav:nth-child(1)
+			error: Landmarks must have a non-empty and unique accessible name (aria-label or aria-labelledby) (unique-landmark)
+			  1 |
+			  2 | 			<nav role></nav>
+			> 3 | 			<nav role></nav>
+			    | 			 ^^^
+			  4 |
+			Selector: nav:nth-child(2)"
+		`);
+	});
+
 	it("should not report error for elements where the role cannot be determined", async () => {
 		expect.assertions(1);
 		const markup = /* HTML */ `
