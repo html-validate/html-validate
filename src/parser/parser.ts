@@ -616,21 +616,20 @@ export class Parser {
 	}
 
 	private processElement(node: HtmlElement, source: Source): void {
-		/* enable cache on node now that it is fully constructed */
-		node.cacheEnable();
-
-		if (!source.hooks?.processElement) {
-			return;
+		const processElement = source.hooks?.processElement;
+		if (processElement) {
+			const metaTable = this.metaTable;
+			const context: ProcessElementContext = {
+				getMetaFor(this: void, tagName: string): MetaElement | null {
+					return metaTable.getMetaFor(tagName);
+				},
+			};
+			processElement.call(context, node);
 		}
 
-		const processElement = source.hooks.processElement;
-		const metaTable = this.metaTable;
-		const context: ProcessElementContext = {
-			getMetaFor(this: void, tagName: string): MetaElement | null {
-				return metaTable.getMetaFor(tagName);
-			},
-		};
-		processElement.call(context, node);
+		/* enable cache on node now that it is fully constructed, must be done
+		 * after the hook as it might modify the element */
+		node.cacheEnable();
 	}
 
 	/**

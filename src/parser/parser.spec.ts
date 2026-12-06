@@ -2739,6 +2739,59 @@ describe("parser", () => {
 				expect(i.meta).toMatchSnapshot();
 				expect(u.meta).toMatchSnapshot();
 			});
+
+			it("should be called after children are parsed", () => {
+				expect.assertions(1);
+				const children: string[] = [];
+				function processElement(node: HtmlElement): void {
+					if (node.tagName === "ul") {
+						children.push(...node.childElements.map((it) => it.tagName));
+					}
+				}
+				const source: Source = {
+					data: "<ul><li></li><li></li></ul>",
+					filename: "inline",
+					line: 1,
+					column: 1,
+					offset: 0,
+					hooks: {
+						processElement,
+					},
+				};
+				parser.parseHtml(source);
+				expect(children).toEqual(["li", "li"]);
+			});
+
+			it("should not cache values read before element is modified by hook", () => {
+				expect.assertions(4);
+				const location: Location = {
+					filename: "inline",
+					line: 1,
+					column: 1,
+					offset: 0,
+					size: 1,
+				};
+				function processElement(node: HtmlElement): void {
+					/* read values before modifying the element */
+					expect(node.role).toBe("generic");
+					expect(node.nominalRole).toBe("generic");
+					node.setAttribute("role", "button", location, location, location);
+				}
+				const source: Source = {
+					data: "<div></div>",
+					filename: "inline",
+					line: 1,
+					column: 1,
+					offset: 0,
+					hooks: {
+						processElement,
+					},
+				};
+				const doc = parser.parseHtml(source);
+				const div = doc.querySelector("div")!;
+				expect(div.role).toBe("button");
+				expect(div.nominalRole).toBe("button");
+			});
 		});
 	});
 

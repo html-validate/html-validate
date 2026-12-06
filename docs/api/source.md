@@ -89,7 +89,8 @@ export interface SourceHooks {
   processAttribute?: ProcessAttributeCallback | null;
 
   /**
-   * Called for every element after element is created but before any children.
+   * Called for every element when it is closed, i.e. after the element and all
+   * its children have been parsed.
    *
    * May modify the element.
    */
