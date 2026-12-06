@@ -84,6 +84,14 @@ it("should return prohibited if element with role does not allow naming", () => 
 	expect(ariaNaming(element)).toBe("prohibited");
 });
 
+it("should return prohibited if element has role none", () => {
+	expect.assertions(1);
+	const meta = table.getMetaFor("allowed");
+	const element = HtmlElement.createElement("allowed", mockLocation, { meta, aria });
+	element.setAttribute("role", "none", mockLocation, mockLocation, mockLocation);
+	expect(ariaNaming(element)).toBe("prohibited");
+});
+
 it("should return allowed if element have dynamic role", () => {
 	expect.assertions(1);
 	const meta = table.getMetaFor("allowed");

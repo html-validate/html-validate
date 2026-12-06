@@ -12,7 +12,8 @@ declare module "../../dom/cache" {
 /* default value is also stored in [[normalizeAriaNaming]] */
 const defaultValue = "allowed";
 
-/* WAI ARIA 5.2.8.6 Roles which cannot be named (Name prohibited) */
+/* WAI ARIA 5.2.8.6 Roles which cannot be named (Name prohibited), `none` is
+ * not listed but is a synonym of `presentation` */
 const prohibitedRoles = new Set([
 	"caption",
 	"code",
@@ -20,6 +21,7 @@ const prohibitedRoles = new Set([
 	"emphasis",
 	"generic",
 	"insertion",
+	"none",
 	"paragraph",
 	"presentation",
 	"strong",
