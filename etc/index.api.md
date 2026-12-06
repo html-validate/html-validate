@@ -20,6 +20,9 @@ export interface AriaModule {
 }
 
 // @public
+export function ariaNaming(element: HtmlElement, aria: AriaModule): "allowed" | "prohibited";
+
+// @public @deprecated
 export function ariaNaming(element: HtmlElement): "allowed" | "prohibited";
 
 // @public (undocumented)
@@ -1504,6 +1507,8 @@ export abstract class Rule<ContextType = void, OptionsType = void> {
     // @virtual
     documentation(_context: ContextType): RuleDocumentation | null;
     static readonly fixable: boolean;
+    // @internal
+    getAriaData(): AriaModule;
     getAriaRoleData(role: AriaRole): NormalizedAriaRole;
     getAriaRoleData(role: string): NormalizedAriaRole | null;
     getAriaRoles(predicate?: (role: NormalizedAriaRole) => boolean): Generator<NormalizedAriaRole, void, unknown>;

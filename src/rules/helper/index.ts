@@ -1,3 +1,4 @@
+/* eslint-disable-next-line @typescript-eslint/no-deprecated -- re-exporting, not calling, the deprecated overload */
 export { ariaNaming } from "./aria-naming";
 export { getAriaAttributeData, getKnownAriaAttributes } from "./aria-attributes";
 export { ariaSpecificationUrl, ariaVersionTag, ariaVersionTitle } from "./aria-specification";

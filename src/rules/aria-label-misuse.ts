@@ -181,7 +181,7 @@ export default class AriaLabelMisuse extends Rule<RuleContext, RuleOptions> {
 			return;
 		}
 
-		const allowsNaming = ariaNaming(target) === "allowed";
+		const allowsNaming = ariaNaming(target, this.getAriaData()) === "allowed";
 
 		/* ignore elements where naming is allowed (but not recommended) if `allowAnyNamable` is enabled */
 		if (allowsNaming && this.options.allowAnyNamable) {
