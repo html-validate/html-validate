@@ -5,13 +5,20 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { describe, expect, it } from "@jest/globals";
 import "html-validate/jest";
+import { DEFAULT_ARIA_VERSION } from "../../config/aria-version";
 import { type Source } from "../../context";
 import { type HtmlElement } from "../../dom";
 import { HtmlValidate } from "../../htmlvalidate";
 import { ariaNaming } from "../../rules/helper";
 import waiAria from "./wai-aria";
+
+/* abstract roles cannot be used by authors and are ignored when resolving the
+ * role of an element (see `no-abstract-role`) */
+const { getRoleData } = getAriaData(DEFAULT_ARIA_VERSION);
+const authorRoles = waiAria.filter(({ role }) => getRoleData(role)?.category !== "abstract");
 
 const htmlvalidate = new HtmlValidate({
 	root: true,
@@ -42,7 +49,7 @@ async function naming(role: string): Promise<string | null> {
 
 describe("§5 The Roles Model", () => {
 	describe("§5.2.8.5 Roles Supporting Name from Content", () => {
-		it.each(waiAria)("$role", async ({ role, naming: expectedNaming }) => {
+		it.each(authorRoles)("$role", async ({ role, naming: expectedNaming }) => {
 			expect.assertions(1);
 			const result = await naming(role);
 			expect(result).toBe(expectedNaming);

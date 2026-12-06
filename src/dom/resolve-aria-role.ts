@@ -1,5 +1,7 @@
 import { type NormalizedRole } from "@html-validate/w3c-data/aria";
-import { type HtmlElement, DOMTokenList } from "../../dom";
+import { DOMTokenList } from "./domtokenlist";
+import { DynamicValue } from "./dynamic-value";
+import { type HtmlElement } from "./htmlelement";
 
 /**
  * @internal
@@ -28,8 +30,8 @@ function resolveImplicitRole(
  * the specification is used (fallback roles). Abstract roles are skipped as
  * they cannot be used by authors.
  *
- * An empty or whitespace-only `role` attribute falls back to the implicit
- * role.
+ * An empty, whitespace-only or valueless (e.g. `<nav role>`) `role` attribute
+ * falls back to the implicit role.
  *
  * Returns `null` when the role cannot be determined:
  *
@@ -47,14 +49,15 @@ export function resolveAriaRole(
 	getRoleData: (role: string) => NormalizedRole | null,
 ): ResolvedAriaRole | null {
 	const { role } = element;
-	if (role === null || typeof role !== "string") {
+	if (role instanceof DynamicValue) {
 		return null;
 	}
 
+	/* a valueless role attribute (`null`) yields no tokens just as the empty string */
 	const explicit = element.hasAttribute("role");
 	const tokens = new DOMTokenList(role, null);
 
-	/* empty or whitespace-only role attribute falls back to the implicit role */
+	/* empty, whitespace-only or valueless role attribute falls back to the implicit role */
 	if (explicit && tokens.length === 0) {
 		return resolveImplicitRole(element, getRoleData);
 	}

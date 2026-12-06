@@ -177,5 +177,5 @@ If the attribute is processed with scripting (e.g. databinding) the value may be
 
 ### `processElement`
 
-Called after element is fully created but before children are parsed.
+Called for every element when it is closed, i.e. after the element and all its children have been parsed.
 Can be used to manipulate elements (e.g. add dynamic text from frameworks).

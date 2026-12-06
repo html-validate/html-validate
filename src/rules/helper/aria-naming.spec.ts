@@ -91,3 +91,35 @@ it("should return allowed if element have dynamic role", () => {
 	element.setAttribute("role", new DynamicValue("expr"), mockLocation, mockLocation, mockLocation);
 	expect(ariaNaming(element)).toBe("allowed");
 });
+
+it("should resolve fallback roles", () => {
+	expect.assertions(1);
+	const meta = table.getMetaFor("allowed");
+	const element = HtmlElement.createElement("allowed", mockLocation, { meta, aria });
+	element.setAttribute("role", "foobar generic button", mockLocation, mockLocation, mockLocation);
+	expect(ariaNaming(element)).toBe("prohibited");
+});
+
+it("should handle role in uppercase", () => {
+	expect.assertions(1);
+	const meta = table.getMetaFor("allowed");
+	const element = HtmlElement.createElement("allowed", mockLocation, { meta, aria });
+	element.setAttribute("role", "GENERIC", mockLocation, mockLocation, mockLocation);
+	expect(ariaNaming(element)).toBe("prohibited");
+});
+
+it("should use metadata if role attribute only contains unknown roles", () => {
+	expect.assertions(1);
+	const meta = table.getMetaFor("prohibited");
+	const element = HtmlElement.createElement("prohibited", mockLocation, { meta, aria });
+	element.setAttribute("role", "foobar", mockLocation, mockLocation, mockLocation);
+	expect(ariaNaming(element)).toBe("prohibited");
+});
+
+it("should use metadata if role attribute is whitespace only", () => {
+	expect.assertions(1);
+	const meta = table.getMetaFor("prohibited");
+	const element = HtmlElement.createElement("prohibited", mockLocation, { meta, aria });
+	element.setAttribute("role", " ", mockLocation, mockLocation, mockLocation);
+	expect(ariaNaming(element)).toBe("prohibited");
+});

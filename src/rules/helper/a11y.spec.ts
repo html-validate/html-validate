@@ -557,6 +557,41 @@ describe("a11y helpers", () => {
 			expect(isPresentation(p)).toBeTruthy();
 		});
 
+		it("should return true if role is given in uppercase", () => {
+			expect.assertions(1);
+			const root = parse('<p role="NONE">Lorem ipsum</p>');
+			const p = root.querySelector("p")!;
+			expect(isPresentation(p)).toBeTruthy();
+		});
+
+		it("should return true if presentation role is used after unknown fallback role", () => {
+			expect.assertions(1);
+			const root = parse('<p role="foobar none">Lorem ipsum</p>');
+			const p = root.querySelector("p")!;
+			expect(isPresentation(p)).toBeTruthy();
+		});
+
+		it('should return true for role="none presentation"', () => {
+			expect.assertions(1);
+			const root = parse('<p role="none presentation">Lorem ipsum</p>');
+			const p = root.querySelector("p")!;
+			expect(isPresentation(p)).toBeTruthy();
+		});
+
+		it("should return false if presentation role is only used as fallback", () => {
+			expect.assertions(1);
+			const root = parse('<p role="checkbox none">Lorem ipsum</p>');
+			const p = root.querySelector("p")!;
+			expect(isPresentation(p)).toBeFalsy();
+		});
+
+		it("should return false if element only has implicit presentation role", () => {
+			expect.assertions(1);
+			const root = parse('<img alt="">');
+			const img = root.querySelector("img")!;
+			expect(isPresentation(img)).toBeFalsy();
+		});
+
 		it('should return false even if ancestor has role="presentation"', () => {
 			expect.assertions(1);
 			const root = parse('<div role="presentation"><p>Lorem ipsum</p></div>');

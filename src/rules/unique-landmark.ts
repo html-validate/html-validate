@@ -3,7 +3,15 @@ import { type DOMReadyEvent } from "../event";
 import { type Location } from "../location";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
 
-const roles = ["complementary", "contentinfo", "form", "banner", "main", "navigation", "region"];
+const roles = new Set([
+	"complementary",
+	"contentinfo",
+	"form",
+	"banner",
+	"main",
+	"navigation",
+	"region",
+]);
 
 const selectors = [
 	"aside",
@@ -13,7 +21,7 @@ const selectors = [
 	"main",
 	"nav",
 	"section",
-	...roles.map((it) => `[role="${it}"]`),
+	"[role]",
 	/* <search> does not (yet?) require a unique name */
 ];
 
@@ -36,23 +44,6 @@ function getTextFromReference(
 	 * reference the same selector they would still be flagged as
 	 * non-unique. */
 	return selector;
-}
-
-/* until Array.groupBy(..) can be used (Node 21) */
-function groupBy<T, K extends string | number | symbol>(
-	values: T[],
-	callback: (value: T) => K,
-): Record<K, T[]> {
-	const result = {} as Record<K, T[]>;
-	for (const value of values) {
-		const key = callback(value);
-		if (Object.hasOwn(result, key)) {
-			result[key].push(value);
-		} else {
-			result[key] = [value];
-		}
-	}
-	return result;
 }
 
 function getTextEntryFromElement(
@@ -127,11 +118,21 @@ export default class UniqueLandmark extends Rule {
 	public setup(): void {
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const { document } = event;
-			const elements = document
-				.querySelectorAll(selectors.join(","))
-				.filter((it) => typeof it.role === "string" && roles.includes(it.role));
-			const grouped = groupBy(elements, (it) => it.role as string);
-			for (const nodes of Object.values(grouped)) {
+			const elements = document.querySelectorAll(selectors.join(","));
+			const grouped = new Map<string, HtmlElement[]>();
+			for (const element of elements) {
+				const role = element.nominalRole;
+				if (role === null || !roles.has(role)) {
+					continue;
+				}
+				const group = grouped.get(role);
+				if (group) {
+					group.push(element);
+				} else {
+					grouped.set(role, [element]);
+				}
+			}
+			for (const nodes of grouped.values()) {
 				this.validateLandmarkGroup(document, nodes);
 			}
 		});

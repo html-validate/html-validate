@@ -58,11 +58,16 @@ export function ariaNaming(element: HtmlElement): "allowed" | "prohibited" {
 	/* if the element contains an explicit role we use that to determine if naming
 	 * is allowed or not */
 	const role = element.getAttribute("role")?.value;
-	if (role) {
-		if (role instanceof DynamicValue) {
-			return element.cacheSet(cacheKey, defaultValue);
+	if (role instanceof DynamicValue) {
+		return element.cacheSet(cacheKey, defaultValue);
+	}
+	if (role && role.trim() !== "") {
+		/* fallback roles and case are resolved, if no valid role is present the
+		 * attribute is ignored and the element metadata is used instead */
+		const { nominalRole } = element;
+		if (nominalRole) {
+			return element.cacheSet(cacheKey, byRole(nominalRole));
 		}
-		return element.cacheSet(cacheKey, byRole(role));
 	}
 
 	const meta = element.meta;
