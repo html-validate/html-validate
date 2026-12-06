@@ -28,7 +28,24 @@ declare module "expect" {
 			selector: string,
 			expectedName: string,
 		): T extends string ? Promise<R> : never;
+
+		/**
+		 * Compare an expected ARIA role with the role Chrome exposes in its accessibility tree,
+		 * using Chrome as an independent oracle to verify assumptions about role resolution.
+		 *
+		 * CDP checks are opt-in. Enable them by setting `HTML_VALIDATE_CDP=1` when running Jest:
+		 * `env HTML_VALIDATE_CDP=1 npx jest <test-file>`.
+		 *
+		 * @internal
+		 */
+		cdpRole(selector: string, expectedRole: string): T extends string ? Promise<R> : never;
 	}
+}
+
+interface CdpAXNode {
+	role: string;
+	name: string;
+	ignored: boolean;
 }
 
 const CDP_ENABLED = process.env["HTML_VALIDATE_CDP"] === "1";
@@ -86,31 +103,43 @@ function getFixturePath(
 	return path.join(profileDir, `fixture-${markupHash}.html`);
 }
 
-async function getCdpAccessibleName(
+async function getCdpAXNode(
 	markup: string,
 	selector: string,
 	test: {
 		testPath?: string;
 		currentTestName?: string;
 	},
-): Promise<string> {
+): Promise<CdpAXNode> {
 	// eslint-disable-next-line unicorn/prefer-await -- Promise chaining serializes shared CDP target operations.
 	const operation = cdpState.operationQueue.then(() => {
-		return readCdpAccessibleName(markup, selector, test);
+		return readCdpAXNode(markup, selector, test);
 	});
 	// eslint-disable-next-line unicorn/prefer-await -- Keep the queue available after either outcome.
 	cdpState.operationQueue = operation.then(() => undefined).catch(() => undefined);
 	return operation;
 }
 
-async function readCdpAccessibleName(
+function toCdpAXNode(
+	axNode: { role?: { value?: unknown }; name?: { value?: unknown }; ignored?: boolean } | undefined,
+): CdpAXNode {
+	const role = axNode?.role?.value;
+	const name = axNode?.name?.value;
+	return {
+		role: typeof role === "string" ? role : "",
+		name: typeof name === "string" ? name : "",
+		ignored: axNode?.ignored ?? false,
+	};
+}
+
+async function readCdpAXNode(
 	markup: string,
 	selector: string,
 	test: {
 		testPath?: string;
 		currentTestName?: string;
 	},
-): Promise<string> {
+): Promise<CdpAXNode> {
 	const { client, profileDir } = cdpState;
 	if (!client || !profileDir) {
 		throw new Error("CDP browser is not available");
@@ -146,19 +175,17 @@ async function readCdpAccessibleName(
 			const { nodes: fullNodes } = await client.Accessibility.getFullAXTree();
 			axNode = fullNodes.find((candidate) => candidate.backendDOMNodeId === node.backendNodeId);
 		}
-		const name: unknown = axNode?.name?.value;
-		return typeof name === "string" ? name : "";
+		return toCdpAXNode(axNode);
 	} finally {
 		await fs.unlink(fixturePath);
 	}
 }
 
-export async function cdpAccessibleName(
-	this: MatcherContext,
-	markup: unknown,
-	selector: string,
-	expectedName: string,
-): Promise<SyncExpectationResult> {
+/**
+ * Returns a matcher result if the CDP assertion should not run (invalid input,
+ * CDP disabled or dynamic markup), otherwise `null`.
+ */
+function skipCdpAssertion(markup: unknown): SyncExpectationResult | null {
 	if (typeof markup !== "string") {
 		return {
 			pass: false,
@@ -174,11 +201,42 @@ export async function cdpAccessibleName(
 	if (isDynamicMarkup(markup)) {
 		return { pass: true, message: () => "CDP assertion skipped for dynamic or template markup" };
 	}
-	const actualName = await getCdpAccessibleName(markup, selector, this);
+	return null;
+}
+
+export async function cdpAccessibleName(
+	this: MatcherContext,
+	markup: unknown,
+	selector: string,
+	expectedName: string,
+): Promise<SyncExpectationResult> {
+	const skip = skipCdpAssertion(markup);
+	if (skip) {
+		return skip;
+	}
+	const { name: actualName } = await getCdpAXNode(markup as string, selector, this);
 	return {
 		pass: actualName === expectedName,
 		message: () =>
 			`Expected Chrome accessible name ${JSON.stringify(expectedName)}, received ${JSON.stringify(actualName)} for ${selector}`,
+	};
+}
+
+export async function cdpRole(
+	this: MatcherContext,
+	markup: unknown,
+	selector: string,
+	expectedRole: string,
+): Promise<SyncExpectationResult> {
+	const skip = skipCdpAssertion(markup);
+	if (skip) {
+		return skip;
+	}
+	const { role: actualRole } = await getCdpAXNode(markup as string, selector, this);
+	return {
+		pass: actualRole === expectedRole,
+		message: () =>
+			`Expected Chrome role ${JSON.stringify(expectedRole)}, received ${JSON.stringify(actualRole)} for ${selector}`,
 	};
 }
 

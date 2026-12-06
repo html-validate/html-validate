@@ -1,5 +1,5 @@
 import { expect } from "@jest/globals";
-import { cdpAccessibleName, toBeToken } from "./matchers";
+import { cdpAccessibleName, cdpRole, toBeToken } from "./matchers";
 import { type TokenMatcher } from "./token-matcher";
 
 declare module "expect" {
@@ -11,5 +11,6 @@ declare module "expect" {
 
 expect.extend({
 	cdpAccessibleName,
+	cdpRole,
 	toBeToken: toBeToken(expect),
 });
