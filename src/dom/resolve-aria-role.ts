@@ -1,5 +1,6 @@
 import { type NormalizedRole } from "@html-validate/w3c-data/aria";
-import { type HtmlElement, DOMTokenList } from "../../dom";
+import { DOMTokenList } from "./domtokenlist";
+import { type HtmlElement } from "./htmlelement";
 
 /**
  * @internal

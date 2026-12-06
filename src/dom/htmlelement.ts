@@ -10,17 +10,20 @@ import { DOMNode } from "./domnode";
 import { DOMTokenList } from "./domtokenlist";
 import { DynamicValue } from "./dynamic-value";
 import { type NodeClosed, type NodeType, Node } from "./nodetype";
+import { resolveAriaRole } from "./resolve-aria-role";
 import { generateIdSelector, parseSelector } from "./selector";
 import { TextNode } from "./text";
 
 const CHILD_ELEMENTS = Symbol("childElements");
 const ROLE = Symbol("role");
+const NOMINAL_ROLE = Symbol("nominalRole");
 const TABINDEX = Symbol("tabindex");
 
 declare module "./cache" {
 	export interface DOMNodeCache {
 		[CHILD_ELEMENTS]: HtmlElement[];
 		[ROLE]: string;
+		[NOMINAL_ROLE]: string | null;
 		[TABINDEX]: number | null;
 	}
 }
@@ -544,6 +547,42 @@ export class HtmlElement extends DOMNode {
 		}
 
 		return this.cacheSet(ROLE, null);
+	}
+
+	/**
+	 * Get the nominal ARIA role for this element, resolved from the role
+	 * tokens supported by the configured ARIA specification.
+	 *
+	 * Unlike {@link HtmlElement.role} this resolves the role against the
+	 * configured ARIA specification:
+	 *
+	 * - When the `role` attribute holds multiple tokens the first role defined in
+	 *   the specification is used (fallback roles).
+	 * - Abstract and unknown roles are skipped.
+	 * - An empty or whitespace-only `role` attribute falls back to the implicit
+	 *   role.
+	 *
+	 * Role conflicts are not resolved: `role="presentation"` or `role="none"` is
+	 * returned as-is even when the element is focusable or has global ARIA
+	 * attributes (where user agents would ignore the presentational role and
+	 * use the implicit role instead). Callers needing this must handle it
+	 * themselves.
+	 *
+	 * Returns `null` when the role cannot be fully determined, e.g. when the
+	 * `role` attribute is dynamic, when no valid role is present or when the
+	 * element has neither an explicit nor an implicit role.
+	 *
+	 * @public
+	 * @since %version%
+	 */
+	public get nominalRole(): string | null {
+		const cached = this.cacheGet(NOMINAL_ROLE);
+		if (cached !== undefined) {
+			return cached;
+		}
+
+		const resolved = resolveAriaRole(this, (role) => this.ariaData.getRoleData(role));
+		return this.cacheSet(NOMINAL_ROLE, resolved?.data.role ?? null);
 	}
 
 	/**

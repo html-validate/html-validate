@@ -922,6 +922,120 @@ describe("HtmlElement", () => {
 		});
 	});
 
+	describe("nominalRole", () => {
+		function parse(markup: string): HtmlElement {
+			const source: Source = {
+				data: markup,
+				filename: "inline",
+				line: 1,
+				column: 1,
+				offset: 0,
+				hooks: {
+					processAttribute,
+				},
+			};
+			const document = parser.parseHtml(source);
+			return document.querySelector("#target")!;
+		}
+
+		it("should return explicit role", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <div id="target" role="banner"></div> `);
+			expect(element.nominalRole).toBe("banner");
+		});
+
+		it("should return implicit role", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ `
+				<ul>
+					<li id="target"></li>
+				</ul>
+			`);
+			expect(element.nominalRole).toBe("listitem");
+		});
+
+		it("should use first defined role as fallback", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <div id="target" role="foobar button link"></div> `);
+			expect(element.nominalRole).toBe("button");
+		});
+
+		it("should ignore case of explicit role", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <div id="target" role="BUTTON"></div> `);
+			expect(element.nominalRole).toBe("button");
+		});
+
+		it("should skip abstract roles", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <div id="target" role="widget button"></div> `);
+			expect(element.nominalRole).toBe("button");
+		});
+
+		it("should fall back to implicit role for empty role attribute", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ `
+				<ul>
+					<li id="target" role=" "></li>
+				</ul>
+			`);
+			expect(element.nominalRole).toBe("listitem");
+		});
+
+		it("should return null when role attribute only contains unknown roles", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <div id="target" role="foobar"></div> `);
+			expect(element.nominalRole).toBeNull();
+		});
+
+		it("should return null when role attribute is dynamic", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <div id="target" dynamic-role="expr"></div> `);
+			expect(element.nominalRole).toBeNull();
+		});
+
+		it("should return null for elements without metadata", () => {
+			expect.assertions(1);
+			const element = parse(/* HTML */ ` <any id="target"></any> `);
+			expect(element.nominalRole).toBeNull();
+		});
+
+		it("should use configured ARIA version", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ ` <div id="target" role="comment"></div> `;
+			const config12 = await Config.fromObject([], { aria: "1.2" });
+			const config13 = await Config.fromObject([], { aria: "1.3" });
+			const aria12 = await config12.resolve();
+			const aria13 = await config13.resolve();
+			const element12 = new Parser(aria12).parseHtml(markup).querySelector("#target")!;
+			const element13 = new Parser(aria13).parseHtml(markup).querySelector("#target")!;
+			expect(element12.nominalRole).toBeNull();
+			expect(element13.nominalRole).toBe("comment");
+		});
+
+		it("should cache result", () => {
+			expect.assertions(4);
+			const element = parse(/* HTML */ ` <div id="target" role="foobar button"></div> `);
+			const spy = jest.spyOn(element, "hasAttribute");
+			expect(element.nominalRole).toBe("button");
+			expect(spy).toHaveBeenCalled();
+			spy.mockClear();
+			expect(element.nominalRole).toBe("button");
+			expect(spy).not.toHaveBeenCalled();
+		});
+
+		it("should cache null result", () => {
+			expect.assertions(4);
+			const element = parse(/* HTML */ ` <div id="target" role="foobar"></div> `);
+			const spy = jest.spyOn(element, "hasAttribute");
+			expect(element.nominalRole).toBeNull();
+			expect(spy).toHaveBeenCalled();
+			spy.mockClear();
+			expect(element.nominalRole).toBeNull();
+			expect(spy).not.toHaveBeenCalled();
+		});
+	});
+
 	describe("isLabelable", () => {
 		it("should return true when metadata marks the element labelable", () => {
 			expect.assertions(1);

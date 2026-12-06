@@ -651,6 +651,7 @@ export class HtmlElement extends DOMNode {
     get meta(): MetaElement | null;
     // (undocumented)
     get nextSibling(): HtmlElement | null;
+    get nominalRole(): string | null;
     get ownerDocument(): HtmlElement | null;
     // (undocumented)
     get parent(): HtmlElement | null;

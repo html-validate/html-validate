@@ -1,9 +1,9 @@
 import { getAriaData } from "@html-validate/w3c-data/aria";
 import { expect, it } from "@jest/globals";
-import { DynamicValue, HtmlElement } from "../../dom";
-import { type Location } from "../../location";
-import { MetaTable } from "../../meta";
+import { type Location } from "../location";
+import { MetaTable } from "../meta";
 import { resolveAriaRole } from "./resolve-aria-role";
+import { DynamicValue, HtmlElement } from ".";
 
 const aria = getAriaData("1.2");
 
