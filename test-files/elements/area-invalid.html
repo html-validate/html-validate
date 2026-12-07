@@ -13,8 +13,8 @@
 
 <!-- should not allow invalid shape attribute -->
 <map id="invalid-shape" name="invalid-shape">
-	<area shape="" coords>
-	<area shape="foobar" coords>
+	<area shape="" coords="0,0,10,10">
+	<area shape="foobar" coords="0,0,10,10">
 </map>
 
 <!-- missing alt when required -->
@@ -50,14 +50,23 @@
 
 <!-- should not allow "coords" attribute when shape is "default" -->
 <map name="invalid-with-coords">
-	<area shape="default" coords="..">
+	<area shape="default" coords="0,0,10,10">
 </map>
 
 <!-- should not allow obsolete aliases for shape attribute -->
 <map id="obsolete-shapes" name="obsolete-shapes">
-	<area shape="circ" coords>
-	<area shape="polygon" coords>
-	<area shape="rectangle" coords>
+	<area shape="circ" coords="5,5,5">
+	<area shape="polygon" coords="0,0,10,0,5,10">
+	<area shape="rectangle" coords="0,0,10,10">
+</map>
+
+<!-- should not allow "coords" attribute without a valid list of floating-point numbers -->
+<map id="invalid-coords" name="invalid-coords">
+	<area coords>
+	<area coords="">
+	<area coords="0, 0, 10, 10">
+	<area coords="0,0,10,">
+	<area coords="a,b,c,d">
 </map>
 
 <!-- should require "coords" -->
