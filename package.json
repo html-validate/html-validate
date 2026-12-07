@@ -245,7 +245,7 @@
     "semver": "^7.0.0"
   },
   "devDependencies": {
-    "@html-validate/commitlint-config": "4.3.3",
+    "@html-validate/commitlint-config": "4.4.0",
     "@html-validate/eslint-config": "9.25.9",
     "@html-validate/eslint-config-jest": "9.25.7",
     "@html-validate/eslint-config-typescript": "9.25.4",
