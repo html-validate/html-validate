@@ -116,6 +116,26 @@ describe("DOMTokenList", () => {
 			});
 		});
 
+		it("should return location when tokens span multiple lines", () => {
+			expect.assertions(2);
+			const base: Location = { filename: "mock", line: 1, column: 10, offset: 9, size: 15 };
+			const list = new DOMTokenList("foo\n  bar baz", base);
+			expect(list.location(1)).toEqual({
+				filename: "mock",
+				line: 2,
+				column: 3,
+				offset: 15,
+				size: 3,
+			});
+			expect(list.location(2)).toEqual({
+				filename: "mock",
+				line: 2,
+				column: 7,
+				offset: 19,
+				size: 3,
+			});
+		});
+
 		it("should return undefined if out of range", () => {
 			expect.assertions(2);
 			const list = new DOMTokenList("foo bar baz", location);

@@ -110,7 +110,7 @@ function parse(text: string, baseLocation: Location | null, options: TokenListOp
 		}
 		tokens.push(text.slice(begin, end));
 		if (baseLocation) {
-			locations.push(sliceLocation(baseLocation, begin, end));
+			locations.push(sliceLocation(baseLocation, begin, end, text));
 		}
 	}
 	return { tokens, locations: baseLocation ? locations : null };

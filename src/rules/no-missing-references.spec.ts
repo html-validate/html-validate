@@ -267,6 +267,24 @@ describe("rule no-missing-references", () => {
 		`);
 	});
 
+	it("should report correct location when list spans multiple lines", async () => {
+		expect.assertions(1);
+		const markup = ['<div aria-describedby="foo', '  missing"></div>'].join("\n");
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toMatchInlineCodeframe(`
+			"error: Element references missing id "foo" (no-missing-references)
+			> 1 | <div aria-describedby="foo
+			    |                        ^^^
+			  2 |   missing"></div>
+			Selector: div
+			error: Element references missing id "missing" (no-missing-references)
+			  1 | <div aria-describedby="foo
+			> 2 |   missing"></div>
+			    |   ^^^^^^^
+			Selector: div"
+		`);
+	});
+
 	it("should handle colon in id", async () => {
 		expect.assertions(1);
 		const markup = /* HTML */ `
