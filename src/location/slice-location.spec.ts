@@ -191,4 +191,58 @@ describe("sliceLocation()", () => {
 		    | ^^^^
 	`);
 	});
+
+	it("should wrap column relative to the new line when location does not start at first column", () => {
+		expect.assertions(6);
+		const text = "foo\nbar baz\nspam";
+		/* the location starts at column 10, i.e. there are 9 characters preceding it on the first line */
+		const source = `123456789${text}`;
+		location.column = 10;
+		location.size = text.length;
+		const result1 = sliceLocation(location, 1, 3, text);
+		const result2 = sliceLocation(location, 8, 11, text);
+		const result3 = sliceLocation(location, 12, 16, text);
+		expect(result1).toEqual({
+			filename: "-",
+			offset: 1,
+			line: 1,
+			column: 11,
+			size: 2,
+		});
+		expect(result2).toEqual({
+			filename: "-",
+			offset: 8,
+			line: 2,
+			column: 5,
+			size: 3,
+		});
+		expect(result3).toEqual({
+			filename: "-",
+			offset: 12,
+			line: 3,
+			column: 1,
+			size: 4,
+		});
+		expect(codeframe(source, result1)).toMatchInlineSnapshot(`
+		-:1:11 (size 2)
+		> 1 | 123456789foo
+		    |           ^^
+		  2 | bar baz
+		  3 | spam
+	`);
+		expect(codeframe(source, result2)).toMatchInlineSnapshot(`
+		-:2:5 (size 3)
+		  1 | 123456789foo
+		> 2 | bar baz
+		    |     ^^^
+		  3 | spam
+	`);
+		expect(codeframe(source, result3)).toMatchInlineSnapshot(`
+		-:3:1 (size 4)
+		  1 | 123456789foo
+		  2 | bar baz
+		> 3 | spam
+		    | ^^^^
+	`);
+	});
 });
