@@ -1,4 +1,4 @@
-import { type Attribute, type HtmlElement, DOMTokenList, DynamicValue } from "../dom";
+import { type Attribute, type HtmlElement, DOMTokenList, DynamicValue, TokenList } from "../dom";
 import {
 	type CategoryOrTag,
 	type MetaAttribute,
@@ -217,15 +217,34 @@ export class Validator {
 			return true;
 		}
 
-		/* validate each token when using list, all tokens must be valid */
 		if (rule.list) {
-			const tokens = new DOMTokenList(value, attr.valueLocation);
-			return tokens.every((token) => {
-				return this.validateAttributeValue(token, rule);
-			});
+			return this.validateAttributeList(attr, value, rule.list, rule);
 		}
 
 		return this.validateAttributeValue(value, rule);
+	}
+
+	/**
+	 * Validate each token in a list attribute, all tokens must be valid.
+	 */
+	private static validateAttributeList(
+		attr: Attribute,
+		value: string | null,
+		list: true | string,
+		rule: MetaAttribute,
+	): boolean {
+		/* custom delimiter with omitted value */
+		if (typeof list === "string" && value === null) {
+			return this.validateAttributeValue(value, rule);
+		}
+
+		/* when using a custom delimiter all tokens are validated as-is, including
+		 * empty tokens */
+		const tokens =
+			typeof list === "string"
+				? new TokenList(value, attr.valueLocation, { delimiter: list })
+				: new DOMTokenList(value, attr.valueLocation);
+		return tokens.every((token) => this.validateAttributeValue(token, rule));
 	}
 
 	private static validateAttributeValue(value: string | null, rule: MetaAttribute): boolean {

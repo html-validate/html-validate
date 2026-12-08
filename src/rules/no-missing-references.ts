@@ -4,6 +4,7 @@ import {
 	type HtmlElement,
 	DOMTokenList,
 	DynamicValue,
+	TokenList,
 	generateIdSelector,
 } from "../dom";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
@@ -52,7 +53,7 @@ export default class NoMissingReferences extends Rule<Context> {
 		document: DOMTree,
 		node: HtmlElement,
 		attr: Attribute | null,
-		isList: boolean,
+		list: boolean | string,
 	): void {
 		/* sanity check: querySelector should never return elements without the attribute */
 		/* istanbul ignore next */
@@ -66,8 +67,8 @@ export default class NoMissingReferences extends Rule<Context> {
 			return;
 		}
 
-		if (isList) {
-			this.validateList(document, node, attr, value);
+		if (list) {
+			this.validateList(document, node, attr, value, list);
 		} else {
 			this.validateSingle(document, node, attr, value);
 		}
@@ -96,8 +97,12 @@ export default class NoMissingReferences extends Rule<Context> {
 		node: HtmlElement,
 		attr: Attribute,
 		values: string,
+		list: true | string,
 	): void {
-		const parsed = new DOMTokenList(values, attr.valueLocation);
+		const parsed =
+			typeof list === "string"
+				? new TokenList(values, attr.valueLocation, { delimiter: list, skipEmpty: true })
+				: new DOMTokenList(values, attr.valueLocation);
 		for (const entry of parsed.iterator()) {
 			const id = entry.item;
 			if (!idMissing(document, id)) {

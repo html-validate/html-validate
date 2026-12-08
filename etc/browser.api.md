@@ -414,23 +414,9 @@ export interface DOMReadyEvent extends Event_2 {
     source: Source;
 }
 
-// @public (undocumented)
-class DOMTokenList_2 extends Array<string> {
+// @public
+class DOMTokenList_2 extends TokenList {
     constructor(value: string | DynamicValue | null, location: Location_2 | null);
-    // (undocumented)
-    contains(token: string): boolean;
-    // (undocumented)
-    item(n: number): string | undefined;
-    // (undocumented)
-    iterator(): Generator<{
-        index: number;
-        item: string;
-        location: Location_2;
-    }>;
-    // (undocumented)
-    location(n: number): Location_2 | undefined;
-    // (undocumented)
-    readonly value: string;
 }
 export { DOMTokenList_2 as DOMTokenList }
 
@@ -906,7 +892,7 @@ export interface MetaAttribute {
     boolean?: boolean;
     deprecated?: boolean | string;
     enum?: Array<string | RegExp | MetaAttributeNamedRegex>;
-    list?: boolean;
+    list?: boolean | string;
     omit?: boolean;
     reference?: "id";
     required?: boolean | MetaAttributeRequiredCallback;
@@ -1753,6 +1739,28 @@ export interface TokenEvent extends Event_2 {
     token: Token;
     // @deprecated (undocumented)
     type: TokenType;
+}
+
+// @public
+export class TokenList extends Array<string> {
+    static get [Symbol.species](): ArrayConstructor;
+    constructor(value: string | DynamicValue | null, location: Location_2 | null, options: TokenListOptions);
+    contains(token: string): boolean;
+    item(n: number): string | undefined;
+    iterator(): Generator<{
+        index: number;
+        item: string;
+        location: Location_2;
+    }>;
+    location(n: number): Location_2 | undefined;
+    readonly value: string;
+}
+
+// @public
+export interface TokenListOptions {
+    readonly delimiter: string | RegExp;
+    readonly skipEmpty?: boolean;
+    readonly trim?: boolean;
 }
 
 // @internal (undocumented)

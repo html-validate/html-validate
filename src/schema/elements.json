@@ -348,8 +348,8 @@
                   "oneOf": [{ "type": "boolean" }, { "type": "string" }]
                 },
                 "list": {
-                  "type": "boolean",
-                  "title": "Set to true if this attribute is a list of space-separated tokens, each which must be valid by itself"
+                  "title": "Set to true if this attribute is a list of space-separated tokens or to a delimiter string if tokens are separated by the delimiter, each token must be valid by itself",
+                  "anyOf": [{ "type": "boolean" }, { "type": "string", "minLength": 1 }]
                 },
                 "enum": {
                   "type": "array",

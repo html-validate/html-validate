@@ -54,6 +54,7 @@ export {
 	type DOMNodeCache,
 	type NodeClosed,
 	type NodeType,
+	type TokenListOptions,
 	Attribute,
 	DOMNode,
 	DOMTokenList,
@@ -62,6 +63,7 @@ export {
 	HtmlElement,
 	Node,
 	TextNode,
+	TokenList,
 } from "./dom";
 export { type EventDump, type RuleBlocker, type TokenDump } from "./engine";
 export {

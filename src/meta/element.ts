@@ -199,10 +199,15 @@ export interface MetaAttribute {
 	enum?: Array<string | RegExp | MetaAttributeNamedRegex>;
 
 	/**
-	 * If `true` this attribute contains space-separated tokens and each token must
-	 * be valid by itself.
+	 * If set this attribute contains a list of tokens and each token must be
+	 * valid by itself.
+	 *
+	 * - `true`: the tokens are separated by whitespace (as in `DOMTokenList`).
+	 * - a string: the tokens are separated by the given delimiter, e.g. `","`.
+	 *   Each token is validated as-is, including empty tokens and surrounding
+	 *   whitespace.
 	 */
-	list?: boolean;
+	list?: boolean | string;
 
 	/**
 	 * If `true` this attribute can omit the value.
