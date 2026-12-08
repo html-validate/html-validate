@@ -66,11 +66,11 @@ export function sliceLocation(
 	/* if text content is provided try to find all newlines and modify line/column accordingly */
 	if (wrap) {
 		let index = -1;
-		const col = sliced.column;
 		for (;;) {
 			index = wrap.indexOf("\n", index + 1);
 			if (index >= 0 && index < begin) {
-				sliced.column = col - (index + 1);
+				/* column is relative to the start of the new line */
+				sliced.column = begin - index;
 				sliced.line++;
 			} else {
 				break;
