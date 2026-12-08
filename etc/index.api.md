@@ -1006,7 +1006,7 @@ export interface MetaAttribute {
     boolean?: boolean;
     deprecated?: boolean | string;
     enum?: Array<string | RegExp | MetaAttributeNamedRegex>;
-    list?: boolean;
+    list?: boolean | string;
     omit?: boolean;
     reference?: "id";
     required?: boolean | MetaAttributeRequiredCallback;

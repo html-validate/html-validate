@@ -800,6 +800,49 @@ describe("Meta validator", () => {
 			const attr = new Attribute("foo", value as string | null, location, location, location);
 			expect(Validator.validateAttribute(attr, rules)).toBe(expected);
 		});
+
+		it.each`
+			value         | expected
+			${"foo"}      | ${true}
+			${"foo,bar"}  | ${true}
+			${"foo,baz"}  | ${false}
+			${"foo, bar"} | ${false}
+			${"foo bar"}  | ${false}
+			${"foo,,bar"} | ${false}
+			${"foo,"}     | ${false}
+			${","}        | ${false}
+			${""}         | ${false}
+			${null}       | ${false}
+		`('should validate each token when using list delimiter: "$value"', ({ value, expected }) => {
+			expect.assertions(1);
+			const rules: Record<string, MetaAttribute> = {
+				foo: { list: ",", enum: ["foo", "bar"] },
+			};
+			const attr = new Attribute("foo", value as string | null, location, location, location);
+			expect(Validator.validateAttribute(attr, rules)).toBe(expected);
+		});
+
+		it("should handle multi-character list delimiter", () => {
+			expect.assertions(2);
+			const rules: Record<string, MetaAttribute> = {
+				foo: { list: "::", enum: ["foo", "bar"] },
+			};
+			const valid = new Attribute("foo", "foo::bar", location, location, location);
+			const invalid = new Attribute("foo", "foo:bar", location, location, location);
+			expect(Validator.validateAttribute(valid, rules)).toBeTruthy();
+			expect(Validator.validateAttribute(invalid, rules)).toBeFalsy();
+		});
+
+		it("should allow omitted value with list delimiter when omit is set", () => {
+			expect.assertions(2);
+			const rules: Record<string, MetaAttribute> = {
+				foo: { list: ",", omit: true, enum: ["foo", "bar"] },
+			};
+			const omitted = new Attribute("foo", null, location, location, null);
+			const empty = new Attribute("foo", "", location, location, location);
+			expect(Validator.validateAttribute(omitted, rules)).toBeTruthy();
+			expect(Validator.validateAttribute(empty, rules)).toBeTruthy();
+		});
 	});
 });
 

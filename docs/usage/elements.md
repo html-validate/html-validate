@@ -399,7 +399,7 @@ export interface MetaAttribute {
   boolean?: boolean;
   deprecated?: boolean | string;
   enum?: Array<string | RegExp | { name: string; pattern: string | RegExp }>;
-  list?: boolean;
+  list?: boolean | string;
   omit?: boolean;
   reference?: "id";
   required?: boolean | ((node: HtmlElementLike) => string | boolean | null | undefined);
@@ -543,7 +543,7 @@ This is used by the [element-required-attributes](/rules/element-required-attrib
 #### `attribute.reference`
 
 When set, this attribute references another element by the given attribute type.
-If `list` is also set, each individual token in the space-separated attribute value is treated as a reference.
+If `list` is also set, each individual token in the attribute value (separated by whitespace or by the `list` delimiter) is treated as a reference.
 
 When set to `id`, the attribute references the `id` of another element.
 
@@ -585,6 +585,24 @@ If set to `true` the attribute value is parsed as a space-separated list (`DOMTo
 Given the metadata above both `foo="a"` and `foo="b"` is valid.
 When the attribute is `foo="a b"` each token (`a` and `b`) is validated separately and both must be valid.
 Thus `foo="a b"` is valid but `foo="a c"` is not.
+
+If set to a string the attribute value is instead split by the given delimiter, for instance `","` for a comma-separated list.
+Each token is validated as-is: whitespace is not trimmed and empty tokens are validated as well.
+
+```json
+{
+  "custom-element": {
+    "attributes": {
+      "foo": {
+        "list": ",",
+        "enum": ["a", "b"]
+      }
+    }
+  }
+}
+```
+
+Given the metadata above `foo="a,b"` is valid but `foo="a, b"`, `foo="a,,b"` and `foo="a,"` are not.
 
 #### Pattern attributes
 

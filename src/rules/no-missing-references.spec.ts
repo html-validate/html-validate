@@ -323,6 +323,78 @@ describe("rule no-missing-references", () => {
 		expect(report).toBeValid();
 	});
 
+	it("should validate each token when attribute uses a list delimiter", async () => {
+		expect.assertions(1);
+		const localValidate = new HtmlValidate({
+			elements: [
+				"html5",
+				{
+					"custom-element": {
+						flow: true,
+						attributes: {
+							"my-ref": {
+								list: ",",
+								reference: "id",
+							},
+						},
+					},
+				},
+			],
+			rules: { "no-missing-references": "error" },
+		});
+		const markup = /* HTML */ `
+			<div id="existing"></div>
+			<custom-element my-ref="existing,missing,,existing"></custom-element>
+		`;
+		const report = await localValidate.validateString(markup);
+		expect(report).toMatchInlineCodeframe(`
+			"error: Element references missing id "missing" (no-missing-references)
+			  1 |
+			  2 | 			<div id="existing"></div>
+			> 3 | 			<custom-element my-ref="existing,missing,,existing"></custom-element>
+			    | 			                                 ^^^^^^^
+			  4 |
+			Selector: custom-element"
+		`);
+	});
+
+	it("should report correct location when delimited list contains newlines", async () => {
+		expect.assertions(1);
+		const localValidate = new HtmlValidate({
+			elements: [
+				"html5",
+				{
+					"custom-element": {
+						flow: true,
+						attributes: {
+							"my-ref": {
+								list: ",",
+								reference: "id",
+							},
+						},
+					},
+				},
+			],
+			rules: { "no-missing-references": "error" },
+		});
+		const markup = ['<custom-element my-ref="foo', 'bar,missing"></custom-element>'].join("\n");
+		const report = await localValidate.validateString(markup);
+		expect(report).toMatchInlineCodeframe(`
+			"error: Element references missing id "foo
+			bar" (no-missing-references)
+			> 1 | <custom-element my-ref="foo
+			    |                         ^^^
+			> 2 | bar,missing"></custom-element>
+			    | ^^^
+			Selector: custom-element
+			error: Element references missing id "missing" (no-missing-references)
+			  1 | <custom-element my-ref="foo
+			> 2 | bar,missing"></custom-element>
+			    |     ^^^^^^^
+			Selector: custom-element"
+		`);
+	});
+
 	it("should contain documentation", async () => {
 		expect.assertions(1);
 		htmlvalidate = new HtmlValidate({
