@@ -544,6 +544,7 @@ This is used by the [element-required-attributes](/rules/element-required-attrib
 
 When set, this attribute references another element by the given attribute type.
 If `list` is also set, each individual token in the attribute value (separated by whitespace or by the `list` delimiter) is treated as a reference.
+When using a `list` delimiter whitespace surrounding each token is ignored and empty tokens are skipped.
 
 When set to `id`, the attribute references the `id` of another element.
 
