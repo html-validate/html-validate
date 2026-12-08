@@ -233,16 +233,12 @@ export class Validator {
 		list: true | string,
 		rule: MetaAttribute,
 	): boolean {
-		/* custom delimiter with omitted value */
-		if (typeof list === "string" && value === null) {
-			return this.validateAttributeValue(value, rule);
-		}
-
 		/* when using a custom delimiter all tokens are validated as-is, including
-		 * empty tokens */
+		 * empty tokens. An omitted value is the same as the empty string and
+		 * yields a single empty token. */
 		const tokens =
 			typeof list === "string"
-				? new TokenList(value, attr.valueLocation, { delimiter: list })
+				? new TokenList(value ?? "", attr.valueLocation, { delimiter: list })
 				: new DOMTokenList(value, attr.valueLocation);
 		return tokens.every((token) => this.validateAttributeValue(token, rule));
 	}

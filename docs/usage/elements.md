@@ -605,6 +605,12 @@ Each token is validated as-is: whitespace is not trimmed and empty tokens are va
 
 Given the metadata above `foo="a,b"` is valid but `foo="a, b"`, `foo="a,,b"` and `foo="a,"` are not.
 
+An empty or omitted value differs between the two:
+
+- With `list: true` an empty or omitted value is an empty list and is always valid, e.g. `foo=""` and `foo`.
+- With a delimiter an empty or omitted value is a single empty token validated like any other token: it is accepted when `enum` is unset, otherwise it must match an entry (e.g. `""` or a pattern matching the empty string).
+  Setting `omit` accepts empty and omitted values without validating them.
+
 #### Pattern attributes
 
 Attribute keys containing `*` are treated as glob patterns and are matched against attribute names at runtime.

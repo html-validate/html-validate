@@ -833,6 +833,28 @@ describe("Meta validator", () => {
 			expect(Validator.validateAttribute(invalid, rules)).toBeFalsy();
 		});
 
+		it("should handle omitted value as empty string with list delimiter", () => {
+			expect.assertions(2);
+			const rules: Record<string, MetaAttribute> = {
+				foo: { list: ",", enum: ["foo", ""] },
+			};
+			const omitted = new Attribute("foo", null, location, location, null);
+			const empty = new Attribute("foo", "", location, location, location);
+			expect(Validator.validateAttribute(omitted, rules)).toBeTruthy();
+			expect(Validator.validateAttribute(empty, rules)).toBeTruthy();
+		});
+
+		it("should not allow omitted or empty value with list delimiter when enum does not match empty string", () => {
+			expect.assertions(2);
+			const rules: Record<string, MetaAttribute> = {
+				foo: { list: ",", enum: ["foo"] },
+			};
+			const omitted = new Attribute("foo", null, location, location, null);
+			const empty = new Attribute("foo", "", location, location, location);
+			expect(Validator.validateAttribute(omitted, rules)).toBeFalsy();
+			expect(Validator.validateAttribute(empty, rules)).toBeFalsy();
+		});
+
 		it("should allow omitted value with list delimiter when omit is set", () => {
 			expect.assertions(2);
 			const rules: Record<string, MetaAttribute> = {
