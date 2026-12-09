@@ -194,9 +194,11 @@ export class FileSystemConfigLoader extends ConfigLoader {
 
 				/* if the loader returns an async config we exit out of the synchronous
 				 * processing and enter the async method so we can resolve any promises
-				 * as we go */
+				 * as we go. The pending result must be chained (not discarded) or any
+				 * rejection would end up unhandled. */
 				if (isThenable(local)) {
-					return this.fromFilenameAsync(filename);
+					/* eslint-disable-next-line unicorn/prefer-await -- intentional, we must return sync result if sync parameters are used */
+					return local.then(() => this.fromFilenameAsync(filename));
 				}
 
 				found = true;

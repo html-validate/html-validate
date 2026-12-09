@@ -1000,6 +1000,23 @@ describe("FileSystemConfigLoader", () => {
 			});
 		});
 
+		it("should reject without loading configuration twice when async loading fails", async () => {
+			expect.assertions(2);
+			volume = Volume.fromJSON({
+				"/path/to/.htmlvalidate.json": "{}",
+			});
+			const mockResolver: Resolver = {
+				name: "mock-resolver",
+				resolveConfig() {
+					return Promise.reject(new Error("mock error"));
+				},
+			};
+			const resolveConfig = jest.spyOn(mockResolver, "resolveConfig");
+			const loader = new FileSystemConfigLoader([mockResolver], {}, { fs: volume });
+			await expect(loader.fromFilename("/path/to/target.html")).rejects.toThrow("mock error");
+			expect(resolveConfig).toHaveBeenCalledTimes(1);
+		});
+
 		it("should load from cache if present (async)", async () => {
 			expect.assertions(1);
 			volume = Volume.fromJSON({});

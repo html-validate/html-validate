@@ -143,6 +143,34 @@ describe("config", () => {
 		expect(config.getPlugins()).toEqual([expect.objectContaining({ name: "mock-plugin" })]);
 	});
 
+	it("should throw ConfigError when async plugin fails to load", async () => {
+		expect.assertions(2);
+		const resolver: Resolver = {
+			name: "mock-resolver",
+			resolvePlugin() {
+				return Promise.reject(new Error("mock error"));
+			},
+		};
+		const promise = Config.fromObject([resolver], { plugins: ["mock-plugin"] });
+		await expect(promise).rejects.toThrow(ConfigError);
+		await expect(promise).rejects.toThrow('Failed to load plugin "mock-plugin": mock error');
+	});
+
+	it("should only wrap error from the async plugin failing to load", async () => {
+		expect.assertions(1);
+		const resolver: Resolver = {
+			name: "mock-resolver",
+			resolvePlugin(id: string) {
+				if (id === "broken-plugin") {
+					return Promise.reject(new Error("mock error"));
+				}
+				return Promise.resolve({ name: id });
+			},
+		};
+		const promise = Config.fromObject([resolver], { plugins: ["mock-plugin", "broken-plugin"] });
+		await expect(promise).rejects.toThrow(/^Failed to load plugin "broken-plugin": mock error$/);
+	});
+
 	it("should handle missing transform property", async () => {
 		expect.assertions(3);
 		const config1 = await Config.fromObject(resolvers, {});
@@ -538,6 +566,24 @@ describe("config", () => {
 			expect(() => config.getMetaTable()).toThrow(ConfigError);
 			expect(() => config.getMetaTable()).toThrow(
 				/Failed to load elements from "missing-module": .*/,
+			);
+		});
+
+		it("should throw ConfigError when async elements fails to load", async () => {
+			expect.assertions(2);
+			const resolver: Resolver = {
+				name: "mock-resolver",
+				resolveElements() {
+					return Promise.reject(new Error("mock error"));
+				},
+			};
+			const config = await Config.fromObject([resolver], {
+				elements: ["mock-elements"],
+			});
+			const promise = config.getMetaTable();
+			await expect(promise).rejects.toThrow(ConfigError);
+			await expect(promise).rejects.toThrow(
+				'Failed to load elements from "mock-elements": mock error',
 			);
 		});
 	});

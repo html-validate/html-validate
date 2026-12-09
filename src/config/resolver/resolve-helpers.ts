@@ -32,6 +32,18 @@ function haveTransformerResolver(value: Resolver): value is BoundResolver<"resol
 }
 
 /**
+ * Continue resolving asynchronously from a pending result. If the pending
+ * result is `null` the remaining resolvers are queried.
+ *
+ * The pending promise must be awaited (instead of discarded and recreated by
+ * the async variant) or a rejection would end up unhandled.
+ */
+async function continueAsync<T>(pending: Promise<T | null>, next: () => Promise<T>): Promise<T> {
+	const result = await pending;
+	return result ?? next();
+}
+
+/**
  * @internal
  */
 export function resolveConfig(
@@ -39,13 +51,15 @@ export function resolveConfig(
 	id: string,
 	options: ResolverOptions,
 ): ConfigData | Promise<ConfigData> {
-	for (const resolver of resolvers) {
+	for (const [index, resolver] of resolvers.entries()) {
 		if (!haveConfigResolver(resolver)) {
 			continue;
 		}
 		const config = resolver.resolveConfig(id, options);
 		if (isThenable(config)) {
-			return resolveConfigAsync(resolvers, id, options);
+			return continueAsync(config, () =>
+				resolveConfigAsync(resolvers.slice(index + 1), id, options),
+			);
 		}
 		if (config) {
 			return config;
@@ -82,13 +96,15 @@ export function resolveElements(
 	id: string,
 	options: ResolverOptions,
 ): MetaDataTable | Promise<MetaDataTable> {
-	for (const resolver of resolvers) {
+	for (const [index, resolver] of resolvers.entries()) {
 		if (!haveElementsResolver(resolver)) {
 			continue;
 		}
 		const elements = resolver.resolveElements(id, options);
 		if (isThenable(elements)) {
-			return resolveElementsAsync(resolvers, id, options);
+			return continueAsync(elements, () =>
+				resolveElementsAsync(resolvers.slice(index + 1), id, options),
+			);
 		}
 		if (elements) {
 			return elements;
@@ -125,13 +141,15 @@ export function resolvePlugin(
 	id: string,
 	options: ResolverOptions,
 ): Plugin | Promise<Plugin> {
-	for (const resolver of resolvers) {
+	for (const [index, resolver] of resolvers.entries()) {
 		if (!havePluginResolver(resolver)) {
 			continue;
 		}
 		const plugin = resolver.resolvePlugin(id, options);
 		if (isThenable(plugin)) {
-			return resolvePluginAsync(resolvers, id, options);
+			return continueAsync(plugin, () =>
+				resolvePluginAsync(resolvers.slice(index + 1), id, options),
+			);
 		}
 		if (plugin) {
 			return plugin;
@@ -168,13 +186,15 @@ export function resolveTransformer(
 	id: string,
 	options: ResolverOptions,
 ): Transformer | Promise<Transformer> {
-	for (const resolver of resolvers) {
+	for (const [index, resolver] of resolvers.entries()) {
 		if (!haveTransformerResolver(resolver)) {
 			continue;
 		}
 		const transformer = resolver.resolveTransformer(id, options);
 		if (isThenable(transformer)) {
-			return resolveTransformerAsync(resolvers, id, options);
+			return continueAsync(transformer, () =>
+				resolveTransformerAsync(resolvers.slice(index + 1), id, options),
+			);
 		}
 		if (transformer) {
 			return transformer;

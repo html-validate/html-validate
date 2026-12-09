@@ -86,6 +86,27 @@ function transformerEntries(transform: TransformMap): TransformerEntry[] {
 }
 
 /**
+ * Await a promise and rethrow any rejection as the error returned from `wrap`.
+ */
+async function rethrowAs<T>(promise: Promise<T>, wrap: (err: unknown) => Error): Promise<T> {
+	try {
+		return await promise;
+	} catch (err: unknown) {
+		throw wrap(err);
+	}
+}
+
+function elementsError(entry: string, err: unknown): ConfigError {
+	const error = ensureError(err);
+	return new ConfigError(`Failed to load elements from "${entry}": ${error.message}`, error);
+}
+
+function pluginError(entry: string, err: unknown): ConfigError {
+	const error = ensureError(err);
+	return new ConfigError(`Failed to load plugin "${entry}": ${error.message}`, error);
+}
+
+/**
  * Configuration holder.
  *
  * Each file being validated will have a unique instance of this class.
@@ -415,19 +436,15 @@ export class Config {
 		try {
 			const obj = resolveElements(this.resolvers, entry, { cache: false });
 			if (isThenable(obj)) {
+				const wrapped = rethrowAs(obj, (err) => elementsError(entry, err));
 				/* eslint-disable-next-line unicorn/prefer-await -- intentional, we must return sync result if sync parameters are used */
-				return obj.then((obj) => {
+				return wrapped.then((obj) => {
 					return [obj, entry];
 				});
 			}
 			return [obj, entry];
 		} catch (err: unknown) {
-			/* istanbul ignore next: only used as a fallback */
-			const message = err instanceof Error ? err.message : String(err);
-			throw new ConfigError(
-				`Failed to load elements from "${entry}": ${message}`,
-				ensureError(err),
-			);
+			throw elementsError(entry, err);
 		}
 	}
 
@@ -505,8 +522,10 @@ export class Config {
 					const plugin = resolvePlugin(this.resolvers, entry, { cache: true }) as
 						LoadedPlugin | Promise<LoadedPlugin>;
 					if (isThenable(plugin)) {
+						/* wrap only errors from this plugin, not from the plugins loaded after it */
+						const wrapped = rethrowAs(plugin, (err) => pluginError(entry, err));
 						/* eslint-disable-next-line unicorn/prefer-await -- intentional, we must return sync result if sync parameters are used */
-						return plugin.then((plugin) => {
+						return wrapped.then((plugin) => {
 							plugin.name ||= entry;
 							plugin.originalName = entry;
 							loaded.push(plugin);
@@ -525,8 +544,7 @@ export class Config {
 					}
 				} catch (err: unknown) {
 					/* istanbul ignore next: only used as a fallback */
-					const message = err instanceof Error ? err.message : String(err);
-					throw new ConfigError(`Failed to load plugin "${entry}": ${message}`, ensureError(err));
+					throw pluginError(entry, err);
 				}
 			}
 		};
