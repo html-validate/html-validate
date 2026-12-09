@@ -44,7 +44,16 @@
 <!-- should allow "coords" attribute with a list of floating-point numbers -->
 <map name="valid-coords-values">
 	<area coords="0,0,10.5,20.25">
-	<area coords="-1,.5,1e2,1.5E-1">
+	<area coords="-1,.5,1e2,1.5E1">
+</map>
+
+<!-- should allow circle with zero radius and rectangle with smallest ordered edges -->
+<map name="valid-coords-boundaries">
+	<area shape="circle" coords="5,5,0">
+	<area shape="circle" coords="-5,-5,0.5">
+	<area shape="rect" coords="0,0,1,1">
+	<area shape="rect" coords="-10,-10,-9.5,-9.5">
+	<area coords="0,0,0.5,0.5">
 </map>
 
 <!-- should not require "coords" when shape is "default"-->

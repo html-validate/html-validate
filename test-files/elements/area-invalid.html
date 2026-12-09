@@ -69,6 +69,28 @@
 	<area coords="a,b,c,d">
 </map>
 
+<!-- should require number of "coords" values to match the shape -->
+<map id="mismatched-coords" name="mismatched-coords">
+	<area shape="circle" coords="5,5">
+	<area shape="poly" coords="0,0,10,0,5">
+	<area shape="rect" coords="0,0,10">
+	<area coords="0,0,10">
+</map>
+
+<!-- should not allow circle with negative radius -->
+<map id="negative-radius" name="negative-radius">
+	<area shape="circle" coords="5,5,-1">
+</map>
+
+<!-- should not allow rectangle with reversed or equal edges -->
+<map id="unordered-rectangle" name="unordered-rectangle">
+	<area shape="rect" coords="10,0,0,10">
+	<area shape="rect" coords="0,10,10,0">
+	<area shape="rect" coords="10,0,10,10">
+	<area shape="rect" coords="0,10,10,10">
+	<area coords="10,10,0,0">
+</map>
+
 <!-- should require "coords" -->
 <map id="missing-coords" name="missing-coords">
 	<!-- [html-validate-disable-block attribute-allowed-values -- obsolete aliases are tested above] -->

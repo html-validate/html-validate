@@ -1,0 +1,60 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`rule area-coords should contain documentation (circle) 1`] = `
+{
+  "description": "When \`<area>\` is a circle the \`coords\` attribute must contain exactly 3 values (found 2).
+
+The number of values depends on the \`shape\` attribute, e.g. \`coords="x,y,radius"\` for a circle.
+When the \`shape\` attribute is omitted the shape is a rectangle.",
+  "url": "https://html-validate.org/rules/area-coords.html",
+}
+`;
+
+exports[`rule area-coords should contain documentation (poly) 1`] = `
+{
+  "description": "When \`<area>\` is a polygon the \`coords\` attribute must contain an even number of values, at least 6 (found 5).
+
+The number of values depends on the \`shape\` attribute, e.g. \`coords="x1,y1,x2,y2,x3,y3"\` for a polygon.
+When the \`shape\` attribute is omitted the shape is a rectangle.",
+  "url": "https://html-validate.org/rules/area-coords.html",
+}
+`;
+
+exports[`rule area-coords should contain documentation (radius) 1`] = `
+{
+  "description": "When \`<area>\` is a circle the radius (the third value in \`coords\`) must not be negative (found -5).
+
+The values for a circle are \`coords="x,y,radius"\`.",
+  "url": "https://html-validate.org/rules/area-coords.html",
+}
+`;
+
+exports[`rule area-coords should contain documentation (rect) 1`] = `
+{
+  "description": "When \`<area>\` is a rectangle the \`coords\` attribute must contain exactly 4 values (found 3).
+
+The number of values depends on the \`shape\` attribute, e.g. \`coords="left,top,right,bottom"\` for a rectangle.
+When the \`shape\` attribute is omitted the shape is a rectangle.",
+  "url": "https://html-validate.org/rules/area-coords.html",
+}
+`;
+
+exports[`rule area-coords should contain documentation (rectangle horizontal) 1`] = `
+{
+  "description": "When \`<area>\` is a rectangle the left edge (the first value in \`coords\`) must be less than the right edge (the third value) (found left 100 and right 0).
+
+The values for a rectangle are \`coords="left,top,right,bottom"\`.
+When the \`shape\` attribute is omitted the shape is a rectangle.",
+  "url": "https://html-validate.org/rules/area-coords.html",
+}
+`;
+
+exports[`rule area-coords should contain documentation (rectangle vertical) 1`] = `
+{
+  "description": "When \`<area>\` is a rectangle the top edge (the second value in \`coords\`) must be less than the bottom edge (the fourth value) (found top 50 and bottom 50).
+
+The values for a rectangle are \`coords="left,top,right,bottom"\`.
+When the \`shape\` attribute is omitted the shape is a rectangle.",
+  "url": "https://html-validate.org/rules/area-coords.html",
+}
+`;

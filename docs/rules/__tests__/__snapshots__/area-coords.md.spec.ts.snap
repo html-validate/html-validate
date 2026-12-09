@@ -1,0 +1,109 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`docs/rules/area-coords.md inline validation: correct 1`] = `[]`;
+
+exports[`docs/rules/area-coords.md inline validation: incorrect 1`] = `
+[
+  {
+    "errorCount": 5,
+    "filePath": "inline",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 32,
+        "context": {
+          "count": 2,
+          "kind": "count",
+          "shape": "circle",
+        },
+        "line": 2,
+        "message": ""coords" for a circle must contain exactly 3 values (found 2)",
+        "offset": 53,
+        "related": [],
+        "ruleId": "area-coords",
+        "ruleUrl": "https://html-validate.org/rules/area-coords.html",
+        "selector": "map > area:nth-child(1)",
+        "severity": 2,
+        "size": 5,
+      },
+      {
+        "column": 30,
+        "context": {
+          "count": 5,
+          "kind": "count",
+          "shape": "poly",
+        },
+        "line": 3,
+        "message": ""coords" for a polygon must contain an even number of values, at least 6 (found 5)",
+        "offset": 124,
+        "related": [],
+        "ruleId": "area-coords",
+        "ruleUrl": "https://html-validate.org/rules/area-coords.html",
+        "selector": "map > area:nth-child(2)",
+        "severity": 2,
+        "size": 12,
+      },
+      {
+        "column": 17,
+        "context": {
+          "count": 3,
+          "kind": "count",
+          "shape": "rect",
+        },
+        "line": 4,
+        "message": ""coords" for a rectangle must contain exactly 4 values (found 3)",
+        "offset": 188,
+        "related": [],
+        "ruleId": "area-coords",
+        "ruleUrl": "https://html-validate.org/rules/area-coords.html",
+        "selector": "map > area:nth-child(3)",
+        "severity": 2,
+        "size": 7,
+      },
+      {
+        "column": 38,
+        "context": {
+          "kind": "radius",
+          "radius": -25,
+        },
+        "line": 5,
+        "message": ""coords" for a circle must have a non-negative radius (found -25)",
+        "offset": 270,
+        "related": [],
+        "ruleId": "area-coords",
+        "ruleUrl": "https://html-validate.org/rules/area-coords.html",
+        "selector": "map > area:nth-child(4)",
+        "severity": 2,
+        "size": 3,
+      },
+      {
+        "column": 17,
+        "context": {
+          "axis": "horizontal",
+          "end": 0,
+          "kind": "rectangle",
+          "start": 100,
+        },
+        "line": 6,
+        "message": ""coords" for a rectangle must have left less than right (found left 100 and right 0)",
+        "offset": 326,
+        "related": [],
+        "ruleId": "area-coords",
+        "ruleUrl": "https://html-validate.org/rules/area-coords.html",
+        "selector": "map > area:nth-child(5)",
+        "severity": 2,
+        "size": 11,
+      },
+    ],
+    "source": "<map name="imagemap">
+  <area shape="circle" coords="50,50" href="circle.html" alt="Circle" />
+  <area shape="poly" coords="0,0,100,0,50" href="poly.html" alt="Polygon" />
+  <area coords="0,0,100" href="rect.html" alt="Rectangle" />
+  <area shape="circle" coords="50,50,-25" href="circle.html" alt="Circle" />
+  <area coords="100,0,0,100" href="rect.html" alt="Rectangle" />
+</map>",
+    "warningCount": 0,
+  },
+]
+`;
