@@ -167,6 +167,16 @@ describe("TokenList", () => {
 		});
 	});
 
+	it("should handle large number of tokens", () => {
+		expect.assertions(3);
+		const count = 500_000;
+		const value = Array.from({ length: count }, () => "1").join(",");
+		const list = new TokenList(value, null, { delimiter: "," });
+		expect(list).toHaveLength(count);
+		expect(list.item(0)).toBe("1");
+		expect(list.item(count - 1)).toBe("1");
+	});
+
 	it("should handle null", () => {
 		expect.assertions(2);
 		const list = new TokenList(null, location, { delimiter: "," });
