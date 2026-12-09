@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { type Source } from "../../../context";
 import * as ResolveModule from "../../../resolve";
+import { ConfigError } from "../../error";
 import { determineRootDir } from "./determine-root-dir";
 import { esmResolver } from "./esm-resolver";
 import * as ImportFunctionModule from "./import-function";
@@ -88,6 +89,57 @@ it("should throw original error", async () => {
 	await expect(config).rejects.toThrow("mock error");
 	await expect(plugin).rejects.toThrow("mock error");
 	await expect(transfomer).rejects.toThrow("mock error");
+});
+
+it.each(["MODULE_NOT_FOUND", "ERR_MODULE_NOT_FOUND", "ERR_PACKAGE_PATH_NOT_EXPORTED"])(
+	"should return null if module cannot be resolved (%s)",
+	async (code) => {
+		expect.assertions(4);
+		mockResolve.mockImplementation(() => {
+			const error = new Error("mock error") as ImportError;
+			error.code = code;
+			throw error;
+		});
+		const elements = await resolver.resolveElements("missing", { cache: true });
+		const config = await resolver.resolveConfig("missing", { cache: true });
+		const plugin = await resolver.resolvePlugin("missing", { cache: true });
+		const transfomer = await resolver.resolveTransformer("missing", { cache: true });
+		expect(elements).toBeNull();
+		expect(config).toBeNull();
+		expect(plugin).toBeNull();
+		expect(transfomer).toBeNull();
+	},
+);
+
+it("should throw ConfigError if resolved module fails to import", async () => {
+	expect.assertions(3);
+	/* module resolves (e.g. via package "exports") but the target file is missing */
+	createMockedModule("broken-module", {});
+	const original = new Error(
+		`Cannot find module '/path/to/broken-module/index.mjs'`,
+	) as ImportError;
+	original.code = "ERR_MODULE_NOT_FOUND";
+	mockImport.mockImplementation(() => {
+		throw original;
+	});
+	const plugin = resolver.resolvePlugin("broken-module", { cache: true });
+	await expect(plugin).rejects.toThrow(ConfigError);
+	await expect(plugin).rejects.toThrow(`Cannot find module '/path/to/broken-module/index.mjs'`);
+	await expect(plugin).rejects.toHaveProperty(
+		"stack",
+		expect.stringContaining(`Caused by: ${String(original.stack)}`),
+	);
+});
+
+it("should throw ConfigError if module throws when evaluated", async () => {
+	expect.assertions(2);
+	createMockedModule("throwing-module", {});
+	mockImport.mockImplementation(() => {
+		throw new SyntaxError("Unexpected token");
+	});
+	const elements = resolver.resolveElements("throwing-module", { cache: true });
+	await expect(elements).rejects.toThrow(ConfigError);
+	await expect(elements).rejects.toThrow("Unexpected token");
 });
 
 it("should throw error if not using default export", async () => {

@@ -435,3 +435,36 @@ describe("resolveTransformerAsync()", () => {
 		}).rejects.toThrowErrorMatchingInlineSnapshot(`"Failed to load transformer from "spam""`);
 	});
 });
+
+describe.each([
+	{ helper: resolveConfig, method: "resolveConfig" },
+	{ helper: resolveElements, method: "resolveElements" },
+	{ helper: resolvePlugin, method: "resolvePlugin" },
+	{ helper: resolveTransformer, method: "resolveTransformer" },
+] as const)("$helper.name() with async resolvers", ({ helper, method }) => {
+	function mockResolver(result: () => Promise<unknown>): Resolver & Record<string, jest.Mock> {
+		return {
+			name: "mock-async-resolver",
+			[method]: jest.fn(result),
+		} as unknown as Resolver & Record<string, jest.Mock>;
+	}
+
+	it("should reject with original error and only query resolver once", async () => {
+		expect.assertions(2);
+		const error = new Error("mock error");
+		const resolver = mockResolver(() => Promise.reject(error));
+		await expect(helper([resolver], "foo", { cache: false })).rejects.toBe(error);
+		expect(resolver[method]).toHaveBeenCalledTimes(1);
+	});
+
+	it("should continue with remaining resolvers when async result is null", async () => {
+		expect.assertions(3);
+		const value = { mock: "value" };
+		const first = mockResolver(() => Promise.resolve(null));
+		const second = mockResolver(() => Promise.resolve(value));
+		const resolved = await helper([first, second], "foo", { cache: false });
+		expect(resolved).toBe(value);
+		expect(first[method]).toHaveBeenCalledTimes(1);
+		expect(second[method]).toHaveBeenCalledTimes(1);
+	});
+});
