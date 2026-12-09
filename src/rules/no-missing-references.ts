@@ -101,7 +101,11 @@ export default class NoMissingReferences extends Rule<Context> {
 	): void {
 		const parsed =
 			typeof list === "string"
-				? new TokenList(values, attr.valueLocation, { delimiter: list, skipEmpty: true })
+				? new TokenList(values, attr.valueLocation, {
+						delimiter: list,
+						trim: true,
+						skipEmpty: true,
+					})
 				: new DOMTokenList(values, attr.valueLocation);
 		for (const entry of parsed.iterator()) {
 			const id = entry.item;

@@ -358,6 +358,41 @@ describe("rule no-missing-references", () => {
 		`);
 	});
 
+	it("should ignore whitespace surrounding tokens when attribute uses a list delimiter", async () => {
+		expect.assertions(1);
+		const localValidate = new HtmlValidate({
+			elements: [
+				"html5",
+				{
+					"custom-element": {
+						flow: true,
+						attributes: {
+							"my-ref": {
+								list: ",",
+								reference: "id",
+							},
+						},
+					},
+				},
+			],
+			rules: { "no-missing-references": "error" },
+		});
+		const markup = /* HTML */ `
+			<div id="existing"></div>
+			<custom-element my-ref="existing , missing,  , existing"></custom-element>
+		`;
+		const report = await localValidate.validateString(markup);
+		expect(report).toMatchInlineCodeframe(`
+			"error: Element references missing id "missing" (no-missing-references)
+			  1 |
+			  2 | 			<div id="existing"></div>
+			> 3 | 			<custom-element my-ref="existing , missing,  , existing"></custom-element>
+			    | 			                                   ^^^^^^^
+			  4 |
+			Selector: custom-element"
+		`);
+	});
+
 	it("should report correct location when delimited list contains newlines", async () => {
 		expect.assertions(1);
 		const localValidate = new HtmlValidate({

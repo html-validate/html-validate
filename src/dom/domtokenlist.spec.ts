@@ -150,6 +150,25 @@ describe("DOMTokenList", () => {
 		});
 	});
 
+	it("should return DOMTokenList from inherited array methods", () => {
+		expect.assertions(3);
+		const list = new DOMTokenList("foo bar baz", location);
+		const filtered = list.filter((it) => it !== "bar");
+		expect(filtered).toBeInstanceOf(DOMTokenList);
+		expect(Array.from(filtered)).toEqual(["foo", "baz"]);
+		expect(list.map((it) => it.toUpperCase())).toBeInstanceOf(DOMTokenList);
+	});
+
+	it("should retain length from map() when list has a trailing hole", () => {
+		expect.assertions(3);
+		const list = new DOMTokenList("foo bar", location);
+		list.length = 3;
+		const mapped = list.map((it) => it.toUpperCase());
+		expect(mapped).toBeInstanceOf(DOMTokenList);
+		expect(mapped).toHaveLength(3);
+		expect(Array.from(mapped)).toEqual(["FOO", "BAR", undefined]);
+	});
+
 	describe("contains()", () => {
 		it("should return true if token exists", () => {
 			expect.assertions(1);

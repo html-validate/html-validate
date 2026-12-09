@@ -544,6 +544,7 @@ This is used by the [element-required-attributes](/rules/element-required-attrib
 
 When set, this attribute references another element by the given attribute type.
 If `list` is also set, each individual token in the attribute value (separated by whitespace or by the `list` delimiter) is treated as a reference.
+When using a `list` delimiter whitespace surrounding each token is ignored and empty tokens are skipped.
 
 When set to `id`, the attribute references the `id` of another element.
 
@@ -603,6 +604,12 @@ Each token is validated as-is: whitespace is not trimmed and empty tokens are va
 ```
 
 Given the metadata above `foo="a,b"` is valid but `foo="a, b"`, `foo="a,,b"` and `foo="a,"` are not.
+
+An empty or omitted value differs between the two:
+
+- With `list: true` an empty or omitted value is an empty list and is always valid, e.g. `foo=""` and `foo`.
+- With a delimiter an empty or omitted value is a single empty token validated like any other token: it is accepted when `enum` is unset, otherwise it must match an entry (e.g. `""` or a pattern matching the empty string).
+  Setting `omit` accepts empty and omitted values without validating them.
 
 #### Pattern attributes
 

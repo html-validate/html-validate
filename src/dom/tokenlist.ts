@@ -163,7 +163,9 @@ export class TokenList extends Array<string> {
 			super(...tokens);
 			this.locations = locations;
 		} else {
-			super(0);
+			/* species constructor (e.g. `map()` in subclasses) passes the requested length */
+			const length: unknown = value;
+			super(typeof length === "number" ? length : 0);
 			this.locations = null;
 		}
 

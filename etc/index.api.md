@@ -466,6 +466,8 @@ export interface DOMReadyEvent extends Event_2 {
 
 // @public
 class DOMTokenList_2 extends TokenList {
+    // @internal
+    static get [Symbol.species](): ArrayConstructor;
     constructor(value: string | DynamicValue | null, location: Location_2 | null);
 }
 export { DOMTokenList_2 as DOMTokenList }
