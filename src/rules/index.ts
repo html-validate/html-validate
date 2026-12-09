@@ -1,6 +1,7 @@
 import { type RuleConstructor } from "../rule";
 import AllowedLinks from "./allowed-links";
 import AreaAlt from "./area-alt";
+import AreaCoords from "./area-coords";
 import AriaAllowedAttr from "./aria-allowed-attr";
 import AriaHiddenBody from "./aria-hidden-body";
 import AriaHiddenHtml from "./aria-hidden-html";
@@ -99,6 +100,7 @@ import WCAG from "./wcag";
 const bundledRules: Record<string, RuleConstructor<any, any>> = {
 	"allowed-links": AllowedLinks,
 	"area-alt": AreaAlt,
+	"area-coords": AreaCoords,
 	"aria-allowed-attr": AriaAllowedAttr,
 	"aria-hidden-body": AriaHiddenBody,
 	"aria-hidden-html": AriaHiddenHtml,

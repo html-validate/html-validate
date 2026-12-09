@@ -160,7 +160,12 @@ export class TokenList extends Array<string> {
 				throw new Error("TokenList delimiter must not be empty");
 			}
 			const { tokens, locations } = parse(value, location, options);
-			super(...tokens);
+			super();
+			/* tokens are appended one by one as spreading them into the
+			 * constructor would exceed the argument limit for large lists */
+			for (const token of tokens) {
+				this.push(token);
+			}
 			this.locations = locations;
 		} else {
 			/* species constructor (e.g. `map()` in subclasses) passes the requested length */

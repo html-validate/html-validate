@@ -525,6 +525,16 @@ export default {
 					}
 					return null;
 				},
+				/* "The coords attribute must, if specified, contain a valid list of
+				 * floating-point numbers."
+				 * https://html.spec.whatwg.org/multipage/image-maps.html#attr-area-coords
+				 *
+				 * "A valid list of floating-point numbers is a number of valid
+				 * floating-point numbers separated by U+002C COMMA characters, with no
+				 * other characters (e.g. no ASCII whitespace)."
+				 * https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-list-of-floating-point-numbers */
+				list: ",",
+				enum: [validFloatingPoint],
 			},
 			download: {
 				allowed: allowedIfAttributeIsPresent("href"),

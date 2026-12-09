@@ -5,6 +5,7 @@ import { type ConfigData } from "../config-data";
 const config = {
 	rules: {
 		"area-alt": ["error", { accessible: false }],
+		"area-coords": "error",
 		"aria-label-misuse": ["error", { allowAnyNamable: true }],
 		"attr-spacing": "error",
 		"attribute-allowed-values": "error",
