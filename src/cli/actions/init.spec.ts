@@ -1,12 +1,12 @@
 import { beforeEach, expect, it, jest } from "@jest/globals";
-import { WritableStreamBuffer } from "stream-buffers";
+import { MemoryStream } from "../../test-helpers";
 import { CLI } from "../cli";
 import { init } from "./init";
 
-let stdout: WritableStreamBuffer;
+let stdout: MemoryStream;
 
 beforeEach(() => {
-	stdout = new WritableStreamBuffer();
+	stdout = new MemoryStream();
 });
 
 it("should initialize project at given directory", async () => {
@@ -20,7 +20,7 @@ it("should initialize project at given directory", async () => {
 	});
 	expect(success).toBeTruthy();
 	expect(mockInit).toHaveBeenCalledWith("/path/to/project");
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"Configuration written to "mock-filename"
 		"
 	`);
