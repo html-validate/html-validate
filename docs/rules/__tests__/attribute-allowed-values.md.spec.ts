@@ -4,10 +4,14 @@ import { HtmlValidate } from "../../../src/htmlvalidate";
 const markup: Record<string, string> = {};
 markup["incorrect"] = `<a href>...</a>
 
-<input type="foobar" />`;
+<input type="foobar" />
+
+<link rel="stylesheet" href="style.css" blocking="render foobar" />`;
 markup["correct"] = `<a href="page.html">...</a>
 
-<input type="text" />`;
+<input type="text" />
+
+<link rel="stylesheet" href="style.css" blocking="render" />`;
 
 describe("docs/rules/attribute-allowed-values.md", () => {
 	it("inline validation: incorrect", async () => {
