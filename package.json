@@ -282,7 +282,6 @@
     "esbuild": "0.28.2",
     "expect": "30.5.2",
     "husky": "9.1.7",
-    "is-ci": "4.1.0",
     "jest": "30.5.2",
     "jest-diff": "30.5.2",
     "jest-environment-jsdom": "30.5.2",

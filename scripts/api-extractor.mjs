@@ -3,7 +3,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { Extractor, ExtractorConfig, ExtractorLogLevel } from "@microsoft/api-extractor";
-import isCI from "is-ci";
+
+const isCI = Boolean(process.env.CI);
 
 /**
  * @param {string[]} patterns
