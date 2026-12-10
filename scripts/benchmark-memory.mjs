@@ -2,7 +2,6 @@
 
 import { styleText } from "node:util";
 import babar from "babar";
-import Table from "cli-table";
 import { CLI } from "../dist/esm/index.js";
 
 async function iteration() {
@@ -54,10 +53,8 @@ for (let cycle = 0; cycle <= numCycles; cycle++) {
 			cycle,
 			heapUsed,
 			heapTotal,
-			"heapTotal (mb)": `${(heapTotal / 1024 ** 2).toFixed(1)}mb`,
-			"heapTotal (%)": `${percent(heapTotal, previousTotal)}%`,
-			"heapUsed (mb)": `${(heapUsed / 1024 ** 2).toFixed(1)}mb`,
-			"heapUsed (%)": `${percent(heapUsed, previousUsed)}%`,
+			heapTotalPercent: percent(heapTotal, previousTotal),
+			heapUsedPercent: percent(heapUsed, previousUsed),
 		});
 	}
 	process.stdout.clearLine(0);
@@ -67,24 +64,17 @@ for (let cycle = 0; cycle <= numCycles; cycle++) {
 	);
 }
 process.stdout.write("\n");
-const table = new Table({
-	head: ["Bucket", "Used (mb)", "Used (%)", "Total (mb)", "Total (%)"],
-	colAligns: ["right", "right", "right", "right", "right"],
-	style: { head: ["cyan"], compact: true },
-});
-table.push(
-	...journal.map((it, index) => {
-		return [
-			index,
-			it["heapUsed (mb)"],
-			it["heapUsed (%)"],
-			it["heapTotal (mb)"],
-			it["heapTotal (%)"],
-		];
+console.log("Heap profile");
+console.table(
+	journal.map((it) => {
+		return {
+			"Used (mb)": Number((it.heapUsed / 1024 ** 2).toFixed(1)),
+			"Used (%)": it.heapUsedPercent,
+			"Total (mb)": Number((it.heapTotal / 1024 ** 2).toFixed(1)),
+			"Total (%)": it.heapTotalPercent,
+		};
 	}),
 );
-console.log("Heap profile");
-console.log(table.toString());
 
 const values = journal.map((it) => it.heapTotal);
 console.log(
