@@ -2,7 +2,7 @@ import { type TagStartEvent } from "../event";
 import { sliceLocation } from "../location";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
 
-interface Context {
+export interface RuleContext {
 	tagName: string;
 	pattern: string;
 	blacklist: string[];
@@ -20,7 +20,7 @@ const defaults: RuleOptions = {
 	blacklist: [],
 };
 
-export default class ElementName extends Rule<Context, RuleOptions> {
+export default class ElementName extends Rule<RuleContext, RuleOptions> {
 	private pattern: RegExp;
 
 	public constructor(options: Partial<RuleOptions>) {
@@ -50,14 +50,14 @@ export default class ElementName extends Rule<Context, RuleOptions> {
 		};
 	}
 
-	public override documentation(context: Context): RuleDocumentation {
+	public override documentation(context: RuleContext): RuleDocumentation {
 		return {
 			description: this.documentationMessages(context).join("\n"),
 			url: ruleDocumentationUrl(__filename),
 		};
 	}
 
-	private documentationMessages(context: Context): string[] {
+	private documentationMessages(context: RuleContext): string[] {
 		if (context.blacklist.includes(context.tagName)) {
 			return [
 				`<${context.tagName}> is blacklisted by the project configuration.`,
@@ -90,7 +90,7 @@ export default class ElementName extends Rule<Context, RuleOptions> {
 			const target = event.target;
 			const tagName = target.tagName;
 			const location = sliceLocation(event.location, 1);
-			const context: Context = {
+			const context: RuleContext = {
 				tagName,
 				pattern: this.options.pattern,
 				blacklist: this.options.blacklist,

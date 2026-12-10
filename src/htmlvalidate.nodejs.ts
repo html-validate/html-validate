@@ -635,7 +635,7 @@ export class HtmlValidate {
 	 * const report = await htmlvalidate.validateFile("my-file.html");
 	 * for (const result of report.results){
 	 *   for (const message of result.messages){
-	 *     const documentation = await htmlvalidate.getRuleDocumentation(message, result.filePath);
+	 *     const documentation = await htmlvalidate.getContextualDocumentation(message, result.filePath);
 	 *     // do something with documentation
 	 *   }
 	 * }
@@ -674,7 +674,7 @@ export class HtmlValidate {
 	 * const report = htmlvalidate.validateFileSync("my-file.html");
 	 * for (const result of report.results){
 	 *   for (const message of result.messages){
-	 *     const documentation = htmlvalidate.getRuleDocumentationSync(message, result.filePath);
+	 *     const documentation = htmlvalidate.getContextualDocumentationSync(message, result.filePath);
 	 *     // do something with documentation
 	 *   }
 	 * }
@@ -701,7 +701,7 @@ export class HtmlValidate {
 	 * const report = htmlvalidate.validateFileSync("my-file.html");
 	 * for (const result of report.results){
 	 *   for (const message of result.messages){
-	 *     const documentation = htmlvalidate.getRuleDocumentationSync(message, result.filePath);
+	 *     const documentation = htmlvalidate.getContextualDocumentationSync(message, result.filePath);
 	 *     // do something with documentation
 	 *   }
 	 * }
@@ -728,74 +728,6 @@ export class HtmlValidate {
 				: filenameOrConfig;
 		const engine = new Engine(config, Parser, { tracker: null });
 		return engine.getRuleDocumentation(message);
-	}
-
-	/**
-	 * Get contextual documentation for the given rule.
-	 *
-	 * Typical usage:
-	 *
-	 * ```js
-	 * const report = await htmlvalidate.validateFile("my-file.html");
-	 * for (const result of report.results){
-	 *   const config = await htmlvalidate.getConfigFor(result.filePath);
-	 *   for (const message of result.messages){
-	 *     const documentation = await htmlvalidate.getRuleDocumentation(message.ruleId, config, message.context);
-	 *     // do something with documentation
-	 *   }
-	 * }
-	 * ```
-	 *
-	 * @internal
-	 * @deprecated Deprecated since 8.0.0, use [[getContextualDocumentation]] instead.
-	 * @param ruleId - Rule to get documentation for.
-	 * @param config - If set it provides more accurate description by using the
-	 * correct configuration for the file.
-	 * @param context - If set to `Message.context` some rules can provide
-	 * contextual details and suggestions.
-	 */
-	public async getRuleDocumentation(
-		ruleId: string,
-		config: ResolvedConfig | Promise<ResolvedConfig> | null = null,
-		context: unknown | null = null,
-	): Promise<RuleDocumentation | null> {
-		const c = config ?? this.getConfigFor("inline");
-		const engine = new Engine(await c, Parser, { tracker: null });
-		return engine.getRuleDocumentation({ ruleId, context });
-	}
-
-	/**
-	 * Get contextual documentation for the given rule.
-	 *
-	 * Typical usage:
-	 *
-	 * ```js
-	 * const report = htmlvalidate.validateFileSync("my-file.html");
-	 * for (const result of report.results){
-	 *   const config = htmlvalidate.getConfigForSync(result.filePath);
-	 *   for (const message of result.messages){
-	 *     const documentation = htmlvalidate.getRuleDocumentationSync(message.ruleId, config, message.context);
-	 *     // do something with documentation
-	 *   }
-	 * }
-	 * ```
-	 *
-	 * @internal
-	 * @deprecated Deprecated since 8.0.0, use [[getContextualDocumentationSync]] instead.
-	 * @param ruleId - Rule to get documentation for.
-	 * @param config - If set it provides more accurate description by using the
-	 * correct configuration for the file.
-	 * @param context - If set to `Message.context` some rules can provide
-	 * contextual details and suggestions.
-	 */
-	public getRuleDocumentationSync(
-		ruleId: string,
-		config: ResolvedConfig | null = null,
-		context: unknown | null = null,
-	): RuleDocumentation | null {
-		const c = config ?? this.getConfigForSync("inline");
-		const engine = new Engine(c, Parser, { tracker: null });
-		return engine.getRuleDocumentation({ ruleId, context });
 	}
 
 	/**

@@ -2,7 +2,7 @@ import { Node } from "../dom";
 import { type TagEndEvent } from "../event";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
 
-type RuleContext = string;
+export type RuleContext = string;
 
 export default class VoidContent extends Rule<RuleContext> {
 	public override documentation(context: RuleContext): RuleDocumentation {

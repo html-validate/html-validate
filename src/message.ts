@@ -67,7 +67,9 @@ export interface Message {
 	/**
 	 * Optional error context used to provide context-aware documentation.
 	 *
-	 * This context can be passed to [[HtmlValidate#getRuleDocumentation]].
+	 * Pass it unmodified to [[HtmlValidate#getContextualDocumentation]] (e.g. by
+	 * passing the message itself): rules reporting a context require it to
+	 * provide documentation.
 	 */
 	context?: unknown;
 

@@ -63,8 +63,7 @@ describe("rule prefer-tbody", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("prefer-tbody");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "prefer-tbody" });
 		expect(docs).toMatchSnapshot();
 	});
 });

@@ -485,8 +485,7 @@ describe("rule input-missing-label", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("input-missing-label");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "input-missing-label" });
 		expect(docs).toMatchSnapshot();
 	});
 });

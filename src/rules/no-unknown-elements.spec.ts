@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./no-unknown-elements";
 
 describe("rule no-unknown-elements", () => {
 	let htmlvalidate: HtmlValidate;
@@ -72,15 +73,16 @@ describe("rule no-unknown-elements", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("no-unknown-elements");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "no-unknown-elements" });
 		expect(docs).toMatchSnapshot();
 	});
 
 	it("should contain contextual documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("no-unknown-elements", null, "my-element");
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "no-unknown-elements",
+			context: "my-element" satisfies RuleContext,
+		});
 		expect(docs).toMatchSnapshot();
 	});
 

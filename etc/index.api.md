@@ -834,10 +834,6 @@ export class HtmlValidate {
     getElementsSchemaSync(filename?: string): SchemaObject;
     // @internal
     getParserFor(source: Source): Promise<Parser>;
-    // @internal @deprecated
-    getRuleDocumentation(ruleId: string, config?: ResolvedConfig | Promise<ResolvedConfig> | null, context?: unknown | null): Promise<RuleDocumentation | null>;
-    // @internal @deprecated
-    getRuleDocumentationSync(ruleId: string, config?: ResolvedConfig | null, context?: unknown | null): RuleDocumentation | null;
     isIgnored(filename: string): Promise<boolean>;
     setConfigLoader(loader: ConfigLoader): void;
     // @internal

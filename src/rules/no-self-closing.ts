@@ -2,7 +2,7 @@ import { type HtmlElement, Node } from "../dom";
 import { type TagEndEvent } from "../event";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
 
-type RuleContext = string;
+export type RuleContext = string;
 
 interface RuleOptions {
 	ignoreForeign: boolean;

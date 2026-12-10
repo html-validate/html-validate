@@ -7,7 +7,7 @@ interface RuleOptions {
 	ignoreForeign: boolean;
 }
 
-interface RuleContext {
+export interface RuleContext {
 	attr: string;
 	pattern: string | string[];
 }

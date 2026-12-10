@@ -517,26 +517,26 @@ describe("rule allowed-links", () => {
 			root: true,
 			rules: { "allowed-links": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("allowed-links");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "allowed-links" });
 		expect(docs).toMatchSnapshot();
 	});
 
 	describe("should contain contextual documentation", () => {
-		it.each`
-			style                 | value
-			${"external"}         | ${Style.EXTERNAL}
-			${"relative to base"} | ${Style.RELATIVE_BASE}
-			${"relative to path"} | ${Style.RELATIVE_PATH}
-			${"absolute"}         | ${Style.ABSOLUTE}
-		`("$style", async ({ value }) => {
+		it.each<{ style: string; value: Style }>([
+			{ style: "external", value: Style.EXTERNAL },
+			{ style: "relative to base", value: Style.RELATIVE_BASE },
+			{ style: "relative to path", value: Style.RELATIVE_PATH },
+			{ style: "absolute", value: Style.ABSOLUTE },
+		])("$style", async ({ value }) => {
 			expect.assertions(1);
 			htmlvalidate = new HtmlValidate({
 				root: true,
 				rules: { "allowed-links": "error" },
 			});
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const docs = await htmlvalidate.getRuleDocumentation("allowed-links", null, value);
+			const docs = await htmlvalidate.getContextualDocumentation({
+				ruleId: "allowed-links",
+				context: value,
+			});
 			expect(docs).toMatchSnapshot();
 		});
 	});

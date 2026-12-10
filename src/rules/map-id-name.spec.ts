@@ -133,8 +133,7 @@ describe("rule map-id-name", () => {
 			root: true,
 			rules: { "map-id-name": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("map-id-name");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "map-id-name" });
 		expect(docs).toMatchInlineSnapshot(`
 			{
 			  "description": "When the \`id\` attribute is present on a \`<map>\` element it must be equal to the \`name\` attribute.",

@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
 import { processAttribute } from "../transform/mocks/attribute";
+import { type RuleContext } from "./no-autoplay";
 
 describe("rule no-autoplay", () => {
 	describe("default config", () => {
@@ -67,11 +68,10 @@ describe("rule no-autoplay", () => {
 		const htmlvalidate = new HtmlValidate({
 			rules: { "no-autoplay": "error" },
 		});
-		const context = {
+		const context: RuleContext = {
 			tagName: "video",
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("no-autoplay", null, context);
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "no-autoplay", context });
 		expect(docs).toMatchSnapshot();
 	});
 });

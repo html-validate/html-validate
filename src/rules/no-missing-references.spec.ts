@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./no-missing-references";
 
 describe("rule no-missing-references", () => {
 	let htmlvalidate: HtmlValidate;
@@ -435,10 +436,12 @@ describe("rule no-missing-references", () => {
 		htmlvalidate = new HtmlValidate({
 			rules: { "no-missing-references": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("no-missing-references", null, {
-			key: "my-attribute",
-			value: "my-id",
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "no-missing-references",
+			context: {
+				key: "my-attribute",
+				value: "my-id",
+			} satisfies RuleContext,
 		});
 		expect(docs).toMatchSnapshot();
 	});

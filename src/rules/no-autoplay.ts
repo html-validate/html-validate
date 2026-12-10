@@ -2,7 +2,7 @@ import { DynamicValue } from "../dom";
 import { type AttributeEvent } from "../event";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
 
-interface RuleContext {
+export interface RuleContext {
 	tagName: string;
 }
 

@@ -411,8 +411,7 @@ describe("rule attr-case", () => {
 			root: true,
 			rules: { "attr-case": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attr-case");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "attr-case" });
 		expect(docs).toMatchInlineSnapshot(`
 			{
 			  "description": "Attribute name must be in lowercase.",
@@ -427,8 +426,7 @@ describe("rule attr-case", () => {
 			root: true,
 			rules: { "attr-case": ["error", { style: ["lowercase", "camelcase"] }] },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attr-case");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "attr-case" });
 		expect(docs).toMatchInlineSnapshot(`
 			{
 			  "description": "Attribute name must be in one of:

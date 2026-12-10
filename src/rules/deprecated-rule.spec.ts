@@ -5,6 +5,7 @@ import { staticResolver } from "../config";
 import { HtmlValidate } from "../htmlvalidate";
 import { type Plugin } from "../plugin";
 import { Rule } from "../rule";
+import { type RuleContext } from "./deprecated-rule";
 
 class RuleRegular extends Rule {
 	public setup(): void {
@@ -92,8 +93,7 @@ describe("rule deprecated-rule", () => {
 		const htmlvalidate = new HtmlValidate({
 			rules: { "deprecated-rule": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("deprecated-rule");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "deprecated-rule" });
 		expect(docs).toMatchSnapshot();
 	});
 
@@ -102,8 +102,10 @@ describe("rule deprecated-rule", () => {
 		const htmlvalidate = new HtmlValidate({
 			rules: { "deprecated-rule": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("deprecated-rule", null, "my-rule");
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "deprecated-rule",
+			context: "my-rule" satisfies RuleContext,
+		});
 		expect(docs).toMatchSnapshot();
 	});
 });
