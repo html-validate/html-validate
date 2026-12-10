@@ -218,10 +218,29 @@ export class Validator {
 		}
 
 		if (rule.list) {
-			return this.validateAttributeList(attr, value, rule.list, rule);
+			return this.validateAttributeList(attr, rule.list, rule);
 		}
 
 		return this.validateAttributeValue(value, rule);
+	}
+
+	/**
+	 * Split the value of a list attribute into tokens.
+	 *
+	 * When using a custom delimiter all tokens are kept as-is, including empty
+	 * tokens. An omitted value is the same as the empty string and yields a
+	 * single empty token. Dynamic values yield no tokens.
+	 *
+	 * @param attr - Attribute to tokenize.
+	 * @param list - The `list` property from the attribute metadata.
+	 * @returns The tokens of the attribute value.
+	 */
+	public static getAttributeTokens(attr: Attribute, list: true | string): TokenList {
+		const { value } = attr;
+		if (typeof list === "string") {
+			return new TokenList(value ?? "", attr.valueLocation, { delimiter: list });
+		}
+		return new DOMTokenList(value, attr.valueLocation);
 	}
 
 	/**
@@ -229,21 +248,22 @@ export class Validator {
 	 */
 	private static validateAttributeList(
 		attr: Attribute,
-		value: string | null,
 		list: true | string,
 		rule: MetaAttribute,
 	): boolean {
-		/* when using a custom delimiter all tokens are validated as-is, including
-		 * empty tokens. An omitted value is the same as the empty string and
-		 * yields a single empty token. */
-		const tokens =
-			typeof list === "string"
-				? new TokenList(value ?? "", attr.valueLocation, { delimiter: list })
-				: new DOMTokenList(value, attr.valueLocation);
+		const tokens = this.getAttributeTokens(attr, list);
 		return tokens.every((token) => this.validateAttributeValue(token, rule));
 	}
 
-	private static validateAttributeValue(value: string | null, rule: MetaAttribute): boolean {
+	/**
+	 * Test if a single value (or a single token of a list attribute) matches
+	 * the enumerated values of the attribute metadata.
+	 *
+	 * @param value - Value to test.
+	 * @param rule - Attribute metadata.
+	 * @returns `true` if the value is allowed.
+	 */
+	public static validateAttributeValue(value: string | null, rule: MetaAttribute): boolean {
 		/* skip attribute if it not have enumerated list */
 		if (!rule.enum) {
 			return true;

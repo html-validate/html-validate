@@ -5,7 +5,7 @@ exports[`docs/rules/attribute-allowed-values.md inline validation: correct 1`] =
 exports[`docs/rules/attribute-allowed-values.md inline validation: incorrect 1`] = `
 [
   {
-    "errorCount": 2,
+    "errorCount": 3,
     "filePath": "inline",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -78,10 +78,35 @@ exports[`docs/rules/attribute-allowed-values.md inline validation: incorrect 1`]
         "severity": 2,
         "size": 6,
       },
+      {
+        "column": 58,
+        "context": {
+          "allowed": {
+            "enum": [
+              "render",
+            ],
+            "list": true,
+          },
+          "attribute": "blocking",
+          "element": "link",
+          "value": "foobar",
+        },
+        "line": 5,
+        "message": "Attribute "blocking" has invalid value "foobar"",
+        "offset": 99,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "link",
+        "severity": 2,
+        "size": 6,
+      },
     ],
     "source": "<a href>...</a>
 
-<input type="foobar" />",
+<input type="foobar" />
+
+<link rel="stylesheet" href="style.css" blocking="render foobar" />",
     "warningCount": 0,
   },
 ]

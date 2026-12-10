@@ -28,6 +28,9 @@ The requirements comes from the [element metadata](/usage/elements.html):
 }
 ```
 
+For list attributes (when `list` is set in the metadata) the value is split into tokens, either by whitespace or by the given delimiter, and each token must match one of the allowed values.
+Each invalid token is reported separately.
+
 ## Rule details
 
 Examples of **incorrect** code for this rule:
@@ -36,6 +39,8 @@ Examples of **incorrect** code for this rule:
 <a href>...</a>
 
 <input type="foobar" />
+
+<link rel="stylesheet" href="style.css" blocking="render foobar" />
 ```
 
 Examples of **correct** code for this rule:
@@ -44,4 +49,10 @@ Examples of **correct** code for this rule:
 <a href="page.html">...</a>
 
 <input type="text" />
+
+<link rel="stylesheet" href="style.css" blocking="render" />
 ```
+
+## Version history
+
+- %version% - Each invalid token in list attributes is reported separately.

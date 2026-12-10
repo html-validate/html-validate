@@ -3,6 +3,7 @@ import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
 import { type MetaDataTable } from "../meta";
 import { processAttribute } from "../transform/mocks/attribute";
+import { type RuleContext } from "./attribute-allowed-values";
 
 const metadata: MetaDataTable = {
 	"mock-element": {
@@ -18,6 +19,14 @@ const metadata: MetaDataTable = {
 			},
 			"named-string": {
 				enum: [{ name: "a positive integer", pattern: "/\\d+/" }],
+			},
+			"whitespace-list": {
+				list: true,
+				enum: ["foo", "bar"],
+			},
+			"comma-list": {
+				list: ",",
+				enum: [{ name: "a positive integer", pattern: /^\d+$/ }],
 			},
 		},
 	},
@@ -188,6 +197,88 @@ describe("rule attribute-allowed-values", () => {
 		expect(report).toBeValid();
 	});
 
+	it("should report each invalid token in whitespace-separated list attribute", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <mock-element whitespace-list="foo spam bar ham"></mock-element> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "whitespace-list" has invalid value "spam" (attribute-allowed-values)
+			> 1 |  <mock-element whitespace-list="foo spam bar ham"></mock-element>
+			    |                                     ^^^^
+			Selector: mock-element
+			error: Attribute "whitespace-list" has invalid value "ham" (attribute-allowed-values)
+			> 1 |  <mock-element whitespace-list="foo spam bar ham"></mock-element>
+			    |                                              ^^^
+			Selector: mock-element"
+		`);
+	});
+
+	it("should report each invalid token in delimited list attribute", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <mock-element comma-list="1, 2,x,4"></mock-element> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "comma-list" has invalid value " 2" (attribute-allowed-values)
+			> 1 |  <mock-element comma-list="1, 2,x,4"></mock-element>
+			    |                              ^^
+			Selector: mock-element
+			error: Attribute "comma-list" has invalid value "x" (attribute-allowed-values)
+			> 1 |  <mock-element comma-list="1, 2,x,4"></mock-element>
+			    |                                 ^
+			Selector: mock-element"
+		`);
+	});
+
+	it("should report empty token in delimited list attribute", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <mock-element comma-list="1,,2"></mock-element> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "comma-list" has invalid value "" (attribute-allowed-values)
+			> 1 |  <mock-element comma-list="1,,2"></mock-element>
+			    |                              ^
+			Selector: mock-element"
+		`);
+	});
+
+	it("should report empty delimited list attribute", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <mock-element comma-list=""></mock-element> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "comma-list" has invalid value "" (attribute-allowed-values)
+			> 1 |  <mock-element comma-list=""></mock-element>
+			    |                ^^^^^^^^^^
+			Selector: mock-element"
+		`);
+	});
+
+	it("should report omitted value for delimited list attribute", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <mock-element comma-list></mock-element> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "comma-list" is missing value (attribute-allowed-values)
+			> 1 |  <mock-element comma-list></mock-element>
+			    |                ^^^^^^^^^^
+			Selector: mock-element"
+		`);
+	});
+
+	it("should not report error when all tokens in list attribute are valid", async () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<mock-element whitespace-list=" foo  bar " comma-list="1,2,3"></mock-element>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
+	});
+
 	it("smoketest", async () => {
 		expect.assertions(1);
 		const report = await htmlvalidate.validateFile(
@@ -208,7 +299,7 @@ describe("rule attribute-allowed-values", () => {
 
 	it("should contain contextual documentation", async () => {
 		expect.assertions(1);
-		const context = {
+		const context: RuleContext = {
 			element: "any",
 			attribute: "foo",
 			value: "bar",
@@ -216,14 +307,27 @@ describe("rule attribute-allowed-values", () => {
 				enum: ["spam", "ham", /\d+/],
 			},
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attribute-allowed-values", null, context);
-		expect(docs).toMatchSnapshot();
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "attribute-allowed-values",
+			context,
+		});
+		expect(docs).toMatchInlineSnapshot(`
+			{
+			  "description": "The \`<any>\` element does not allow the attribute \`foo\` to have the value \`"bar"\`.
+
+			It must match one of the following:
+
+			- \`"spam"\`
+			- \`"ham"\`
+			- \`/\\d+/\`",
+			  "url": "https://html-validate.org/rules/attribute-allowed-values.html",
+			}
+		`);
 	});
 
 	it("should contain contextual documentation with named regex", async () => {
 		expect.assertions(1);
-		const context = {
+		const context: RuleContext = {
 			element: "any",
 			attribute: "foo",
 			value: "bar",
@@ -231,14 +335,26 @@ describe("rule attribute-allowed-values", () => {
 				enum: ["spam", { name: "a positive integer", pattern: /^\d+$/ }],
 			},
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attribute-allowed-values", null, context);
-		expect(docs).toMatchSnapshot();
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "attribute-allowed-values",
+			context,
+		});
+		expect(docs).toMatchInlineSnapshot(`
+			{
+			  "description": "The \`<any>\` element does not allow the attribute \`foo\` to have the value \`"bar"\`.
+
+			It must match one of the following:
+
+			- \`"spam"\`
+			- a positive integer",
+			  "url": "https://html-validate.org/rules/attribute-allowed-values.html",
+			}
+		`);
 	});
 
 	it("should contain contextual documentation when attribute should be boolean", async () => {
 		expect.assertions(1);
-		const context = {
+		const context: RuleContext = {
 			element: "any",
 			attribute: "foo",
 			value: "bar",
@@ -246,23 +362,90 @@ describe("rule attribute-allowed-values", () => {
 				boolean: true,
 			},
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attribute-allowed-values", null, context);
-		expect(docs).toMatchSnapshot();
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "attribute-allowed-values",
+			context,
+		});
+		expect(docs).toMatchInlineSnapshot(`
+			{
+			  "description": "The \`<any>\` attribute \`foo\` must be a boolean attribute, e.g. \`<any foo>\`",
+			  "url": "https://html-validate.org/rules/attribute-allowed-values.html",
+			}
+		`);
 	});
 
-	it("contain contextual documentation when attribute is omitted", async () => {
+	it("should contain generic documentation when attribute has neither enum nor boolean", async () => {
 		expect.assertions(1);
-		const context = {
+		const context: RuleContext = {
+			element: "any",
+			attribute: "foo",
+			value: "bar",
+			allowed: {},
+		};
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "attribute-allowed-values",
+			context,
+		});
+		expect(docs).toMatchInlineSnapshot(`
+			{
+			  "description": "Attribute has invalid value.",
+			  "url": "https://html-validate.org/rules/attribute-allowed-values.html",
+			}
+		`);
+	});
+
+	it("should contain contextual documentation for whitespace-separated list", async () => {
+		expect.assertions(1);
+		const context: RuleContext = {
 			element: "any",
 			attribute: "foo",
 			value: "bar",
 			allowed: {
-				omit: true,
+				enum: ["spam", "ham"],
+				list: true,
 			},
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attribute-allowed-values", null, context);
-		expect(docs).toMatchSnapshot();
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "attribute-allowed-values",
+			context,
+		});
+		expect(docs).toMatchInlineSnapshot(`
+			{
+			  "description": "The \`<any>\` element does not allow the attribute \`foo\` to contain the token \`"bar"\`.
+
+			Each whitespace-separated token must match one of the following:
+
+			- \`"spam"\`
+			- \`"ham"\`",
+			  "url": "https://html-validate.org/rules/attribute-allowed-values.html",
+			}
+		`);
+	});
+
+	it("should contain contextual documentation for delimited list", async () => {
+		expect.assertions(1);
+		const context: RuleContext = {
+			element: "any",
+			attribute: "foo",
+			value: " 2",
+			allowed: {
+				enum: [{ name: "a positive integer", pattern: /^\d+$/ }],
+				list: ",",
+			},
+		};
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "attribute-allowed-values",
+			context,
+		});
+		expect(docs).toMatchInlineSnapshot(`
+			{
+			  "description": "The \`<any>\` element does not allow the attribute \`foo\` to contain the token \`" 2"\`.
+
+			Each \`","\`-separated token must match one of the following:
+
+			- a positive integer",
+			  "url": "https://html-validate.org/rules/attribute-allowed-values.html",
+			}
+		`);
 	});
 });

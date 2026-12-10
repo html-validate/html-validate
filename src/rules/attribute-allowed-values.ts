@@ -5,22 +5,46 @@ import { type MetaAttribute, Validator } from "../meta";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
 import { walk } from "../utils/walk";
 
-interface RuleContext {
+type AllowedValues = Pick<MetaAttribute, "enum" | "boolean" | "list">;
+
+export interface RuleContext {
 	element: string;
 	attribute: string;
+	/** The invalid value, or the invalid token for list attributes */
 	value: string;
-	allowed: Pick<MetaAttribute, "enum" | "boolean">;
+	allowed: AllowedValues;
 }
 
-function pick(attr: MetaAttribute): Pick<MetaAttribute, "enum" | "boolean"> {
-	const result: Pick<MetaAttribute, "enum" | "boolean"> = {};
+function pick(attr: MetaAttribute): AllowedValues {
+	const result: AllowedValues = {};
 	if (attr.enum !== undefined) {
 		result.enum = attr.enum;
 	}
 	if (attr.boolean !== undefined) {
 		result.boolean = attr.boolean;
 	}
+	if (attr.list !== undefined) {
+		result.list = attr.list;
+	}
 	return result;
+}
+
+function describeValue(context: RuleContext): string[] {
+	const { allowed, attribute, element, value } = context;
+	if (!allowed.list) {
+		return [
+			`The \`<${element}>\` element does not allow the attribute \`${attribute}\` to have the value \`"${value}"\`.`,
+			"",
+			"It must match one of the following:",
+		];
+	}
+	const separator =
+		allowed.list === true ? "whitespace-separated" : `\`"${allowed.list}"\`-separated`;
+	return [
+		`The \`<${element}>\` element does not allow the attribute \`${attribute}\` to contain the token \`"${value}"\`.`,
+		"",
+		`Each ${separator} token must match one of the following:`,
+	];
 }
 
 export default class AttributeAllowedValues extends Rule<RuleContext> {
@@ -29,7 +53,7 @@ export default class AttributeAllowedValues extends Rule<RuleContext> {
 			description: "Attribute has invalid value.",
 			url: ruleDocumentationUrl(__filename),
 		};
-		const { allowed, attribute, element, value } = context;
+		const { allowed } = context;
 		if (allowed.enum) {
 			const allowedList = allowed.enum.map((value) => {
 				if (typeof value === "string") {
@@ -40,13 +64,7 @@ export default class AttributeAllowedValues extends Rule<RuleContext> {
 				}
 				return `- ${value.name}`;
 			});
-			docs.description = [
-				`The \`<${element}>\` element does not allow the attribute \`${attribute}\` to have the value \`"${value}"\`.`,
-				"",
-				"It must match one of the following:",
-				"",
-				...allowedList,
-			].join("\n");
+			docs.description = [...describeValue(context), "", ...allowedList].join("\n");
 		} else if (allowed.boolean) {
 			docs.description = `The \`<${context.element}>\` attribute \`${context.attribute}\` must be a boolean attribute, e.g. \`<${context.element} ${context.attribute}>\``;
 		}
@@ -71,12 +89,17 @@ export default class AttributeAllowedValues extends Rule<RuleContext> {
 						continue;
 					}
 
+					const rule = meta.attributes[attr.key];
+					if (this.reportInvalidTokens(node, attr, rule)) {
+						continue;
+					}
+
 					const value = attr.value ? attr.value.toString() : "";
 					const context: RuleContext = {
 						element: node.tagName,
 						attribute: attr.key,
 						value,
-						allowed: pick(meta.attributes[attr.key]),
+						allowed: pick(rule),
 					};
 					const message = this.getMessage(attr);
 					const location = this.getLocation(attr);
@@ -89,6 +112,38 @@ export default class AttributeAllowedValues extends Rule<RuleContext> {
 				}
 			});
 		});
+	}
+
+	/**
+	 * For list attributes each invalid token is reported individually with the
+	 * location of the token.
+	 *
+	 * @returns `true` if at least one token was reported, `false` if the error
+	 * should be reported for the attribute as a whole.
+	 */
+	private reportInvalidTokens(node: HtmlElement, attr: Attribute, rule: MetaAttribute): boolean {
+		const { value, valueLocation } = attr;
+		if (!rule.list || rule.boolean || typeof value !== "string" || !valueLocation) {
+			return false;
+		}
+
+		const tokens = Validator.getAttributeTokens(attr, rule.list);
+		let reported = false;
+		for (const { item, location } of tokens.iterator()) {
+			if (Validator.validateAttributeValue(item, rule)) {
+				continue;
+			}
+			const context: RuleContext = {
+				element: node.tagName,
+				attribute: attr.key,
+				value: item,
+				allowed: pick(rule),
+			};
+			const message = `Attribute "${attr.key}" has invalid value "${item}"`;
+			this.report({ node, message, location, context });
+			reported = true;
+		}
+		return reported;
 	}
 
 	private getMessage(attr: Attribute): string {
