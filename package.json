@@ -194,6 +194,7 @@
       "!src/cli/html-validate.ts",
       "!src/jest/jest.ts",
       "!src/jest/worker/**",
+      "!src/jest-internal/matchers/cdp-accessible-name.ts",
       "!src/presets.ts",
       "!src/vitest/vitest.ts",
       "!src/vitest/augmentation.ts",
