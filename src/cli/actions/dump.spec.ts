@@ -1,7 +1,7 @@
 import path from "node:path";
 import { beforeEach, expect, it } from "@jest/globals";
-import { WritableStreamBuffer } from "stream-buffers";
 import { HtmlValidate } from "../..";
+import { MemoryStream } from "../../test-helpers";
 import { Mode } from "../mode";
 import { dump } from "./dump";
 
@@ -10,7 +10,7 @@ const simple = path.join(rootDir, "test-files/parser/simple.html");
 const multiline = path.join(rootDir, "test-files/parser/multiline.html");
 
 let htmlvalidate: HtmlValidate;
-let stdout: WritableStreamBuffer;
+let stdout: MemoryStream;
 
 function filterFilename(content: string): string {
 	/* replace all instances of ${root} with "<rootDir>" */
@@ -19,13 +19,13 @@ function filterFilename(content: string): string {
 
 beforeEach(() => {
 	htmlvalidate = new HtmlValidate();
-	stdout = new WritableStreamBuffer();
+	stdout = new MemoryStream();
 });
 
 it("should dump events for given filename", async () => {
 	expect.assertions(2);
 	const success = await dump(htmlvalidate, stdout, [simple], Mode.DUMP_EVENTS);
-	const content = stdout.getContentsAsString("utf-8") || "";
+	const content = stdout.toString();
 	expect(success).toBeTruthy();
 	expect(filterFilename(content)).toMatchSnapshot();
 });
@@ -33,7 +33,7 @@ it("should dump events for given filename", async () => {
 it("should dump tokens for given filename", async () => {
 	expect.assertions(2);
 	const success = await dump(htmlvalidate, stdout, [simple], Mode.DUMP_TOKENS);
-	const content = stdout.getContentsAsString("utf-8") || "";
+	const content = stdout.toString();
 	expect(success).toBeTruthy();
 	expect(filterFilename(content)).toMatchInlineSnapshot(`
 		"TOKEN: TAG_OPEN
@@ -73,7 +73,7 @@ it("should dump tokens for given filename", async () => {
 it("should dump tree for given filename", async () => {
 	expect.assertions(2);
 	const success = await dump(htmlvalidate, stdout, [simple], Mode.DUMP_TREE);
-	const content = stdout.getContentsAsString("utf-8") || "";
+	const content = stdout.toString();
 	expect(success).toBeTruthy();
 	expect(filterFilename(content)).toMatchInlineSnapshot(`
 		"(root)
@@ -85,7 +85,7 @@ it("should dump tree for given filename", async () => {
 it("should dump source for given filename", async () => {
 	expect.assertions(2);
 	const success = await dump(htmlvalidate, stdout, [simple], Mode.DUMP_SOURCE);
-	const content = stdout.getContentsAsString("utf-8") || "";
+	const content = stdout.toString();
 	expect(success).toBeTruthy();
 	expect(filterFilename(content)).toMatchInlineSnapshot(`
 		"Source <rootDir>/test-files/parser/simple.html@1:1 (offset: 0)
@@ -100,7 +100,7 @@ it("should dump source for given filename", async () => {
 it("should handle multiple files", async () => {
 	expect.assertions(2);
 	const success = await dump(htmlvalidate, stdout, [simple, multiline], Mode.DUMP_TREE);
-	const content = stdout.getContentsAsString("utf-8") || "";
+	const content = stdout.toString();
 	expect(success).toBeTruthy();
 	expect(filterFilename(content)).toMatchInlineSnapshot(`
 		"(root)

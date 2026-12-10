@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import isCI from "is-ci";
 
+const isCI = Boolean(process.env.CI);
 const self = path.relative(process.cwd(), import.meta.filename);
 const ignoreTypes = new Set(["validate-spec", "validate-public"]);
 

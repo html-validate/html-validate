@@ -3,19 +3,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { beforeEach, expect, it } from "@jest/globals";
 import Ajv, { type SchemaObject } from "ajv";
-import { WritableStreamBuffer } from "stream-buffers";
 import { SchemaValidationError } from "../../error";
 import { ajvFunctionKeyword, ajvRegexpKeyword } from "../../schema/keywords";
 import { stripAnsi } from "../../strip-ansi";
+import { MemoryStream } from "../../test-helpers";
 import { handleSchemaValidationError } from "./handle-schema-validation-error";
 
-let stdout: WritableStreamBuffer;
-let stderr: WritableStreamBuffer;
+let stdout: MemoryStream;
+let stderr: MemoryStream;
 let console: Console;
 
 beforeEach(() => {
-	stdout = new WritableStreamBuffer();
-	stderr = new WritableStreamBuffer();
+	stdout = new MemoryStream();
+	stderr = new MemoryStream();
 	console = new Console(stdout, stderr);
 });
 
@@ -51,8 +51,8 @@ it("should present error in pretty format", () => {
 		},
 	});
 	handleSchemaValidationError(console, error);
-	expect(stripAnsi(stdout.getContentsAsString("utf-8"))).toMatchSnapshot("stdout");
-	expect(stripAnsi(stderr.getContentsAsString("utf-8"))).toMatchSnapshot("stderr");
+	expect(stripAnsi(stdout.toString())).toMatchSnapshot("stdout");
+	expect(stripAnsi(stderr.toString())).toMatchSnapshot("stderr");
 });
 
 it("should handle when filename is missing", () => {
@@ -67,8 +67,8 @@ it("should handle when filename is missing", () => {
 		},
 	});
 	handleSchemaValidationError(console, error);
-	expect(stripAnsi(stdout.getContentsAsString("utf-8"))).toMatchSnapshot("stdout");
-	expect(stripAnsi(stderr.getContentsAsString("utf-8"))).toMatchSnapshot("stderr");
+	expect(stripAnsi(stdout.toString())).toMatchSnapshot("stdout");
+	expect(stripAnsi(stderr.toString())).toMatchSnapshot("stderr");
 });
 
 it("should handle when filename does not exist", () => {
@@ -83,8 +83,8 @@ it("should handle when filename does not exist", () => {
 		},
 	});
 	handleSchemaValidationError(console, error);
-	expect(stripAnsi(stdout.getContentsAsString("utf-8"))).toMatchSnapshot("stdout");
-	expect(stripAnsi(stderr.getContentsAsString("utf-8"))).toMatchSnapshot("stderr");
+	expect(stripAnsi(stdout.toString())).toMatchSnapshot("stdout");
+	expect(stripAnsi(stderr.toString())).toMatchSnapshot("stderr");
 });
 
 it("should handle function keyword", () => {
@@ -99,8 +99,8 @@ it("should handle function keyword", () => {
 		},
 	});
 	handleSchemaValidationError(console, error);
-	expect(stripAnsi(stdout.getContentsAsString("utf-8"))).toMatchSnapshot("stdout");
-	expect(stripAnsi(stderr.getContentsAsString("utf-8"))).toMatchSnapshot("stderr");
+	expect(stripAnsi(stdout.toString())).toMatchSnapshot("stdout");
+	expect(stripAnsi(stderr.toString())).toMatchSnapshot("stderr");
 });
 
 it("should handle regexp keyword", () => {
@@ -115,6 +115,6 @@ it("should handle regexp keyword", () => {
 		},
 	});
 	handleSchemaValidationError(console, error);
-	expect(stripAnsi(stdout.getContentsAsString("utf-8"))).toMatchSnapshot("stdout");
-	expect(stripAnsi(stderr.getContentsAsString("utf-8"))).toMatchSnapshot("stderr");
+	expect(stripAnsi(stdout.toString())).toMatchSnapshot("stdout");
+	expect(stripAnsi(stderr.toString())).toMatchSnapshot("stderr");
 });

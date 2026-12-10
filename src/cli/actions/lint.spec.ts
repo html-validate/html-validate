@@ -1,10 +1,10 @@
 import fs from "node:fs/promises";
 import { beforeEach, expect, it, jest } from "@jest/globals";
 import kleur from "kleur";
-import { WritableStreamBuffer } from "stream-buffers";
 import { type Message, HtmlValidate } from "../..";
 import { createAutofix } from "../../autofix";
 import { Severity } from "../../config";
+import { MemoryStream } from "../../test-helpers";
 import { getFormatter } from "../formatter";
 import { type LintOptions, MAX_FIX_ITERATIONS, lint } from "./lint";
 
@@ -41,8 +41,8 @@ function mockWarning(ruleId: string, message: string): Message {
 }
 
 let htmlvalidate: HtmlValidate;
-let stdout: WritableStreamBuffer;
-let stderr: WritableStreamBuffer;
+let stdout: MemoryStream;
+let stderr: MemoryStream;
 const formatter = getFormatter("text");
 const defaultOptions: LintOptions = {
 	fix: false,
@@ -55,8 +55,8 @@ const defaultOptions: LintOptions = {
 beforeEach(() => {
 	jest.restoreAllMocks();
 	htmlvalidate = new HtmlValidate();
-	stdout = new WritableStreamBuffer();
-	stderr = new WritableStreamBuffer();
+	stdout = new MemoryStream();
+	stderr = new MemoryStream();
 });
 
 it("should return successful if there where no errors", async () => {
@@ -72,8 +72,8 @@ it("should return successful if there where no errors", async () => {
 	const files = ["foo.html", "bar.html"];
 	const success = await lint(htmlvalidate, stdout, stderr, files, defaultOptions);
 	expect(success).toBeTruthy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stdout.toString()).toMatchInlineSnapshot(`""`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should return success if there where only warnings", async () => {
@@ -101,12 +101,12 @@ it("should return success if there where only warnings", async () => {
 	const files = ["foo.html", "bar.html"];
 	const success = await lint(htmlvalidate, stdout, stderr, files, defaultOptions);
 	expect(success).toBeTruthy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"foo.html:1:1: warning [mock-rule] lorem ipsum
 		bar.html:1:1: warning [mock-rule] lorem ipsum
 		"
 	`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should return failure if there where any errors", async () => {
@@ -134,12 +134,12 @@ it("should return failure if there where any errors", async () => {
 	const files = ["foo.html", "bar.html"];
 	const success = await lint(htmlvalidate, stdout, stderr, files, defaultOptions);
 	expect(success).toBeFalsy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"foo.html:1:1: error [mock-rule] lorem ipsum
 		bar.html:1:1: error [mock-rule] lorem ipsum
 		"
 	`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should return failure if there are too many warnings", async () => {
@@ -170,14 +170,14 @@ it("should return failure if there are too many warnings", async () => {
 		maxWarnings: 1,
 	});
 	expect(success).toBeFalsy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"foo.html:1:1: warning [mock-rule] lorem ipsum
 		bar.html:1:1: warning [mock-rule] lorem ipsum
 
 		html-validate found too many warnings (maximum: 1).
 		"
 	`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should retain /dev/stdin when stdinFilename is not given", async () => {
@@ -207,11 +207,11 @@ it("should retain /dev/stdin when stdinFilename is not given", async () => {
 		...defaultOptions,
 	});
 	expect(success).toBeFalsy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"/dev/stdin:1:1: error [mock-rule] lorem ipsum
 		"
 	`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should rename stdin if stdinFilename is given", async () => {
@@ -242,11 +242,11 @@ it("should rename stdin if stdinFilename is given", async () => {
 		stdinFilename: "https://example.net/page.html",
 	});
 	expect(success).toBeFalsy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"https://example.net/page.html:1:1: error [mock-rule] lorem ipsum
 		"
 	`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should not rename other files when stdinFilename is given", async () => {
@@ -277,11 +277,11 @@ it("should not rename other files when stdinFilename is given", async () => {
 		stdinFilename: "https://example.net/page.html",
 	});
 	expect(success).toBeFalsy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"foo.html:1:1: error [mock-rule] lorem ipsum
 		"
 	`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should write current filename to output stream when an exception is cast", async () => {
@@ -295,11 +295,11 @@ it("should write current filename to output stream when an exception is cast", a
 	} catch {
 		/* do nothing */
 	}
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"<red>Validator crashed when parsing "foo.html"</color>
 		"
 	`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should output performance data when enabled", async () => {
@@ -324,8 +324,8 @@ it("should output performance data when enabled", async () => {
 	await lint(htmlvalidate, stdout, stderr, files, { ...defaultOptions, performance: true });
 	expect(htmlvalidate.startPerformance).toHaveBeenCalledTimes(1);
 	expect(htmlvalidate.stopPerformance).toHaveBeenCalledTimes(1);
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`""`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`
 		"Performance
 
 		Events:
@@ -369,7 +369,7 @@ it("should not call startPerformance/stopPerformance when not enabled", async ()
 	await lint(htmlvalidate, stdout, stderr, files, defaultOptions);
 	expect(htmlvalidate.startPerformance).not.toHaveBeenCalled();
 	expect(htmlvalidate.stopPerformance).not.toHaveBeenCalled();
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stderr.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should output performance data with zero total time", async () => {
@@ -393,7 +393,7 @@ it("should output performance data with zero total time", async () => {
 	const files = ["foo.html"];
 	await lint(htmlvalidate, stdout, stderr, files, { ...defaultOptions, performance: true });
 	expect(htmlvalidate.stopPerformance).toHaveBeenCalledTimes(1);
-	expect(stderr.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stderr.toString()).toMatchInlineSnapshot(`
 		"Performance
 
 		Events:
@@ -484,7 +484,7 @@ it("should apply autofix and write the patched file when fix option is enabled",
 	expect(success).toBeTruthy();
 	expect(autofix).toHaveBeenCalledTimes(1);
 	expect(writeFile).toHaveBeenCalledWith("foo.html", '<div lorem="bar"></div>', "utf-8");
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`false`);
+	expect(stdout.toString()).toMatchInlineSnapshot(`""`);
 });
 
 it("should not write the file when fix option is enabled but no fix is available", async () => {

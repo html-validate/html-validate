@@ -1,12 +1,12 @@
 import { beforeEach, expect, it, jest } from "@jest/globals";
-import { WritableStreamBuffer } from "stream-buffers";
 import { type ResolvedConfig, Config, HtmlValidate } from "../..";
+import { MemoryStream } from "../../test-helpers";
 import { printConfig } from "./print-config";
 
-let stdout: WritableStreamBuffer;
+let stdout: MemoryStream;
 
 beforeEach(() => {
-	stdout = new WritableStreamBuffer();
+	stdout = new MemoryStream();
 });
 
 it("should print config for given filename", async () => {
@@ -17,7 +17,7 @@ it("should print config for given filename", async () => {
 	const success = await printConfig(htmlvalidate, stdout, ["/path/to/my/file.html"]);
 	expect(success).toBeTruthy();
 	expect(getConfigFor).toHaveBeenCalledWith("/path/to/my/file.html");
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"{
 		  "extends": [],
 		  "plugins": [],
@@ -36,7 +36,7 @@ it("should return unsuccessful if passing multiple filenames", async () => {
 		"/path/to/another/file.html",
 	]);
 	expect(success).toBeFalsy();
-	expect(stdout.getContentsAsString("utf-8")).toMatchInlineSnapshot(`
+	expect(stdout.toString()).toMatchInlineSnapshot(`
 		"\`--print-config\` expected a single filename but got multiple:
 
 		  - /path/to/my/file.html
