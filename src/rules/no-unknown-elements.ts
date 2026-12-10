@@ -2,7 +2,7 @@ import { type TagStartEvent } from "../event";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
 import { type IncludeExcludeOptions, isForeign, keywordPatternMatcher } from "./helper";
 
-type RuleContext = string;
+export type RuleContext = string;
 type RuleOptions = IncludeExcludeOptions;
 
 const defaults: RuleOptions = {

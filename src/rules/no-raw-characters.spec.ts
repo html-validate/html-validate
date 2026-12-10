@@ -281,8 +281,7 @@ describe("rule no-raw-characters", () => {
 			root: true,
 			rules: { "no-raw-characters": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("no-raw-characters");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "no-raw-characters" });
 		expect(docs).toMatchSnapshot();
 	});
 });

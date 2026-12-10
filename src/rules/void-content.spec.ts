@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./void-content";
 
 describe("rule void-content", () => {
 	let htmlvalidate: HtmlValidate;
@@ -88,15 +89,16 @@ describe("rule void-content", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("void-content");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "void-content" });
 		expect(docs).toMatchSnapshot();
 	});
 
 	it("should provide contextual documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("void-content", null, "foo");
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "void-content",
+			context: "foo" satisfies RuleContext,
+		});
 		expect(docs).toMatchSnapshot();
 	});
 });

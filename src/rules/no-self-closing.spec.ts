@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./no-self-closing";
 
 describe("rule no-self-closing", () => {
 	let htmlvalidate: HtmlValidate;
@@ -120,9 +121,11 @@ describe("rule no-self-closing", () => {
 		htmlvalidate = new HtmlValidate({
 			rules: { "no-self-closing": "error" },
 		});
-		const context = "div";
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("no-self-closing", null, context);
+		const context: RuleContext = "div";
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "no-self-closing",
+			context,
+		});
 		expect(docs).toMatchSnapshot();
 	});
 });

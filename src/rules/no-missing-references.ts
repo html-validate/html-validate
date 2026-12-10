@@ -10,7 +10,7 @@ import {
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
 import { walk } from "../utils/walk";
 
-interface Context {
+export interface RuleContext {
 	key: string;
 	value: string;
 }
@@ -20,8 +20,8 @@ function idMissing(document: DOMTree, id: string): boolean {
 	return nodes.length === 0;
 }
 
-export default class NoMissingReferences extends Rule<Context> {
-	public override documentation(context: Context): RuleDocumentation {
+export default class NoMissingReferences extends Rule<RuleContext> {
+	public override documentation(context: RuleContext): RuleDocumentation {
 		return {
 			description: `The element ID "${context.value}" referenced by the ${context.key} attribute must point to an existing element.`,
 			url: ruleDocumentationUrl(__filename),
@@ -83,7 +83,7 @@ export default class NoMissingReferences extends Rule<Context> {
 		if (!idMissing(document, id)) {
 			return;
 		}
-		const context: Context = { key: attr.key, value: id };
+		const context: RuleContext = { key: attr.key, value: id };
 		this.report({
 			node,
 			message: `Element references missing id "${id}"`,
@@ -112,7 +112,7 @@ export default class NoMissingReferences extends Rule<Context> {
 			if (!idMissing(document, id)) {
 				continue;
 			}
-			const context: Context = { key: attr.key, value: id };
+			const context: RuleContext = { key: attr.key, value: id };
 			this.report({
 				node,
 				message: `Element references missing id "${id}"`,

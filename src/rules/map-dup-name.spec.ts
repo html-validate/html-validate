@@ -72,8 +72,7 @@ describe("rule map-dup-name", () => {
 			root: true,
 			rules: { "map-dup-name": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("map-dup-name");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "map-dup-name" });
 		expect(docs).toMatchInlineSnapshot(`
 			{
 			  "description": "\`<map>\` must have a unique name, it cannot be the same name as another \`<map>\` element",

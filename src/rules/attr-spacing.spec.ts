@@ -47,8 +47,7 @@ describe("rule attr-spacing", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attr-spacing");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "attr-spacing" });
 		expect(docs).toMatchSnapshot();
 	});
 });

@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./element-required-content";
 
 describe("rule element-required-content", () => {
 	let htmlvalidate: HtmlValidate;
@@ -151,10 +152,12 @@ describe("rule element-required-content", () => {
 		htmlvalidate = new HtmlValidate({
 			rules: { "element-required-content": "error" },
 		});
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("element-required-content", null, {
-			element: "<my-element>",
-			missing: "<my-other-element>",
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "element-required-content",
+			context: {
+				element: "<my-element>",
+				missing: "<my-other-element>",
+			} satisfies RuleContext,
 		});
 		expect(docs).toMatchSnapshot();
 	});

@@ -4,7 +4,7 @@ import { type Location, sliceLocation } from "../location";
 import { type DeprecatedElement } from "../meta/element";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
 
-interface RuleContext extends DeprecatedElement {
+export interface RuleContext extends DeprecatedElement {
 	tagName: string;
 }
 

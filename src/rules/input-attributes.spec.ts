@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
 import { processAttribute } from "../transform/mocks/attribute";
+import { type RuleContext } from "./input-attributes";
 
 describe("rule input-attributes", () => {
 	let htmlvalidate: HtmlValidate;
@@ -69,12 +70,14 @@ describe("rule input-attributes", () => {
 			root: true,
 			rules: { "input-attributes": "error" },
 		});
-		const context = {
+		const context: RuleContext = {
 			attribute: "alt",
 			type: "text",
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("input-attributes", null, context);
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "input-attributes",
+			context,
+		});
 		expect(docs).toMatchSnapshot();
 	});
 
@@ -84,12 +87,14 @@ describe("rule input-attributes", () => {
 			root: true,
 			rules: { "input-attributes": "error" },
 		});
-		const context = {
+		const context: RuleContext = {
 			attribute: "missing",
 			type: "text",
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("input-attributes", null, context);
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "input-attributes",
+			context,
+		});
 		expect(docs).toMatchSnapshot();
 	});
 });

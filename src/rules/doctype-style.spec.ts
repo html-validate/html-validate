@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./doctype-style";
 
 describe("rule doctype-style", () => {
 	let htmlvalidate: HtmlValidate;
@@ -47,11 +48,13 @@ describe("rule doctype-style", () => {
 
 		it("should contain documentation", async () => {
 			expect.assertions(1);
-			const context = {
+			const context: RuleContext = {
 				style: "uppercase",
 			};
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const docs = await htmlvalidate.getRuleDocumentation("doctype-style", null, context);
+			const docs = await htmlvalidate.getContextualDocumentation({
+				ruleId: "doctype-style",
+				context,
+			});
 			expect(docs).toMatchSnapshot();
 		});
 
@@ -107,11 +110,13 @@ describe("rule doctype-style", () => {
 
 		it("should contain documentation", async () => {
 			expect.assertions(1);
-			const context = {
+			const context: RuleContext = {
 				style: "uppercase",
 			};
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const docs = await htmlvalidate.getRuleDocumentation("doctype-style", null, context);
+			const docs = await htmlvalidate.getContextualDocumentation({
+				ruleId: "doctype-style",
+				context,
+			});
 			expect(docs).toMatchSnapshot();
 		});
 

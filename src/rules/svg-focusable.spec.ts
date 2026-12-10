@@ -50,8 +50,7 @@ describe("rule svg-focusable", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("svg-focusable");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "svg-focusable" });
 		expect(docs).toMatchSnapshot();
 	});
 });

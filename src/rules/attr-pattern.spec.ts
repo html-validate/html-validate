@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
 import { processAttribute } from "../transform/mocks/attribute";
-import { DEFAULT_PATTERN } from "./attr-pattern";
+import { type RuleContext, DEFAULT_PATTERN } from "./attr-pattern";
 
 describe("rule attr-pattern", () => {
 	let htmlvalidate: HtmlValidate;
@@ -201,12 +201,11 @@ describe("rule attr-pattern", () => {
 			root: true,
 			rules: { "attr-pattern": "error" },
 		});
-		const context = {
+		const context: RuleContext = {
 			attr: "foobar",
 			pattern: "[a-z]+",
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attr-pattern", null, context);
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "attr-pattern", context });
 		expect(docs).toMatchSnapshot();
 	});
 
@@ -216,12 +215,11 @@ describe("rule attr-pattern", () => {
 			root: true,
 			rules: { "attr-pattern": "error" },
 		});
-		const context = {
+		const context: RuleContext = {
 			attr: "foobar",
 			pattern: ["[a-z]+", "[0-9]+"],
 		};
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("attr-pattern", null, context);
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "attr-pattern", context });
 		expect(docs).toMatchSnapshot();
 	});
 });

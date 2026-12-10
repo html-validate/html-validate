@@ -2,7 +2,7 @@ import { Severity } from "../config/severity";
 import { type ConfigReadyEvent } from "../event";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
 
-type RuleContext = string;
+export type RuleContext = string;
 
 export default class DeprecatedRule extends Rule<RuleContext> {
 	public override documentation(context: RuleContext): RuleDocumentation {

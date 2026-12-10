@@ -2,7 +2,7 @@ import { type DoctypeEvent } from "../event";
 import { sliceLocation } from "../location";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
 
-interface RuleContext {
+export interface RuleContext {
 	style: "uppercase" | "lowercase";
 }
 

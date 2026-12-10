@@ -1,7 +1,7 @@
 import { type TagReadyEvent } from "../event";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
 
-interface RuleContext {
+export interface RuleContext {
 	attribute: string;
 	type: string;
 }

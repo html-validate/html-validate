@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./element-name";
 
 const DEFAULT_PATTERN = "^[a-z][a-z0-9\\-._]*-[a-z0-9\\-._]*$";
 
@@ -205,13 +206,15 @@ describe("rule element-name", () => {
 				root: true,
 				rules: { "element-name": "error" },
 			});
-			const context = {
+			const context: RuleContext = {
 				tagName: "element-name",
 				pattern: DEFAULT_PATTERN,
 				blacklist: ["element-name"],
 			};
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const docs = await htmlvalidate.getRuleDocumentation("element-name", null, context);
+			const docs = await htmlvalidate.getContextualDocumentation({
+				ruleId: "element-name",
+				context,
+			});
 			expect(docs).toMatchSnapshot();
 		});
 
@@ -221,13 +224,15 @@ describe("rule element-name", () => {
 				root: true,
 				rules: { "element-name": "error" },
 			});
-			const context = {
+			const context: RuleContext = {
 				tagName: "element-name",
 				pattern: DEFAULT_PATTERN,
-				blacklist: [] as string[],
+				blacklist: [],
 			};
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const docs = await htmlvalidate.getRuleDocumentation("element-name", null, context);
+			const docs = await htmlvalidate.getContextualDocumentation({
+				ruleId: "element-name",
+				context,
+			});
 			expect(docs).toMatchSnapshot();
 		});
 
@@ -237,13 +242,15 @@ describe("rule element-name", () => {
 				root: true,
 				rules: { "element-name": "error" },
 			});
-			const context = {
+			const context: RuleContext = {
 				tagName: "element-name",
 				pattern: "^foo-.+$",
-				blacklist: [] as string[],
+				blacklist: [],
 			};
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const docs = await htmlvalidate.getRuleDocumentation("element-name", null, context);
+			const docs = await htmlvalidate.getContextualDocumentation({
+				ruleId: "element-name",
+				context,
+			});
 			expect(docs).toMatchSnapshot();
 		});
 	});

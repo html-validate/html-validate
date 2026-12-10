@@ -35,8 +35,7 @@ describe("rule no-utf8-bom", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("no-utf8-bom");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "no-utf8-bom" });
 		expect(docs).toMatchSnapshot();
 	});
 

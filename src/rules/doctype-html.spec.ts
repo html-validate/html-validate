@@ -56,8 +56,7 @@ describe("rule doctype-html", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("doctype-html");
+		const docs = await htmlvalidate.getContextualDocumentation({ ruleId: "doctype-html" });
 		expect(docs).toMatchSnapshot();
 	});
 

@@ -4,7 +4,7 @@ import { type CategoryOrTag, Validator } from "../meta";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
 import { walk } from "../utils/walk";
 
-interface Context {
+export interface RuleContext {
 	element: string;
 	missing: string;
 }
@@ -13,8 +13,8 @@ function isCategory(value: CategoryOrTag): boolean {
 	return value.startsWith("@");
 }
 
-export default class ElementRequiredContent extends Rule<Context> {
-	public override documentation(context: Context): RuleDocumentation {
+export default class ElementRequiredContent extends Rule<RuleContext> {
+	public override documentation(context: RuleContext): RuleDocumentation {
 		const { element, missing } = context;
 		return {
 			description: `The \`${element}\` element requires a \`${missing}\` to be present as content.`,
@@ -38,7 +38,7 @@ export default class ElementRequiredContent extends Rule<Context> {
 				}
 
 				for (const missing of Validator.validateRequiredContent(node, rules)) {
-					const context: Context = {
+					const context: RuleContext = {
 						element: node.annotatedName,
 						missing: `<${missing}>`,
 					};

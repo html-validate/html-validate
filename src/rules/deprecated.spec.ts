@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
+import { type RuleContext } from "./deprecated";
 
 describe("rule deprecated", () => {
 	let htmlvalidate: HtmlValidate;
@@ -99,8 +100,7 @@ describe("rule deprecated", () => {
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toHaveError("deprecated", message as string);
 			const context = report.results[0].messages[0].context;
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const doc = await htmlvalidate.getRuleDocumentation("deprecated", null, context);
+			const doc = await htmlvalidate.getContextualDocumentation({ ruleId: "deprecated", context });
 			expect(doc?.description).toEqual(documentation);
 		});
 	});
@@ -108,30 +108,38 @@ describe("rule deprecated", () => {
 	it("should contain documentation", async () => {
 		expect.assertions(4);
 		expect(
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			await htmlvalidate.getRuleDocumentation("deprecated", null, {
-				tagName: "center",
+			await htmlvalidate.getContextualDocumentation({
+				ruleId: "deprecated",
+				context: {
+					tagName: "center",
+				} satisfies RuleContext,
 			}),
 		).toMatchSnapshot();
 		expect(
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			await htmlvalidate.getRuleDocumentation("deprecated", null, {
-				tagName: "blink",
-				source: "html5",
+			await htmlvalidate.getContextualDocumentation({
+				ruleId: "deprecated",
+				context: {
+					tagName: "blink",
+					source: "html5",
+				} satisfies RuleContext,
 			}),
 		).toMatchSnapshot();
 		expect(
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			await htmlvalidate.getRuleDocumentation("deprecated", null, {
-				tagName: "blink",
-				source: "html41",
+			await htmlvalidate.getContextualDocumentation({
+				ruleId: "deprecated",
+				context: {
+					tagName: "blink",
+					source: "html41",
+				} satisfies RuleContext,
 			}),
 		).toMatchSnapshot();
 		expect(
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			await htmlvalidate.getRuleDocumentation("deprecated", null, {
-				tagName: "blink",
-				documentation: "extra documentation for <$tagname>",
+			await htmlvalidate.getContextualDocumentation({
+				ruleId: "deprecated",
+				context: {
+					tagName: "blink",
+					documentation: "extra documentation for <$tagname>",
+				} satisfies RuleContext,
 			}),
 		).toMatchSnapshot();
 	});

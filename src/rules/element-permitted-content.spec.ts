@@ -673,12 +673,10 @@ describe("rule element-permitted-content", () => {
 				child: "<div>",
 				parent: "<span>",
 			};
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const doc = await htmlvalidate.getRuleDocumentation(
-				"element-permitted-content",
-				null,
+			const doc = await htmlvalidate.getContextualDocumentation({
+				ruleId: "element-permitted-content",
 				context,
-			);
+			});
 			expect(doc).toMatchSnapshot();
 		});
 
@@ -689,12 +687,10 @@ describe("rule element-permitted-content", () => {
 				child: "<div>",
 				ancestor: "<span>",
 			};
-			/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-			const doc = await htmlvalidate.getRuleDocumentation(
-				"element-permitted-content",
-				null,
+			const doc = await htmlvalidate.getContextualDocumentation({
+				ruleId: "element-permitted-content",
 				context,
-			);
+			});
 			expect(doc).toMatchSnapshot();
 		});
 	});

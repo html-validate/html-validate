@@ -139,8 +139,9 @@ describe("rule element-permitted-occurrences", () => {
 
 	it("should contain documentation", async () => {
 		expect.assertions(1);
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- technical debt */
-		const docs = await htmlvalidate.getRuleDocumentation("element-permitted-occurrences");
+		const docs = await htmlvalidate.getContextualDocumentation({
+			ruleId: "element-permitted-occurrences",
+		});
 		expect(docs).toMatchSnapshot();
 	});
 });
