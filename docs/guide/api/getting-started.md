@@ -167,6 +167,7 @@ console.log(report.results[0]);
   Empty if the rule did not report any related information.
 - `ruleUrl` is a URL to a page describing the error in detail.
 - `context` is a contextual data blob for use with `HtmlValidate.getContextualDocumentation(..)` to give a more accurate error description.
+  Pass it unmodified (e.g. by passing the message itself), rules reporting a context require it to provide documentation.
 
 ## Displaying the results
 

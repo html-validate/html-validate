@@ -1328,40 +1328,6 @@ describe("HtmlValidate", () => {
 		});
 	});
 
-	it("getRuleDocumentation() should delegate call to engine", async () => {
-		expect.assertions(2);
-		const htmlvalidate = new HtmlValidate();
-		const config = await mockConfig();
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- expected to still work until fully removed */
-		await htmlvalidate.getRuleDocumentation("foo");
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- expected to still work until fully removed */
-		await htmlvalidate.getRuleDocumentation("foo", config, { bar: "baz" });
-		expect(engine.getRuleDocumentation).toHaveBeenCalledWith({ ruleId: "foo", context: null });
-		expect(engine.getRuleDocumentation).toHaveBeenCalledWith({
-			ruleId: "foo",
-			context: {
-				bar: "baz",
-			},
-		});
-	});
-
-	it("getRuleDocumentationSync() should delegate call to engine", () => {
-		expect.assertions(2);
-		const htmlvalidate = new HtmlValidate();
-		const config = mockConfigSync();
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- expected to still work until fully removed */
-		htmlvalidate.getRuleDocumentationSync("foo");
-		/* eslint-disable-next-line @typescript-eslint/no-deprecated -- expected to still work until fully removed */
-		htmlvalidate.getRuleDocumentationSync("foo", config, { bar: "baz" });
-		expect(engine.getRuleDocumentation).toHaveBeenCalledWith({ ruleId: "foo", context: null });
-		expect(engine.getRuleDocumentation).toHaveBeenCalledWith({
-			ruleId: "foo",
-			context: {
-				bar: "baz",
-			},
-		});
-	});
-
 	it("getParserFor() should create a parser for given filename", async () => {
 		expect.assertions(2);
 		const htmlvalidate = new HtmlValidate();
