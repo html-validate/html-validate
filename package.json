@@ -278,7 +278,6 @@
     "babar": "0.2.3",
     "chrome-remote-interface": "0.34.0",
     "cli-table": "0.3.11",
-    "dedent": "1.7.2",
     "esbuild": "0.28.2",
     "expect": "30.5.2",
     "husky": "9.1.7",
