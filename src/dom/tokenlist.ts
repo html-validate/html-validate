@@ -125,7 +125,7 @@ function parse(text: string, baseLocation: Location | null, options: TokenListOp
  * empty string yields `[""]`.
  *
  * @public
- * @since %version%
+ * @since 11.28.0
  */
 export class TokenList extends Array<string> {
 	/**

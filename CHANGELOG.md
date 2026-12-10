@@ -1,5 +1,20 @@
 # html-validate changelog
 
+## 11.28.0 (2026-12-10)
+
+### Features
+
+- **html5:** validate `<area>` `coords` attribute as a list of floating-point numbers ([0927cd6](https://gitlab.com/html-validate/html-validate/commit/0927cd626b9c848eef48c7395198c6018ff1b1ac))
+- **meta:** allow `list` attribute property to specify a delimiter ([bb99883](https://gitlab.com/html-validate/html-validate/commit/bb998833fcb0cc5bec639a8afa3ac99ac6e05263))
+- **rules:** new rule `area-coords` ([5708446](https://gitlab.com/html-validate/html-validate/commit/57084461e143afddf21110aed6bf45a388e89e77))
+
+### Bug Fixes
+
+- **api:** `sliceLocation()` calculates column relative to new line when wrapping ([914f2d3](https://gitlab.com/html-validate/html-validate/commit/914f2d349e52f9ccf9fa5067f4d9b7b4868a451d))
+- **config:** report failing plugin/element imports as `ConfigError` ([6d38c18](https://gitlab.com/html-validate/html-validate/commit/6d38c1816c29ba14dba011a3d4486fcdd1c7e391)), closes [#381](https://gitlab.com/html-validate/html-validate/issues/381)
+- **dom:** token locations account for newlines in value ([29e5ca5](https://gitlab.com/html-validate/html-validate/commit/29e5ca5d45aa45311476473ce1f07ddc2141198f))
+- **rules:** `attribute-allowed-values` reports each invalid token in list attributes ([1951d06](https://gitlab.com/html-validate/html-validate/commit/1951d0697e67d027581be02c93024d134170d4a7)), closes [#386](https://gitlab.com/html-validate/html-validate/issues/386)
+
 ## 11.27.0 (2026-12-06)
 
 ### Features

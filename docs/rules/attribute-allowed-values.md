@@ -55,4 +55,4 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
-- %version% - Each invalid token in list attributes is reported separately.
+- 11.28.0 - Each invalid token in list attributes is reported separately.
