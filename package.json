@@ -281,7 +281,7 @@
     "jest-diff": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "jest-snapshot": "30.5.2",
-    "jsdom": "31.0.1",
+    "jsdom": "31.1.0",
     "magic-string": "1.4.5",
     "markdownlint-cli2": "0.24.2",
     "memfs": "4.80.1",
