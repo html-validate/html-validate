@@ -81,4 +81,5 @@ Example configuration:
 
 ## Version history
 
+- %version% - Treat form feed as separator between classes.
 - 10.9.0 - Rule added.

@@ -1,0 +1,79 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`docs/rules/valid-table-headers.md inline validation: correct 1`] = `[]`;
+
+exports[`docs/rules/valid-table-headers.md inline validation: incorrect 1`] = `
+[
+  {
+    "errorCount": 3,
+    "filePath": "inline",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 28,
+        "context": "different-table",
+        "line": 11,
+        "message": ""headers" attribute must reference a <th> element in the same <table>",
+        "offset": 180,
+        "related": [
+          {
+            "kind": "element",
+            "selector": "#other-table",
+          },
+        ],
+        "ruleId": "valid-table-headers",
+        "ruleUrl": "https://html-validate.org/rules/valid-table-headers.html",
+        "selector": "#self",
+        "severity": 2,
+        "size": 11,
+      },
+      {
+        "column": 40,
+        "context": "not-header-cell",
+        "line": 11,
+        "message": ""headers" attribute must reference a <th> element",
+        "offset": 192,
+        "related": [
+          {
+            "kind": "element",
+            "selector": "#not-header",
+          },
+        ],
+        "ruleId": "valid-table-headers",
+        "ruleUrl": "https://html-validate.org/rules/valid-table-headers.html",
+        "selector": "#self",
+        "severity": 2,
+        "size": 10,
+      },
+      {
+        "column": 51,
+        "context": "self-reference",
+        "line": 11,
+        "message": ""headers" attribute must not reference the cell itself",
+        "offset": 203,
+        "related": [],
+        "ruleId": "valid-table-headers",
+        "ruleUrl": "https://html-validate.org/rules/valid-table-headers.html",
+        "selector": "#self",
+        "severity": 2,
+        "size": 4,
+      },
+    ],
+    "source": "<table>
+  <tr>
+    <th id="other-table">Projects</th>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td><span id="not-header">Objective</span></td>
+  </tr>
+  <tr>
+    <td id="self" headers="other-table not-header self">15%</td>
+  </tr>
+</table>",
+    "warningCount": 0,
+  },
+]
+`;

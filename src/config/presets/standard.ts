@@ -38,6 +38,7 @@ const config = {
 		"valid-autocomplete": "error",
 		"valid-for": "error",
 		"valid-id": ["error", { relaxed: true }],
+		"valid-table-headers": "error",
 		"void-content": "error",
 	},
 } satisfies ConfigData & FlatConfigObject;

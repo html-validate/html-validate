@@ -15,6 +15,7 @@ Checked attributes:
 
 - `label[for]`
 - `input[list]`
+- `td[headers]`, `th[headers]`
 - `*[aria-activedescendant]`
 - `*[aria-controls]`
 - `*[aria-describedby]`
@@ -49,5 +50,6 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
+- %version% - Treat form feed as separator between ids.
 - 6.6.0 - Handle SVG `<title>` and `<desc>`
 - 5.5.0 - Extended list of checked aria attributes.

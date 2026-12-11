@@ -79,6 +79,7 @@ const config = {
 		"valid-autocomplete": "error",
 		"valid-for": "error",
 		"valid-id": ["error", { relaxed: false }],
+		"valid-table-headers": "error",
 		void: "off",
 		"void-content": "error",
 		"void-style": "error",

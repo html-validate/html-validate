@@ -89,6 +89,7 @@ import UnrecognizedCharRef from "./unrecognized-char-ref";
 import ValidAutocomplete from "./valid-autocomplete";
 import ValidFor from "./valid-for";
 import ValidID from "./valid-id";
+import ValidTableHeaders from "./valid-table-headers";
 import VoidContent from "./void-content";
 import VoidStyle from "./void-style";
 import WCAG from "./wcag";
@@ -188,6 +189,7 @@ const bundledRules: Record<string, RuleConstructor<any, any>> = {
 	"valid-autocomplete": ValidAutocomplete,
 	"valid-for": ValidFor,
 	"valid-id": ValidID,
+	"valid-table-headers": ValidTableHeaders,
 	"void-content": VoidContent,
 	"void-style": VoidStyle,
 	...WCAG,

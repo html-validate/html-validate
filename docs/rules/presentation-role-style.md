@@ -58,4 +58,5 @@ Sets the prefered role to use.
 
 ## Version history
 
+- %version% - Treat form feed as separator between roles.
 - 11.18.0 - Rule added.

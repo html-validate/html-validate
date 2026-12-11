@@ -66,4 +66,5 @@ Examples of **correct** code with `{ "preferred": "new-password" }`:
 
 ## Version history
 
+- %version% - Treat form feed as separator between `autocomplete` tokens.
 - 10.8.0 - Rule added.

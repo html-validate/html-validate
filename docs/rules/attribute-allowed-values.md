@@ -55,4 +55,5 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
+- %version% - Treat form feed as separator in space-separated list attributes.
 - 11.28.0 - Each invalid token in list attributes is reported separately.
