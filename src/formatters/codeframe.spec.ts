@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { type Message } from "../message";
 import { type Result } from "../reporter";
+import { setColorMode } from "../utils/style-text.nodejs";
 import {
 	edgeCases,
 	emptyMessages,
@@ -16,18 +17,14 @@ import {
 } from "./__fixtures__";
 import { type CodeframeOptions, type codeframe as fn } from "./codeframe";
 
+/* force colors on */
+setColorMode("always");
+
 let codeframe: typeof fn;
 
 beforeAll(async () => {
-	/* force colors on when running codeframe tests */
-	const defaultColor = process.env["FORCE_COLOR"];
-	process.env["FORCE_COLOR"] = "1";
-
 	const module = await import("./codeframe");
 	codeframe = module.codeframe;
-
-	/* restore color, need only to be set when importing library */
-	process.env["FORCE_COLOR"] = defaultColor;
 });
 
 describe("codeframe formatter", () => {

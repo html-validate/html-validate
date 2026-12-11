@@ -1,13 +1,13 @@
-import kleur from "kleur";
 import { version } from "../generated/package-json";
 import { type CompatibilityOptions, compatibilityCheckImpl } from "./compatibility-check";
+import { styleText } from "./style-text.nodejs";
 
 const defaults: CompatibilityOptions = {
 	silent: false,
 	version,
 	logger(text: string): void {
 		/* eslint-disable-next-line no-console -- expected to log */
-		console.error(kleur.red(text));
+		console.error(styleText("red", text, { stream: process.stderr }));
 	},
 };
 

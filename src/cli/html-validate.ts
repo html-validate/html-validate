@@ -2,9 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import kleur from "kleur";
 import { type UserErrorData, SchemaValidationError, isUserError } from "..";
 import { bugs as pkgBugs, name, version } from "../generated/package-json";
+import { styleText } from "../utils/style-text.nodejs";
 import { dump } from "./actions/dump";
 import { init } from "./actions/init";
 import { lint } from "./actions/lint";
@@ -66,7 +66,7 @@ function handleUserError(err: UserErrorData): void {
 		return;
 	}
 
-	console.error(kleur.red("Caught exception:"));
+	console.error(styleText("red", "Caught exception:", { stream: process.stderr }));
 	console.group();
 	{
 		console.error(err.prettyFormat() ?? err);
@@ -75,21 +75,25 @@ function handleUserError(err: UserErrorData): void {
 }
 
 function handleUnknownError(err: unknown): void {
-	console.error(kleur.red("Caught exception:"));
+	console.error(styleText("red", "Caught exception:", { stream: process.stderr }));
 	console.group();
 	{
 		console.error(err);
 	}
 	console.groupEnd();
 	const bugUrl = `${pkgBugs}?issuable_template=Bug`;
-	console.error(kleur.red(`This is a bug in ${name}-${version}.`));
 	console.error(
-		kleur.red(
+		styleText("red", `This is a bug in ${name}-${version}.`, { stream: process.stderr }),
+	);
+	console.error(
+		styleText(
+			"red",
 			[
 				`Please file a bug at ${bugUrl}`,
 				`and include this message in full and if possible the content of the`,
 				`file being parsed (or a reduced testcase).`,
 			].join("\n"),
+			{ stream: process.stderr },
 		),
 	);
 }

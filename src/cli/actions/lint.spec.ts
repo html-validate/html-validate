@@ -1,14 +1,15 @@
 import fs from "node:fs/promises";
 import { beforeEach, expect, it, jest } from "@jest/globals";
-import kleur from "kleur";
 import { type Message, HtmlValidate } from "../..";
 import { createAutofix } from "../../autofix";
 import { Severity } from "../../config";
 import { MemoryStream } from "../../test-helpers";
+import { setColorMode } from "../../utils/style-text.nodejs";
 import { getFormatter } from "../formatter";
 import { type LintOptions, MAX_FIX_ITERATIONS, lint } from "./lint";
 
-kleur.enabled = true;
+/* force colors on */
+setColorMode("always");
 
 /* eslint-disable-next-line unicorn/no-unnecessary-parameters -- future-proofing when other testse need other parameters */
 function mockError(ruleId: string, message: string): Message {

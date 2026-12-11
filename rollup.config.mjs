@@ -72,6 +72,7 @@ function isNodejsChunk(relativeId) {
 	const files = ["config/loaders/file-system.ts", "utils/require-uncached.ts"];
 	return (
 		files.includes(relativeId) ||
+		relativeId.startsWith("formatters/") ||
 		relativeId.startsWith("config/resolver/nodejs/") ||
 		relativeId.endsWith("src/resolve") ||
 		relativeId.endsWith(".nodejs.ts")

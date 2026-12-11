@@ -1,6 +1,6 @@
-import { stylish as stylishImpl } from "@html-validate/stylish";
-import kleur from "kleur";
+import { type Severity as StylishSeverity, stylish as stylishImpl } from "@html-validate/stylish";
 import { type Result } from "../reporter";
+import { styleText } from "../utils/style-text.nodejs";
 
 function linkSummary(results: Result[]): string {
 	const urls = results.reduce<string[]>((result, it): string[] => {
@@ -16,15 +16,30 @@ function linkSummary(results: Result[]): string {
 	}
 
 	const lines = unique.map((url) => `  ${url}\n`);
-	return `\n${kleur.bold("More information")}:\n${lines.join("")}\n`;
+	return `\n${styleText("bold", "More information")}:\n${lines.join("")}\n`;
+}
+
+function toStylishSeverity(severity: number): StylishSeverity {
+	switch (severity) {
+		case 1:
+			return 1;
+		case 2:
+			return 2;
+		default:
+			return 0;
+	}
 }
 
 export function stylish(results: Result[]): string {
 	const errors = stylishImpl(
-		/* eslint-disable-next-line @typescript-eslint/no-unsafe-enum-assignment -- technical debt */
 		results.map((it) => ({
 			...it,
+			messages: it.messages.map((message) => ({
+				...message,
+				severity: toStylishSeverity(message.severity),
+			})),
 		})),
+		{ colors: styleText },
 	);
 	const links = linkSummary(results);
 	return `${errors}${links}`;

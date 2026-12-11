@@ -1,8 +1,8 @@
 import fs from "node:fs/promises";
-import kleur from "kleur";
 import { type HtmlValidate, type Report, type Result, Reporter } from "../..";
 import { type Autofix, getBoundSourceText } from "../../autofix";
 import { type PerformanceResult } from "../../performance";
+import { styleText } from "../../utils/style-text.nodejs";
 import { type WritableStreamLike } from "../writable-stream-like";
 
 export interface LintOptions {
@@ -136,7 +136,7 @@ export async function lint(
 				: await htmlvalidate.validateFile(filename);
 			reports.push(report);
 		} catch (err) {
-			const message = kleur.red(`Validator crashed when parsing "${filename}"`);
+			const message = styleText("red", `Validator crashed when parsing "${filename}"`);
 			stdout.write(`${message}\n`);
 			throw err;
 		}

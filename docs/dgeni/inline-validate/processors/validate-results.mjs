@@ -1,4 +1,3 @@
-import kleur from "kleur";
 import { HtmlValidate, formatterFactory } from "../../../../dist/esm/index.js";
 
 const codeframe = formatterFactory("codeframe");
@@ -20,8 +19,9 @@ export default function generateValidationResultsProcessor(log, validateMap) {
 	};
 
 	function $process() {
-		const previousEnabled = kleur.enabled;
-		kleur.enabled = false;
+		/* disable colors in codeframe output */
+		const previousForceColor = process.env.FORCE_COLOR;
+		process.env.FORCE_COLOR = "0";
 		for (const validation of validateMap.values()) {
 			const htmlvalidate = new HtmlValidate(validation.config);
 			validation.report = htmlvalidate.validateStringSync(validation.markup);
@@ -31,6 +31,10 @@ export default function generateValidationResultsProcessor(log, validateMap) {
 				validation.showResults = !validation.report.valid;
 			}
 		}
-		kleur.enabled = previousEnabled;
+		if (previousForceColor === undefined) {
+			delete process.env.FORCE_COLOR;
+		} else {
+			process.env.FORCE_COLOR = previousForceColor;
+		}
 	}
 }
