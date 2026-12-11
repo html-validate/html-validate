@@ -6,7 +6,10 @@ markup["incorrect"] = `<!-- missing alt attribute -->
 <input type="image" src="submit-button.png" />
 
 <!-- empty alt attribute -->
-<input type="image" src="submit-button.png" alt="" />`;
+<input type="image" src="submit-button.png" alt="" />
+
+<!-- whitespace-only alt attribute -->
+<input type="image" src="submit-button.png" alt=" " />`;
 markup["correct"] = `<input type="image" src="submit-button.png" alt="Submit Button" />`;
 
 describe("docs/rules/wcag/h36.md", () => {

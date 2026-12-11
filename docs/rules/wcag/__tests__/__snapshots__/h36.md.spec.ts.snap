@@ -5,7 +5,7 @@ exports[`docs/rules/wcag/h36.md inline validation: correct 1`] = `[]`;
 exports[`docs/rules/wcag/h36.md inline validation: incorrect 1`] = `
 [
   {
-    "errorCount": 2,
+    "errorCount": 3,
     "filePath": "inline",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -34,12 +34,27 @@ exports[`docs/rules/wcag/h36.md inline validation: incorrect 1`] = `
         "severity": 2,
         "size": 3,
       },
+      {
+        "column": 45,
+        "line": 8,
+        "message": "image used as submit button must have non-empty alt text",
+        "offset": 246,
+        "related": [],
+        "ruleId": "wcag/h36",
+        "ruleUrl": "https://html-validate.org/rules/wcag/h36.html",
+        "selector": "input:nth-child(3)",
+        "severity": 2,
+        "size": 3,
+      },
     ],
     "source": "<!-- missing alt attribute -->
 <input type="image" src="submit-button.png" />
 
 <!-- empty alt attribute -->
-<input type="image" src="submit-button.png" alt="" />",
+<input type="image" src="submit-button.png" alt="" />
+
+<!-- whitespace-only alt attribute -->
+<input type="image" src="submit-button.png" alt=" " />",
     "warningCount": 0,
   },
 ]

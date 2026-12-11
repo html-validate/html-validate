@@ -13,5 +13,6 @@ export function hasAltText(image: HtmlElement): boolean {
 		return false;
 	}
 
-	return alt.isDynamic || alt.value.toString() !== "";
+	/* whitespace-only text does not give the image an accessible name */
+	return alt.isDynamic || alt.value.toString().trim() !== "";
 }

@@ -13,6 +13,23 @@ const defaults: RuleOptions = {
 	alias: [],
 };
 
+type AltKind = "missing" | "empty" | "whitespace" | "text";
+
+function classifyAlt(node: HtmlElement): AltKind {
+	const alt = node.getAttribute("alt");
+	if (!alt) {
+		return "missing";
+	}
+	if (alt.isDynamic) {
+		return "text";
+	}
+	const value = alt.value?.toString() ?? "";
+	if (value === "") {
+		return "empty";
+	}
+	return value.trim() === "" ? "whitespace" : "text";
+}
+
 export default class H37 extends Rule<void, RuleOptions> {
 	public constructor(options: Partial<RuleOptions>) {
 		super({ ...defaults, ...options });
@@ -69,10 +86,8 @@ export default class H37 extends Rule<void, RuleOptions> {
 		}
 
 		/* validate plain alt-attribute */
-		if (
-			Boolean(node.getAttributeValue("alt")) ||
-			(node.hasAttribute("alt") && this.options.allowEmpty)
-		) {
+		const kind = classifyAlt(node);
+		if (kind === "text" || (kind === "empty" && this.options.allowEmpty)) {
 			return;
 		}
 
@@ -84,21 +99,24 @@ export default class H37 extends Rule<void, RuleOptions> {
 		}
 
 		const tag = node.annotatedName;
-		if (node.hasAttribute("alt")) {
-			/* eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- we just verified presence with hasAttribute */
-			const attr = node.getAttribute("alt")!;
-			/* istanbul ignore next */
-			this.report({
-				node,
-				message: `${tag} cannot have empty "alt" attribute`,
-				location: attr.keyLocation,
-			});
-		} else {
+		const alt = node.getAttribute("alt");
+		if (!alt) {
 			this.report({
 				node,
 				message: `${tag} is missing required "alt" attribute`,
 				location: node.location,
 			});
+			return;
 		}
+
+		const message =
+			kind === "whitespace"
+				? `${tag} cannot have whitespace-only "alt" attribute`
+				: `${tag} cannot have empty "alt" attribute`;
+		this.report({
+			node,
+			message,
+			location: alt.keyLocation,
+		});
 	}
 }

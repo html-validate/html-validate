@@ -47,3 +47,10 @@ it("should return false if image has boolean alt attribute", () => {
 	node.setAttribute("alt", null, location, location, location);
 	expect(hasAltText(node)).toBeFalsy();
 });
+
+it("should return false if image has whitespace-only alt text", () => {
+	expect.assertions(1);
+	const node = HtmlElement.createElement("img", location, { aria });
+	node.setAttribute("alt", " \t\n", location, location, location);
+	expect(hasAltText(node)).toBeFalsy();
+});
