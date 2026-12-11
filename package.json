@@ -268,7 +268,7 @@
     "@tsconfig/node22": "22.0.7",
     "@tsconfig/strictest": "2.0.9",
     "@types/babar": "0.2.4",
-    "@types/node": "22.20.7",
+    "@types/node": "22.20.8",
     "@types/prompts": "2.4.9",
     "@types/semver": "7.8.0",
     "@typescript/native": "npm:typescript@7.0.2",
