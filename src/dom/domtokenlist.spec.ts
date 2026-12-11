@@ -36,6 +36,12 @@ describe("DOMTokenList", () => {
 		expect(Array.from(list)).toEqual(["foo", "bar"]);
 	});
 
+	it("should handle form feed", () => {
+		expect.assertions(1);
+		const list = new DOMTokenList("foo\fbar\f\fbaz", location);
+		expect(Array.from(list)).toEqual(["foo", "bar", "baz"]);
+	});
+
 	it("should handle leading and trailing spaces", () => {
 		expect.assertions(1);
 		const list = new DOMTokenList(" foo bar baz ", location);
@@ -112,6 +118,18 @@ describe("DOMTokenList", () => {
 				line: 1,
 				column: 10,
 				offset: 9,
+				size: 3,
+			});
+		});
+
+		it("should return location of token after form feed", () => {
+			expect.assertions(1);
+			const list = new DOMTokenList("foo\fbar", location);
+			expect(list.location(1)).toEqual({
+				filename: "mock",
+				line: 1,
+				column: 5,
+				offset: 4,
 				size: 3,
 			});
 		});

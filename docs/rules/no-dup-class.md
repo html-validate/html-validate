@@ -22,3 +22,9 @@ Examples of **correct** code for this rule:
 ```html validate name="correct" rules="no-dup-class"
 <div class="foo bar"></div>
 ```
+
+## Version history
+
+- %version% - Treat form feed as separator between classes.
+- 11.11.0 - Autofix added.
+- 0.3.0 - Rule added.

@@ -286,6 +286,17 @@ describe("rule no-missing-references", () => {
 		`);
 	});
 
+	it("should handle form feed as list separator", async () => {
+		expect.assertions(1);
+		const markup = [
+			'<div aria-describedby="first\fsecond"></div>',
+			'<span id="first"></span>',
+			'<span id="second"></span>',
+		].join("\n");
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
+	});
+
 	it("should handle colon in id", async () => {
 		expect.assertions(1);
 		const markup = /* HTML */ `

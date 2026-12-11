@@ -66,6 +66,7 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
+- %version% - Treat form feed as separator between `autocomplete` tokens.
 - 8.15.0 - Rule added.
 
 [html5-autofill]: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill
