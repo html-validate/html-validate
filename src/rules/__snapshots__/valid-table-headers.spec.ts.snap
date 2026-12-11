@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`rule valid-table-headers should contain documentation 1`] = `
+{
+  "description": "The \`headers\` attribute of a table cell must not reference the cell itself.",
+  "url": "https://html-validate.org/rules/valid-table-headers.html",
+}
+`;
+
+exports[`rule valid-table-headers should contain documentation 2`] = `
+{
+  "description": "The \`headers\` attribute of a table cell must not indirectly reference the cell itself through the \`headers\` attribute of another cell.",
+  "url": "https://html-validate.org/rules/valid-table-headers.html",
+}
+`;
+
+exports[`rule valid-table-headers should contain documentation 3`] = `
+{
+  "description": "The \`headers\` attribute of a table cell must reference \`<th>\` elements.",
+  "url": "https://html-validate.org/rules/valid-table-headers.html",
+}
+`;
+
+exports[`rule valid-table-headers should contain documentation 4`] = `
+{
+  "description": "The \`headers\` attribute of a table cell must reference \`<th>\` elements in the same \`<table>\` as the cell.",
+  "url": "https://html-validate.org/rules/valid-table-headers.html",
+}
+`;

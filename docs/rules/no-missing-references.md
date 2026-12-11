@@ -15,6 +15,7 @@ Checked attributes:
 
 - `label[for]`
 - `input[list]`
+- `td[headers]`, `th[headers]`
 - `*[aria-activedescendant]`
 - `*[aria-controls]`
 - `*[aria-describedby]`
