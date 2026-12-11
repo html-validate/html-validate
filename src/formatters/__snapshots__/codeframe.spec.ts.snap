@@ -26,7 +26,7 @@ exports[`codeframe formatter should generate output 1`] = `
 <bold>Details:</intensity> https://example.net/rule/no-lorem-ipsum.html
 
 
-<red><bold>2 errors and 1 warning found.</color></intensity>
+<red><bold>2 errors and 1 warning found.</intensity></color>
 "
 `;
 
@@ -43,7 +43,7 @@ exports[`codeframe formatter should handle edge cases 1`] = `
     | ^
 
 
-<red><bold>1 error and 1 warning found.</color></intensity>
+<red><bold>1 error and 1 warning found.</intensity></color>
 "
 `;
 
@@ -88,8 +88,8 @@ exports[`codeframe formatter should handle fixable errors and warnings 1`] = `
 <bold>Details:</intensity> https://example.net/rule/bar.html
 
 
-<red><bold>2 errors and 2 warnings found.</color></intensity>
-<red><bold>1 error and 1 warning potentially fixable with the \`--fix\` option.</color></intensity>
+<red><bold>2 errors and 2 warnings found.</intensity></color>
+<red><bold>1 error and 1 warning potentially fixable with the \`--fix\` option.</intensity></color>
 "
 `;
 
@@ -110,7 +110,7 @@ exports[`codeframe formatter should handle missing rule url 1`] = `
   4 |
 
 
-<red><bold>2 errors found.</color></intensity>
+<red><bold>2 errors found.</intensity></color>
 "
 `;
 
@@ -125,7 +125,7 @@ exports[`codeframe formatter should handle missing selector 1`] = `
 <bold>Details:</intensity> https://example.net/rule/foo.html
 
 
-<red><bold>1 error and 1 warning found.</color></intensity>
+<red><bold>1 error and 1 warning found.</intensity></color>
 "
 `;
 
@@ -138,7 +138,7 @@ exports[`codeframe formatter should handle missing source 1`] = `
 <bold>Details:</intensity> https://example.net/rule/bar.html
 
 
-<red><bold>2 errors found.</color></intensity>
+<red><bold>2 errors found.</intensity></color>
 "
 `;
 
@@ -152,7 +152,7 @@ exports[`codeframe formatter should handle multiline error 1`] = `
 <bold>Details:</intensity> https://example.net/rule/foo.html
 
 
-<red><bold>1 error and 1 warning found.</color></intensity>
+<red><bold>1 error and 1 warning found.</intensity></color>
 "
 `;
 
@@ -178,7 +178,7 @@ exports[`codeframe formatter should handle out of bounds errors 1`] = `
 <bold>Details:</intensity> https://example.net/rule/foo.html
 
 
-<red><bold>2 errors and 1 warning found.</color></intensity>
+<red><bold>2 errors and 1 warning found.</intensity></color>
 "
 `;
 
@@ -189,7 +189,7 @@ exports[`codeframe formatter should handle single character source 1`] = `
 <bold>Details:</intensity> https://example.net/rule/foo.html
 
 
-<red><bold>1 error and 1 warning found.</color></intensity>
+<red><bold>1 error and 1 warning found.</intensity></color>
 "
 `;
 
@@ -219,7 +219,7 @@ exports[`codeframe formatter should support disabling file path 1`] = `
 <bold>Details:</intensity> https://example.net/rule/no-lorem-ipsum.html
 
 
-<red><bold>2 errors and 1 warning found.</color></intensity>
+<red><bold>2 errors and 1 warning found.</intensity></color>
 "
 `;
 
@@ -246,7 +246,7 @@ exports[`codeframe formatter should support disabling links 1`] = `
   2 |
 
 
-<red><bold>2 errors and 1 warning found.</color></intensity>
+<red><bold>2 errors and 1 warning found.</intensity></color>
 "
 `;
 
@@ -307,6 +307,6 @@ exports[`codeframe formatter should support enabling selector 1`] = `
 <bold>Details:</intensity> https://example.net/rule/no-lorem-ipsum.html
 
 
-<red><bold>2 errors and 1 warning found.</color></intensity>
+<red><bold>2 errors and 1 warning found.</intensity></color>
 "
 `;

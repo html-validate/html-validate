@@ -1,5 +1,5 @@
-import type * as util from "node:util";
-import { beforeAll, describe, expect, it, jest } from "@jest/globals";
+import { beforeAll, describe, expect, it } from "@jest/globals";
+import { setColorMode } from "../utils/style-text.nodejs";
 import {
 	edgeCases,
 	emptyMessages,
@@ -11,28 +11,14 @@ import {
 } from "./__fixtures__";
 import { type stylish as fn } from "./stylish";
 
-jest.mock("node:util", (): typeof util => {
-	const actual = jest.requireActual<typeof util>("node:util");
-	return {
-		...actual,
-		styleText(format, text, options): string {
-			return actual.styleText(format, text, { ...options, validateStream: false });
-		},
-	};
-});
+/* force colors on */
+setColorMode("always");
 
 let stylish: typeof fn;
 
 beforeAll(async () => {
-	/* force colors on when running stylish tests */
-	const defaultColor = process.env["FORCE_COLOR"];
-	process.env["FORCE_COLOR"] = "1";
-
 	const module = await import("./stylish");
 	stylish = module.stylish;
-
-	/* restore color, need only to be set when importing library */
-	process.env["FORCE_COLOR"] = defaultColor;
 });
 
 describe("stylish formatter", () => {
@@ -69,5 +55,18 @@ describe("stylish formatter", () => {
 	it("should handle empty messages", () => {
 		expect.assertions(1);
 		expect(stylish(emptyMessages)).toMatchSnapshot();
+	});
+
+	it("should not color output when color mode is never", () => {
+		expect.assertions(2);
+		setColorMode("never");
+		try {
+			const output = stylish(fixable);
+			expect(output).toContain("error");
+			/* eslint-disable-next-line no-control-regex -- expected to match ansi escape */
+			expect(output).not.toMatch(/\u{1B}\[/u);
+		} finally {
+			setColorMode("always");
+		}
 	});
 });

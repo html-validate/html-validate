@@ -1,9 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { styleText } from "node:util";
 import betterAjvErrors from "@sidvind/better-ajv-errors";
-import kleur from "kleur";
 import { type SchemaValidationError } from "../../error";
+import { styleText } from "../../utils/style-text.nodejs";
 
 function prettyError(err: SchemaValidationError): string {
 	let json: string | undefined;
@@ -28,9 +27,13 @@ function prettyError(err: SchemaValidationError): string {
 export function handleSchemaValidationError(console: Console, err: SchemaValidationError): void {
 	if (err.filename) {
 		const filename = path.relative(process.cwd(), err.filename);
-		console.error(kleur.red(`A configuration error was found in "${filename}":`));
+		console.error(
+			styleText("red", `A configuration error was found in "${filename}":`, {
+				stream: process.stderr,
+			}),
+		);
 	} else {
-		console.error(kleur.red(`A configuration error was found:`));
+		console.error(styleText("red", `A configuration error was found:`, { stream: process.stderr }));
 	}
 	console.group();
 	{

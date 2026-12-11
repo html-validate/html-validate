@@ -1,8 +1,8 @@
-import kleur from "kleur";
 import { type Message } from "../message";
 import { type Result } from "../reporter";
 import { codeFrameColumns } from "../utils/code-frame-columns";
 import { getEndLocation, getStartLocation } from "../utils/message-location";
+import { styleText } from "../utils/style-text.nodejs";
 
 export interface CodeframeOptions {
 	showLink: boolean;
@@ -45,7 +45,7 @@ function formatFilePath(filePath: string, line: number, column: number): string 
 		filePath += `:${String(line)}:${String(column)}`;
 	}
 
-	return kleur.green(filePath);
+	return styleText("green", filePath);
 }
 
 /**
@@ -55,9 +55,9 @@ function formatFilePath(filePath: string, line: number, column: number): string 
  * @returns The formatted output.
  */
 function formatMessage(message: Message, parentResult: Result, options: CodeframeOptions): string {
-	const type = message.severity === 2 ? kleur.red("error") : kleur.yellow("warning");
-	const msg = kleur.bold(message.message.replace(/([^ ])\.$/, "$1"));
-	const ruleId = kleur.dim(`(${message.ruleId})`);
+	const type = message.severity === 2 ? styleText("red", "error") : styleText("yellow", "warning");
+	const msg = styleText("bold", message.message.replace(/([^ ])\.$/, "$1"));
+	const ruleId = styleText("dim", `(${message.ruleId})`);
 	const filePath = formatFilePath(parentResult.filePath, message.line, message.column);
 	const sourceCode = parentResult.source;
 	const filePathPart = options.showFilePath ? `at ${filePath}:` : null;
@@ -77,11 +77,11 @@ function formatMessage(message: Message, parentResult: Result, options: Codefram
 	}
 
 	if (options.showSelector) {
-		result.push(`${kleur.bold("Selector:")} ${message.selector ?? "-"}`);
+		result.push(`${styleText("bold", "Selector:")} ${message.selector ?? "-"}`);
 	}
 
 	if (options.showLink && message.ruleUrl) {
-		result.push(`${kleur.bold("Details:")} ${message.ruleUrl}`);
+		result.push(`${styleText("bold", "Details:")} ${message.ruleUrl}`);
 	}
 
 	return result.join("\n");
@@ -120,10 +120,11 @@ function formatSummary(options: {
 		fixable.push(`${String(fixableWarnings)} ${pluralize("warning", fixableWarnings)}`);
 	}
 
-	const summaryText = kleur[color]().bold(`${summary.join(" and ")} found.`);
+	const summaryText = styleText([color, "bold"], `${summary.join(" and ")} found.`);
 	const fixableText =
 		fixable.length > 0
-			? kleur[color]().bold(
+			? styleText(
+					[color, "bold"],
 					`${fixable.join(" and ")} potentially fixable with the \`--fix\` option.`,
 				)
 			: null;

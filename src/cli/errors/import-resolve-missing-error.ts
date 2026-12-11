@@ -1,6 +1,6 @@
-import kleur from "kleur";
 import { engines } from "../../../package.json";
 import { UserError } from "../../error";
+import { styleText } from "../../utils/style-text.nodejs";
 
 /**
  * @internal
@@ -19,7 +19,7 @@ export class ImportResolveMissingError extends UserError {
 			.split("||")
 			.map((it) => `v${it.replace(/^\D+/, "").trim()}`);
 		return [
-			kleur.red(`Error: ${message}.`),
+			styleText("red", `Error: ${message}.`, { stream: process.stderr }),
 			"",
 			`Either ensure you are running a supported NodeJS version:`,
 			`  Current:  ${currentVersion}`,

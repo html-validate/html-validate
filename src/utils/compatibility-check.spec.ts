@@ -1,8 +1,5 @@
 import { beforeEach, expect, it, jest } from "@jest/globals";
-import kleur from "kleur";
 import { compatibilityCheckImpl } from "./compatibility-check";
-
-kleur.enabled = false;
 
 const logger = (message: string): void => {
 	/* eslint-disable-next-line no-console -- expected to log */
