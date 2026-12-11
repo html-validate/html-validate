@@ -2,7 +2,11 @@ import { describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../../../../src/htmlvalidate";
 
 const markup: Record<string, string> = {};
-markup["incorrect"] = `<img />`;
+markup["incorrect"] = `<!-- missing alt attribute -->
+<img />
+
+<!-- whitespace-only alt attribute -->
+<img alt=" " />`;
 markup["correct"] = `<img alt="..." />`;
 markup["allow-empty"] = `<span>The task was successfully completed! <img src="thumbsup.png" alt="" /></span>`;
 markup["alias"] = `<img data-alt="..." />`;

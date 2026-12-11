@@ -75,6 +75,19 @@ describe("wcag/h36", () => {
 		`);
 	});
 
+	it("should report error when image has whitespace-only alt text", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <input type="image" alt=" " /> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: image used as submit button must have non-empty alt text (wcag/h36)
+			> 1 |  <input type="image" alt=" " />
+			    |                      ^^^
+			Selector: input"
+		`);
+	});
+
 	it("should contain documentation", async () => {
 		expect.assertions(1);
 		htmlvalidate = new HtmlValidate({

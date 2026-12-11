@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../../htmlvalidate";
+import { processAttribute } from "../../transform/mocks/attribute";
 import "html-validate/jest";
 
 describe("rule h37", () => {
@@ -32,6 +33,19 @@ describe("rule h37", () => {
 			const markup = /* HTML */ ` <img alt /> `;
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeValid();
+		});
+
+		it("should report error when img has whitespace-only alt attribute", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ ` <img alt=" " /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: <img> cannot have whitespace-only "alt" attribute (wcag/h37)
+				> 1 |  <img alt=" " />
+				    |       ^^^
+				Selector: img"
+			`);
 		});
 
 		it("should not report when img is hidden from accessibility tree", async () => {
@@ -98,6 +112,15 @@ describe("rule h37", () => {
 			expect(report).toBeValid();
 		});
 
+		it("should not report when img has dynamic alt attribute", async () => {
+			expect.assertions(1);
+			const markup = /* HTML */ ` <img dynamic-alt="text" /> `;
+			const report = await htmlvalidate.validateString(markup, {
+				processAttribute,
+			});
+			expect(report).toBeValid();
+		});
+
 		it("should report when img has empty alt attribute", async () => {
 			expect.assertions(2);
 			const markup = /* HTML */ ` <img alt="" /> `;
@@ -119,6 +142,19 @@ describe("rule h37", () => {
 			expect(report).toMatchInlineCodeframe(`
 				"error: <img> cannot have empty "alt" attribute (wcag/h37)
 				> 1 |  <img alt />
+				    |       ^^^
+				Selector: img"
+			`);
+		});
+
+		it("should report error when img has whitespace-only alt attribute", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ ` <img alt="  " /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: <img> cannot have whitespace-only "alt" attribute (wcag/h37)
+				> 1 |  <img alt="  " />
 				    |       ^^^
 				Selector: img"
 			`);

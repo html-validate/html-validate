@@ -76,5 +76,6 @@ Non-empty headings are valid:
 
 ## Version history
 
+- %version% - Images with whitespace-only `alt` attribute are not considered to provide text.
 - 7.10.0 - Handles when heading (or a parent) is `hidden`.
 - 7.6.0 - Handles `<img alt="..">` and `<svg>` with title.
