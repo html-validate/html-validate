@@ -78,6 +78,10 @@
 <!-- should not allow itemscope with a value (boolean attribute) -->
 <div itemscope="foobar"></div>
 
+<!-- should not allow itemref referencing a missing element -->
+<p id="itemref-1"></p>
+<div itemscope itemref="itemref-1 itemref-missing"></div>
+
 <!-- invalid popover value -->
 <div popover="invalid"></div>
 

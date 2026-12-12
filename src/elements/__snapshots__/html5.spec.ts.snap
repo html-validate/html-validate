@@ -22791,7 +22791,7 @@ exports[`HTML elements <xmp> valid markup 1`] = `[]`;
 exports[`HTML elements global attributes invalid markup 1`] = `
 [
   {
-    "errorCount": 46,
+    "errorCount": 47,
     "filePath": "test-files/elements/global-attributes-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -23736,6 +23736,22 @@ exports[`HTML elements global attributes invalid markup 1`] = `
         "size": 6,
       },
       {
+        "column": 35,
+        "context": {
+          "key": "itemref",
+          "value": "itemref-missing",
+        },
+        "line": 83,
+        "message": "Element references missing id "itemref-missing"",
+        "offset": 2281,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "div:nth-child(41)",
+        "severity": 2,
+        "size": 15,
+      },
+      {
         "column": 15,
         "context": {
           "allowed": {
@@ -23749,13 +23765,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "div",
           "value": "invalid",
         },
-        "line": 82,
+        "line": 86,
         "message": "Attribute "popover" has invalid value "invalid"",
-        "offset": 2205,
+        "offset": 2351,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "div:nth-child(40)",
+        "selector": "div:nth-child(42)",
         "severity": 2,
         "size": 7,
       },
@@ -23772,13 +23788,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 85,
+        "line": 89,
         "message": "Attribute "translate" has invalid value "invalid"",
-        "offset": 2269,
+        "offset": 2415,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(41)",
+        "selector": "p:nth-child(43)",
         "severity": 2,
         "size": 7,
       },
@@ -23795,13 +23811,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 88,
+        "line": 92,
         "message": "Attribute "writingsuggestions" has invalid value "invalid"",
-        "offset": 2349,
+        "offset": 2495,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(42)",
+        "selector": "p:nth-child(44)",
         "severity": 2,
         "size": 7,
       },
@@ -23820,13 +23836,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "div",
           "value": "",
         },
-        "line": 91,
+        "line": 95,
         "message": "Attribute "xmlns" has invalid value """,
-        "offset": 2415,
+        "offset": 2561,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "div:nth-child(43)",
+        "selector": "div:nth-child(45)",
         "severity": 2,
         "size": 5,
       },
@@ -23910,6 +23926,10 @@ exports[`HTML elements global attributes invalid markup 1`] = `
 
 <!-- should not allow itemscope with a value (boolean attribute) -->
 <div itemscope="foobar"></div>
+
+<!-- should not allow itemref referencing a missing element -->
+<p id="itemref-1"></p>
+<div itemscope itemref="itemref-1 itemref-missing"></div>
 
 <!-- invalid popover value -->
 <div popover="invalid"></div>
