@@ -127,6 +127,9 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "contextmenu": {
       "deprecated": true,
     },
+    "customelementregistry": {
+      "boolean": true,
+    },
     "datafld": {
       "deprecated": true,
     },
@@ -427,6 +430,9 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     },
     "contextmenu": {
       "deprecated": true,
+    },
+    "customelementregistry": {
+      "boolean": true,
     },
     "dir": {
       "enum": [

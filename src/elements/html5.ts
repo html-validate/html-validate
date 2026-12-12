@@ -224,6 +224,10 @@ export default {
 			contextmenu: {
 				deprecated: true,
 			},
+			/* https://html.spec.whatwg.org/multipage/custom-elements.html#the-customelementregistry-attribute */
+			customelementregistry: {
+				boolean: true,
+			},
 			"data-*": {},
 			dir: {
 				enum: ["ltr", "rtl", "auto"],
