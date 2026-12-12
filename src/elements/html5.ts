@@ -911,9 +911,6 @@ export default {
 		labelable: true,
 		submitButton: isButtonSubmitButton,
 		attributes: {
-			autofocus: {
-				boolean: true,
-			},
 			command: {
 				enum: [
 					"toggle-popover",
