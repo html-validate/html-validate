@@ -10,6 +10,7 @@ const config = {
 		"aria-hidden-html": "error",
 		"aria-label-misuse": ["error", { allowAnyNamable: false }],
 		"deprecated-rule": "warn",
+		"dialog-name": "error",
 		"empty-heading": "error",
 		"empty-title": "error",
 		"hidden-focusable": "error",

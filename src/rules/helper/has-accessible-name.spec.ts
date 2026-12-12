@@ -5,7 +5,7 @@ import { type Source } from "../../context";
 import { HtmlElement } from "../../dom";
 import { Parser } from "../../parser";
 import { processAttribute } from "../../transform/mocks/attribute";
-import { hasAccessibleName } from "./has-accessible-name";
+import { hasAccessibleName, hasAccessibleNameFromLabelledby } from "./has-accessible-name";
 
 const aria = getAriaData("1.2");
 
@@ -433,5 +433,87 @@ describe("aria-labelledby", () => {
 		expect(hasAccessibleName(elements[1])).toBeFalsy();
 		expect(hasAccessibleName(elements[2])).toBeTruthy();
 		expect(hasAccessibleName(elements[3])).toBeTruthy();
+	});
+});
+
+describe("hasAccessibleNameFromLabelledby()", () => {
+	it("should return false for detached element", () => {
+		expect.assertions(1);
+		const location = {
+			filename: "inline",
+			line: 1,
+			column: 1,
+			offset: 0,
+			size: 5,
+		};
+		const node = HtmlElement.createElement("div", location, { aria });
+		node.setAttribute("aria-labelledby", "ref", location, location, location);
+		expect(hasAccessibleNameFromLabelledby(node)).toBeFalsy();
+	});
+
+	it("should return false if element has no aria-labelledby", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ ` <p></p> `;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeFalsy();
+	});
+
+	it("should return false if element only has its own text", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ ` <p>lorem ipsum</p> `;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeFalsy();
+	});
+
+	it("should return false if element only has its own aria-label", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ ` <p aria-label="lorem ipsum"></p> `;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeFalsy();
+	});
+
+	it("should return false if referenced element does not exist", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ ` <p aria-labelledby="missing"></p> `;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeFalsy();
+	});
+
+	it("should return true if referenced element has text", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<span id="ref">lorem ipsum</span>
+			<p aria-labelledby="ref"></p>
+		`;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeTruthy();
+	});
+
+	it("should return true if referenced element is hidden", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<span id="ref" hidden>lorem ipsum</span>
+			<p aria-labelledby="ref"></p>
+		`;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeTruthy();
+	});
+
+	it("should return true if element has dynamic aria-labelledby", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ ` <p dynamic-aria-labelledby="ref"></p> `;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeTruthy();
+	});
+
+	it("should not follow aria-labelledby on referenced element", () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<span id="nested">lorem ipsum</span>
+			<span id="ref" aria-labelledby="nested"></span>
+			<p aria-labelledby="ref"></p>
+		`;
+		const { element } = parse(markup);
+		expect(hasAccessibleNameFromLabelledby(element)).toBeFalsy();
 	});
 });

@@ -1,7 +1,16 @@
 <!-- should not be allowed under <span> -->
 <span>
-	<dialog></dialog>
+	<dialog aria-label="lorem ipsum"></dialog>
 </span>
 
 <!-- should not allow tabindex (not implemented) -->
-<dialog tabindex="0"></dialog>
+<dialog tabindex="0" aria-label="lorem ipsum"></dialog>
+
+<!-- should require accessible name -->
+<dialog></dialog>
+<div role="dialog"></div>
+<div role="alertdialog"></div>
+<dialog aria-labelledby="missing"></dialog>
+<dialog aria-label=" "></dialog>
+<span id="empty-title"></span>
+<dialog aria-labelledby="empty-title"></dialog>

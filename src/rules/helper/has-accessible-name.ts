@@ -151,3 +151,22 @@ export function hasAccessibleName(current: HtmlElement): boolean {
 	});
 	return current.cacheSet(HAS_ACCESSIBLE_TEXT_CACHE, result);
 }
+
+/**
+ * Returns `true` if the element has an accessible name from `aria-labelledby`.
+ *
+ * Each referenced element is evaluated as a direct reference, i.e. it is
+ * considered even if hidden and its own `aria-labelledby` is not followed (as
+ * per accname step 2B).
+ *
+ * @internal
+ * @param current - The element with `aria-labelledby`.
+ * @returns `true` if any referenced element provides an accessible name.
+ */
+export function hasAccessibleNameFromLabelledby(current: HtmlElement): boolean {
+	const document = current.ownerDocument;
+	if (!document) {
+		return false;
+	}
+	return isLabelledby(current, { document, reference: null });
+}

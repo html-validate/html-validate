@@ -1,0 +1,79 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`docs/rules/dialog-name.md inline validation: allow-title-disabled 1`] = `
+[
+  {
+    "errorCount": 1,
+    "filePath": "inline",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 2,
+        "line": 1,
+        "message": "Dialogs must have an accessible name (aria-label or aria-labelledby)",
+        "offset": 1,
+        "related": [],
+        "ruleId": "dialog-name",
+        "ruleUrl": "https://html-validate.org/rules/dialog-name.html",
+        "selector": "dialog",
+        "severity": 2,
+        "size": 6,
+      },
+    ],
+    "source": "<dialog open title="Dialog title">
+  <p>Dialog content</p>
+</dialog>",
+    "warningCount": 0,
+  },
+]
+`;
+
+exports[`docs/rules/dialog-name.md inline validation: allow-title-enabled 1`] = `[]`;
+
+exports[`docs/rules/dialog-name.md inline validation: correct 1`] = `[]`;
+
+exports[`docs/rules/dialog-name.md inline validation: incorrect 1`] = `
+[
+  {
+    "errorCount": 2,
+    "filePath": "inline",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 2,
+        "line": 1,
+        "message": "Dialogs must have an accessible name (aria-label or aria-labelledby)",
+        "offset": 1,
+        "related": [],
+        "ruleId": "dialog-name",
+        "ruleUrl": "https://html-validate.org/rules/dialog-name.html",
+        "selector": "div",
+        "severity": 2,
+        "size": 3,
+      },
+      {
+        "column": 2,
+        "line": 5,
+        "message": "Dialogs must have an accessible name (aria-label or aria-labelledby)",
+        "offset": 53,
+        "related": [],
+        "ruleId": "dialog-name",
+        "ruleUrl": "https://html-validate.org/rules/dialog-name.html",
+        "selector": "dialog",
+        "severity": 2,
+        "size": 6,
+      },
+    ],
+    "source": "<div role="dialog">
+  <h1>Dialog title</h1>
+</div>
+
+<dialog open>
+  <h1>Dialog title</h1>
+</dialog>",
+    "warningCount": 0,
+  },
+]
+`;

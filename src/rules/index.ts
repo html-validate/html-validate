@@ -22,6 +22,7 @@ import CloseOrder from "./close-order";
 import Deprecated from "./deprecated";
 import DeprecatedClass from "./deprecated-class";
 import DeprecatedRule from "./deprecated-rule";
+import DialogName from "./dialog-name";
 import DoctypeHtml from "./doctype-html";
 import DoctypeStyle from "./doctype-style";
 import ElementCase from "./element-case";
@@ -122,6 +123,7 @@ const bundledRules: Record<string, RuleConstructor<any, any>> = {
 	deprecated: Deprecated,
 	"deprecated-class": DeprecatedClass,
 	"deprecated-rule": DeprecatedRule,
+	"dialog-name": DialogName,
 	"doctype-html": DoctypeHtml,
 	"doctype-style": DoctypeStyle,
 	"element-case": ElementCase,
