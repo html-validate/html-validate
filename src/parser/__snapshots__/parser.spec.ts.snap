@@ -228,6 +228,9 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "itemtype": {},
     "lang": {},
     "nonce": {},
+    "onshow": {
+      "deprecated": true,
+    },
     "part": {},
     "popover": {
       "enum": [
@@ -536,6 +539,9 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     "itemtype": {},
     "lang": {},
     "nonce": {},
+    "onshow": {
+      "deprecated": true,
+    },
     "part": {},
     "popover": {
       "enum": [

@@ -289,6 +289,10 @@ export default {
 			lang: {},
 			nonce: {},
 			"on*": {},
+			/* https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features */
+			onshow: {
+				deprecated: true,
+			},
 			/* css-shadow */
 			part: {},
 			popover: {
