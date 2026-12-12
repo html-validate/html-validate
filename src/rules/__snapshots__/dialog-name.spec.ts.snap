@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`rule dialog-name should contain documentation 1`] = `
+{
+  "description": "Dialogs must have an accessible name so assistive technology can announce what the dialog is about.
+The name is not computed from the content of the dialog.
+
+The following elements / roles are considered dialogs:
+
+  - \`<dialog>\`
+  - \`[role="dialog"]\`
+  - \`[role="alertdialog"]\`
+
+To fix this either:
+
+  - Add \`aria-label\`.
+  - Add \`aria-labelledby\` referencing an element with text.",
+  "url": "https://html-validate.org/rules/dialog-name.html",
+}
+`;
+
+exports[`rule dialog-name should contain documentation with allowTitle enabled 1`] = `
+{
+  "description": "Dialogs must have an accessible name so assistive technology can announce what the dialog is about.
+The name is not computed from the content of the dialog.
+
+The following elements / roles are considered dialogs:
+
+  - \`<dialog>\`
+  - \`[role="dialog"]\`
+  - \`[role="alertdialog"]\`
+
+To fix this either:
+
+  - Add \`aria-label\`.
+  - Add \`aria-labelledby\` referencing an element with text.
+  - Add \`title\` (not recommended as a primary method).",
+  "url": "https://html-validate.org/rules/dialog-name.html",
+}
+`;

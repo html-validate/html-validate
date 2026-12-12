@@ -67,6 +67,7 @@ rules/close-order.html
 rules/deprecated-class.html
 rules/deprecated-rule.html
 rules/deprecated.html
+rules/dialog-name.html
 rules/doctype-html.html
 rules/doctype-style.html
 rules/element-case.html

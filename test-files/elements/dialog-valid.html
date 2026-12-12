@@ -1,18 +1,27 @@
 <!-- should allow flow content -->
-<dialog>
+<dialog aria-label="lorem ipsum">
 	<h1>lorem ipsum</h1>
 	<div>dolor sit amet</div>
 </dialog>
 
 <!-- should be allowed under <div> -->
 <div>
-	<dialog></dialog>
+	<dialog aria-label="lorem ipsum"></dialog>
 </div>
 
 <!-- should allow the open boolean attribute -->
-<dialog open></dialog>
+<dialog open aria-label="lorem ipsum"></dialog>
 
 <!-- closedby attribute -->
-<dialog closedby="any"></dialog>
-<dialog closedby="closerequest"></dialog>
-<dialog closedby="none"></dialog>
+<dialog closedby="any" aria-label="lorem ipsum"></dialog>
+<dialog closedby="closerequest" aria-label="lorem ipsum"></dialog>
+<dialog closedby="none" aria-label="lorem ipsum"></dialog>
+
+<!-- name from aria-labelledby -->
+<dialog aria-labelledby="dialog-title">
+	<h1 id="dialog-title">lorem ipsum</h1>
+</dialog>
+
+<!-- name for dialog role -->
+<div role="dialog" aria-label="lorem ipsum"></div>
+<div role="alertdialog" aria-label="lorem ipsum"></div>

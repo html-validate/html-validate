@@ -23,6 +23,7 @@ const config = {
 		"close-order": "error",
 		deprecated: "error",
 		"deprecated-rule": "warn",
+		"dialog-name": "error",
 		"doctype-html": "error",
 		"doctype-style": "error",
 		"element-case": "error",
