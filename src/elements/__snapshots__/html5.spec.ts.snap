@@ -22791,7 +22791,7 @@ exports[`HTML elements <xmp> valid markup 1`] = `[]`;
 exports[`HTML elements global attributes invalid markup 1`] = `
 [
   {
-    "errorCount": 43,
+    "errorCount": 46,
     "filePath": "test-files/elements/global-attributes-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -23376,6 +23376,22 @@ exports[`HTML elements global attributes invalid markup 1`] = `
         "size": 21,
       },
       {
+        "column": 42,
+        "context": {
+          "key": "aria-activedescendant",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 48,
+        "message": "Element references missing id "aria-ref-1 aria-ref-2"",
+        "offset": 1214,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "div:nth-child(26)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
         "column": 18,
         "context": {
           "allowed": {
@@ -23401,6 +23417,22 @@ exports[`HTML elements global attributes invalid markup 1`] = `
         "size": 21,
       },
       {
+        "column": 18,
+        "context": {
+          "key": "aria-details",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 49,
+        "message": "Element references missing id "aria-ref-1 aria-ref-2"",
+        "offset": 1261,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "p:nth-child(27)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
         "column": 43,
         "context": {
           "allowed": {
@@ -23421,6 +23453,22 @@ exports[`HTML elements global attributes invalid markup 1`] = `
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(28)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
+        "column": 43,
+        "context": {
+          "key": "aria-errormessage",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 50,
+        "message": "Element references missing id "aria-ref-1 aria-ref-2"",
+        "offset": 1331,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
         "selector": "div:nth-child(28)",
         "severity": 2,
         "size": 21,
