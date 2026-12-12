@@ -23897,25 +23897,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 164,
+        "line": 169,
         "message": "Prefer to use the native <button> element",
-        "offset": 3975,
+        "offset": 4088,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(114)",
+        "selector": "p:nth-child(117)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 171,
+        "line": 176,
         "message": "Inline style is not allowed",
-        "offset": 4084,
+        "offset": 4197,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(117)",
+        "selector": "p:nth-child(120)",
         "severity": 2,
         "size": 19,
       },
@@ -24001,6 +24001,11 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <div customelementregistry></div>
 <div customelementregistry=""></div>
 <div customelementregistry="customelementregistry"></div>
+
+<!-- should allow custom data attributes -->
+<p data-foo></p>
+<p data-foo="bar"></p>
+<p data-foo-bar="baz"></p>
 
 <!-- enterkeyhint -->
 <p enterkeyhint="enter"></p>
