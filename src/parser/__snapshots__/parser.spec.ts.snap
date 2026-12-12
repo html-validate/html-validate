@@ -121,6 +121,7 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
       "enum": [
         "true",
         "false",
+        "plaintext-only",
       ],
       "omit": true,
     },
@@ -425,6 +426,7 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
       "enum": [
         "true",
         "false",
+        "plaintext-only",
       ],
       "omit": true,
     },

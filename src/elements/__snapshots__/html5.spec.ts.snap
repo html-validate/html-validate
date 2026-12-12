@@ -22803,6 +22803,7 @@ exports[`HTML elements global attributes invalid markup 1`] = `
             "enum": [
               "true",
               "false",
+              "plaintext-only",
             ],
           },
           "attribute": "contenteditable",
@@ -23596,25 +23597,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 131,
+        "line": 132,
         "message": "Prefer to use the native <button> element",
-        "offset": 2787,
+        "offset": 2828,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(87)",
+        "selector": "p:nth-child(88)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 138,
+        "line": 139,
         "message": "Inline style is not allowed",
-        "offset": 2896,
+        "offset": 2937,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(90)",
+        "selector": "p:nth-child(91)",
         "severity": 2,
         "size": 19,
       },
@@ -23623,6 +23624,7 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p contenteditable=""></p>
 <p contenteditable="true"></p>
 <p contenteditable="false"></p>
+<p contenteditable="plaintext-only"></p>
 <p dir="ltr"></p>
 <p dir="rtl"></p>
 <p dir="auto"></p>

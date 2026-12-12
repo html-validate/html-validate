@@ -219,7 +219,7 @@ export default {
 			class: {},
 			contenteditable: {
 				omit: true,
-				enum: ["true", "false"],
+				enum: ["true", "false", "plaintext-only"],
 			},
 			contextmenu: {
 				deprecated: true,
