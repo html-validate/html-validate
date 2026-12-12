@@ -140,6 +140,11 @@
 <!-- nonce -->
 <p nonce="abc123"></p>
 
+<!-- should allow event handler attributes -->
+<p onclick="foobar()"></p>
+<p onbeforetoggle="foobar()"></p>
+<p onscrollend="foobar()"></p>
+
 <!-- part -->
 <p part="foo"></p>
 <p part="foo bar"></p>

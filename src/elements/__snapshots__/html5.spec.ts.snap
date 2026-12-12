@@ -23897,25 +23897,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 155,
+        "line": 160,
         "message": "Prefer to use the native <button> element",
-        "offset": 3718,
+        "offset": 3858,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(109)",
+        "selector": "p:nth-child(112)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 162,
+        "line": 167,
         "message": "Inline style is not allowed",
-        "offset": 3827,
+        "offset": 3967,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(112)",
+        "selector": "p:nth-child(115)",
         "severity": 2,
         "size": 19,
       },
@@ -24061,6 +24061,11 @@ exports[`HTML elements global attributes valid markup 1`] = `
 
 <!-- nonce -->
 <p nonce="abc123"></p>
+
+<!-- should allow event handler attributes -->
+<p onclick="foobar()"></p>
+<p onbeforetoggle="foobar()"></p>
+<p onscrollend="foobar()"></p>
 
 <!-- part -->
 <p part="foo"></p>
