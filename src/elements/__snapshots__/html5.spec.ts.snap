@@ -23653,25 +23653,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 134,
+        "line": 135,
         "message": "Prefer to use the native <button> element",
-        "offset": 2873,
+        "offset": 2896,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(90)",
+        "selector": "p:nth-child(91)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 141,
+        "line": 142,
         "message": "Inline style is not allowed",
-        "offset": 2982,
+        "offset": 3005,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(93)",
+        "selector": "p:nth-child(94)",
         "severity": 2,
         "size": 19,
       },
@@ -23698,6 +23698,7 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p tabindex="0"></p>
 <p tabindex="12"></p>
 <p tabindex="-1"></p>
+<div spellcheck></div>
 <div spellcheck=""></div>
 <div spellcheck="true"></div>
 <div spellcheck="false"></div>
