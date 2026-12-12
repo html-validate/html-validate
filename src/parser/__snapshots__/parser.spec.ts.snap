@@ -153,6 +153,9 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
         "false",
       ],
     },
+    "dropzone": {
+      "deprecated": true,
+    },
     "enterkeyhint": {
       "enum": [
         "enter",
@@ -457,6 +460,9 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
         "true",
         "false",
       ],
+    },
+    "dropzone": {
+      "deprecated": true,
     },
     "enterkeyhint": {
       "enum": [

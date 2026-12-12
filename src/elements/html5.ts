@@ -241,6 +241,10 @@ export default {
 			draggable: {
 				enum: ["true", "false"],
 			},
+			/* https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features */
+			dropzone: {
+				deprecated: true,
+			},
 			enterkeyhint: {
 				enum: ["enter", "done", "go", "next", "previous", "search", "send"],
 			},
