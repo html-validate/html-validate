@@ -209,7 +209,16 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "is": {},
     "itemid": {},
     "itemprop": {},
-    "itemref": {},
+    "itemref": {
+      "enum": [
+        {
+          "name": "a valid id",
+          "pattern": /\\^\\\\S\\+\\$/,
+        },
+      ],
+      "list": true,
+      "reference": "id",
+    },
     "itemscope": {
       "boolean": true,
     },
@@ -505,7 +514,16 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     "is": {},
     "itemid": {},
     "itemprop": {},
-    "itemref": {},
+    "itemref": {
+      "enum": [
+        {
+          "name": "a valid id",
+          "pattern": /\\^\\\\S\\+\\$/,
+        },
+      ],
+      "list": true,
+      "reference": "id",
+    },
     "itemscope": {
       "boolean": true,
     },

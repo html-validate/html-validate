@@ -23867,25 +23867,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 152,
+        "line": 155,
         "message": "Prefer to use the native <button> element",
-        "offset": 3618,
+        "offset": 3718,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(106)",
+        "selector": "p:nth-child(109)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 159,
+        "line": 162,
         "message": "Inline style is not allowed",
-        "offset": 3727,
+        "offset": 3827,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(109)",
+        "selector": "p:nth-child(112)",
         "severity": 2,
         "size": 19,
       },
@@ -24012,7 +24012,10 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p itemprop="name age"></p>
 
 <!-- itemref -->
-<div itemscope itemref="id1 id2"></div>
+<p id="itemref-1"></p>
+<p id="itemref-2"></p>
+<div itemscope itemref="itemref-1"></div>
+<div itemscope itemref="itemref-1 itemref-2"></div>
 
 <!-- itemscope -->
 <div itemscope></div>

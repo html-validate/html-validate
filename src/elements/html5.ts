@@ -271,7 +271,11 @@ export default {
 			/* microdata */
 			itemprop: {},
 			/* microdata */
-			itemref: {},
+			itemref: {
+				list: true,
+				enum: [validId],
+				reference: "id",
+			},
 			/* microdata */
 			itemscope: {
 				boolean: true,
