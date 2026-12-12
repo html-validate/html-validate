@@ -23897,25 +23897,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 160,
+        "line": 164,
         "message": "Prefer to use the native <button> element",
-        "offset": 3858,
+        "offset": 3975,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(112)",
+        "selector": "p:nth-child(114)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 167,
+        "line": 171,
         "message": "Inline style is not allowed",
-        "offset": 3967,
+        "offset": 4084,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(115)",
+        "selector": "p:nth-child(117)",
         "severity": 2,
         "size": 19,
       },
@@ -23969,6 +23969,10 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <div role="group" aria-labelledby="aria-ref-1 aria-ref-2"></div>
 <p aria-owns="aria-ref-1"></p>
 <p aria-owns="aria-ref-1 aria-ref-2"></p>
+
+<!-- should allow other aria attributes -->
+<p aria-hidden="true"></p>
+<div role="group" aria-label="foobar"></div>
 
 <!-- autocapitalize -->
 <p autocapitalize="off"></p>
