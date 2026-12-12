@@ -31,6 +31,18 @@
 <p accesskey="foo"></p>
 <p accesskey="a bar"></p>
 
+<!-- should not allow empty aria id reference attributes -->
+<div role="group" aria-activedescendant=""></div>
+<p aria-details=""></p>
+<div role="radiogroup" aria-errormessage=""></div>
+
+<!-- should not allow multiple ids in single id reference attributes -->
+<p id="aria-ref-1"></p>
+<p id="aria-ref-2"></p>
+<div role="group" aria-activedescendant="aria-ref-1 aria-ref-2"></div>
+<p aria-details="aria-ref-1 aria-ref-2"></p>
+<div role="radiogroup" aria-errormessage="aria-ref-1 aria-ref-2"></div>
+
 <!-- invalid autocapitalize value -->
 <p autocapitalize="invalid"></p>
 

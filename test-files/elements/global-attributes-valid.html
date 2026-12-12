@@ -31,6 +31,23 @@
 <p accesskey="å"></p>
 <p accesskey="😀"></p>
 
+<!-- should allow aria id reference attributes referencing existing elements -->
+<p id="aria-ref-1"></p>
+<p id="aria-ref-2"></p>
+<div role="group" aria-activedescendant="aria-ref-1"></div>
+<p aria-controls="aria-ref-1"></p>
+<p aria-controls="aria-ref-1 aria-ref-2"></p>
+<p aria-describedby="aria-ref-1"></p>
+<p aria-describedby="aria-ref-1 aria-ref-2"></p>
+<p aria-details="aria-ref-1"></p>
+<div role="radiogroup" aria-errormessage="aria-ref-1"></div>
+<p aria-flowto="aria-ref-1"></p>
+<p aria-flowto="aria-ref-1 aria-ref-2"></p>
+<div role="group" aria-labelledby="aria-ref-1"></div>
+<div role="group" aria-labelledby="aria-ref-1 aria-ref-2"></div>
+<p aria-owns="aria-ref-1"></p>
+<p aria-owns="aria-ref-1 aria-ref-2"></p>
+
 <!-- autocapitalize -->
 <p autocapitalize="off"></p>
 <p autocapitalize="none"></p>
