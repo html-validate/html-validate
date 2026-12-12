@@ -23897,25 +23897,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 170,
+        "line": 173,
         "message": "Prefer to use the native <button> element",
-        "offset": 4104,
+        "offset": 4187,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(118)",
+        "selector": "p:nth-child(119)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 177,
+        "line": 180,
         "message": "Inline style is not allowed",
-        "offset": 4213,
+        "offset": 4296,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(121)",
+        "selector": "p:nth-child(122)",
         "severity": 2,
         "size": 19,
       },
@@ -24068,6 +24068,9 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p lang="en"></p>
 <p lang="en-US"></p>
 <p lang=""></p>
+
+<!-- should allow xml:lang together with lang -->
+<p lang="en" xml:lang="en"></p>
 
 <!-- nonce -->
 <p nonce="abc123"></p>
