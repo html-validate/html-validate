@@ -22791,7 +22791,7 @@ exports[`HTML elements <xmp> valid markup 1`] = `[]`;
 exports[`HTML elements global attributes invalid markup 1`] = `
 [
   {
-    "errorCount": 30,
+    "errorCount": 31,
     "filePath": "test-files/elements/global-attributes-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -23391,6 +23391,26 @@ exports[`HTML elements global attributes invalid markup 1`] = `
         "size": 7,
       },
       {
+        "column": 17,
+        "context": {
+          "allowed": {
+            "boolean": true,
+          },
+          "attribute": "itemscope",
+          "element": "div",
+          "value": "foobar",
+        },
+        "line": 55,
+        "message": "Attribute "itemscope" has invalid value "foobar"",
+        "offset": 1323,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(25)",
+        "severity": 2,
+        "size": 6,
+      },
+      {
         "column": 15,
         "context": {
           "allowed": {
@@ -23404,13 +23424,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "div",
           "value": "invalid",
         },
-        "line": 55,
+        "line": 58,
         "message": "Attribute "popover" has invalid value "invalid"",
-        "offset": 1283,
+        "offset": 1384,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "div:nth-child(25)",
+        "selector": "div:nth-child(26)",
         "severity": 2,
         "size": 7,
       },
@@ -23427,13 +23447,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 58,
+        "line": 61,
         "message": "Attribute "translate" has invalid value "invalid"",
-        "offset": 1347,
+        "offset": 1448,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(26)",
+        "selector": "p:nth-child(27)",
         "severity": 2,
         "size": 7,
       },
@@ -23450,13 +23470,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 61,
+        "line": 64,
         "message": "Attribute "writingsuggestions" has invalid value "invalid"",
-        "offset": 1427,
+        "offset": 1528,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(27)",
+        "selector": "p:nth-child(28)",
         "severity": 2,
         "size": 7,
       },
@@ -23475,13 +23495,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "div",
           "value": "",
         },
-        "line": 64,
+        "line": 67,
         "message": "Attribute "xmlns" has invalid value """,
-        "offset": 1493,
+        "offset": 1594,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "div:nth-child(28)",
+        "selector": "div:nth-child(29)",
         "severity": 2,
         "size": 5,
       },
@@ -23539,6 +23559,9 @@ exports[`HTML elements global attributes invalid markup 1`] = `
 <!-- invalid inputmode value -->
 <p inputmode="invalid"></p>
 
+<!-- should not allow itemscope with a value (boolean attribute) -->
+<div itemscope="foobar"></div>
+
 <!-- invalid popover value -->
 <div popover="invalid"></div>
 
@@ -23573,25 +23596,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 130,
+        "line": 131,
         "message": "Prefer to use the native <button> element",
-        "offset": 2753,
+        "offset": 2787,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(86)",
+        "selector": "p:nth-child(87)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 137,
+        "line": 138,
         "message": "Inline style is not allowed",
-        "offset": 2862,
+        "offset": 2896,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(89)",
+        "selector": "p:nth-child(90)",
         "severity": 2,
         "size": 19,
       },
@@ -23702,6 +23725,7 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <!-- itemscope -->
 <div itemscope></div>
 <div itemscope=""></div>
+<div itemscope="itemscope"></div>
 
 <!-- itemtype -->
 <div itemscope itemtype="https://schema.org/Person"></div>
