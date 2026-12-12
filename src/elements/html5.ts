@@ -3473,9 +3473,6 @@ export default {
 		labelable: true,
 		attributes: {
 			autocomplete: {},
-			autofocus: {
-				boolean: true,
-			},
 			cols: {
 				enum: [validPositiveInteger],
 			},
