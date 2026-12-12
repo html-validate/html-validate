@@ -43,6 +43,10 @@ const htmlvalidate = new HtmlValidate({
 		 * does so */
 		"no-implicit-close": "off",
 
+		/* only enabled in the document preset, but enabled here to verify that
+		 * attributes referencing other elements by id resolves */
+		"no-missing-references": "error",
+
 		/* while <button> is preferred the <input type="button"> tests should not
 		 * yield any errors */
 		"prefer-button": "off",
