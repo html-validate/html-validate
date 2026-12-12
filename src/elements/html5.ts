@@ -13,6 +13,12 @@ const {
 } = metadataHelper;
 
 /** @internal */
+export const validAccessKey = {
+	name: "a single character",
+	pattern: /^.$/u,
+} satisfies MetaAttributeNamedRegex;
+
+/** @internal */
 export const validId = {
 	name: "a valid id",
 	pattern: /^\S+$/,
@@ -165,7 +171,7 @@ export default {
 	"*": {
 		attributes: {
 			accesskey: {
-				enum: [/./u],
+				enum: [validAccessKey],
 				list: true,
 			},
 			"aria-activedescendant": {

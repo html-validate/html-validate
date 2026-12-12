@@ -10,8 +10,8 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "accesskey": {
       "enum": [
         {
-          "name": "/./u",
-          "pattern": /\\./u,
+          "name": "a single character",
+          "pattern": /\\^\\.\\$/u,
         },
       ],
       "list": true,
@@ -318,8 +318,8 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     "accesskey": {
       "enum": [
         {
-          "name": "/./u",
-          "pattern": /\\./u,
+          "name": "a single character",
+          "pattern": /\\^\\.\\$/u,
         },
       ],
       "list": true,

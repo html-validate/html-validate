@@ -6,6 +6,7 @@ import "html-validate/jest";
 import { type MetaDataTable } from "../meta";
 import { type Parser } from "../parser";
 import metadata, {
+	validAccessKey,
 	validBrowsingContextName,
 	validFloatingPoint,
 	validId,
@@ -89,6 +90,22 @@ beforeAll(async () => {
 });
 
 describe("named regex patterns", () => {
+	describe("validAccessKey", () => {
+		it("should accept valid values", () => {
+			expect.assertions(3);
+			expect(validAccessKey.pattern.test("a")).toBeTruthy();
+			expect(validAccessKey.pattern.test("å")).toBeTruthy();
+			expect(validAccessKey.pattern.test("😀")).toBeTruthy();
+		});
+
+		it("should reject invalid values", () => {
+			expect.assertions(3);
+			expect(validAccessKey.pattern.test("")).toBeFalsy();
+			expect(validAccessKey.pattern.test("ab")).toBeFalsy();
+			expect(validAccessKey.pattern.test("a b")).toBeFalsy();
+		});
+	});
+
 	describe("validId", () => {
 		it("should accept valid values", () => {
 			expect.assertions(2);
