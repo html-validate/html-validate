@@ -3048,9 +3048,6 @@ export default {
 		labelable: true,
 		attributes: {
 			autocomplete: {},
-			autofocus: {
-				boolean: true,
-			},
 			disabled: {
 				boolean: true,
 			},
