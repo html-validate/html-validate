@@ -23573,25 +23573,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 128,
+        "line": 129,
         "message": "Prefer to use the native <button> element",
-        "offset": 2687,
+        "offset": 2717,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(84)",
+        "selector": "p:nth-child(85)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 135,
+        "line": 136,
         "message": "Inline style is not allowed",
-        "offset": 2796,
+        "offset": 2826,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(87)",
+        "selector": "p:nth-child(88)",
         "severity": 2,
         "size": 19,
       },
@@ -23642,6 +23642,7 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <!-- autofocus -->
 <p autofocus></p>
 <p autofocus=""></p>
+<p autofocus="autofocus"></p>
 
 <!-- class -->
 <p class="foo"></p>
