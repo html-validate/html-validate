@@ -4667,7 +4667,7 @@ exports[`HTML elements <dfn> valid markup 1`] = `[]`;
 exports[`HTML elements <dialog> invalid markup 1`] = `
 [
   {
-    "errorCount": 7,
+    "errorCount": 8,
     "filePath": "test-files/elements/dialog-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -4736,6 +4736,22 @@ exports[`HTML elements <dialog> invalid markup 1`] = `
         "selector": "dialog:nth-child(6)",
         "severity": 2,
         "size": 6,
+      },
+      {
+        "column": 26,
+        "context": {
+          "key": "aria-labelledby",
+          "value": "missing",
+        },
+        "line": 13,
+        "message": "Element references missing id "missing"",
+        "offset": 354,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "dialog:nth-child(6)",
+        "severity": 2,
+        "size": 7,
       },
       {
         "column": 2,
@@ -7765,7 +7781,7 @@ exports[`HTML elements <img> valid markup 1`] = `[]`;
 exports[`HTML elements <input> invalid markup 1`] = `
 [
   {
-    "errorCount": 437,
+    "errorCount": 438,
     "filePath": "test-files/elements/input-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -14928,6 +14944,22 @@ exports[`HTML elements <input> invalid markup 1`] = `
         "ruleId": "valid-for",
         "ruleUrl": "https://html-validate.org/rules/valid-for.html",
         "selector": "label",
+        "severity": 2,
+        "size": 12,
+      },
+      {
+        "column": 26,
+        "context": {
+          "key": "list",
+          "value": "missing-list",
+        },
+        "line": 458,
+        "message": "Element references missing id "missing-list"",
+        "offset": 16782,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "input:nth-child(20)",
         "severity": 2,
         "size": 12,
       },
