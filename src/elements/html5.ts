@@ -1834,13 +1834,7 @@ export default {
 				boolean: true,
 			},
 			alt: {},
-			autocapitalize: {
-				enum: ["off", "none", "on", "sentences", "words", "characters"],
-			},
 			autocomplete: {},
-			autofocus: {
-				boolean: true,
-			},
 			capture: {
 				omit: true,
 				enum: ["environment", "user"],
@@ -1901,9 +1895,6 @@ export default {
 			},
 			hspace: {
 				deprecated: true,
-			},
-			inputmode: {
-				enum: ["none", "text", "decimal", "numeric", "tel", "search", "email", "url"],
 			},
 			ismap: {
 				deprecated: true,
