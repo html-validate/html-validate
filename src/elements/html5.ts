@@ -296,7 +296,7 @@ export default {
 			},
 			style: {},
 			tabindex: {
-				enum: ["/-?\\d+/"],
+				enum: [validInteger],
 			},
 			title: {},
 			translate: {

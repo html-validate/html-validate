@@ -238,7 +238,7 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "tabindex": {
       "enum": [
         {
-          "name": "/^-?\\d+$/",
+          "name": "a integer",
           "pattern": /\\^-\\?\\\\d\\+\\$/,
         },
       ],
@@ -534,7 +534,7 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     "tabindex": {
       "enum": [
         {
-          "name": "/^-?\\d+$/",
+          "name": "a integer",
           "pattern": /\\^-\\?\\\\d\\+\\$/,
         },
       ],
