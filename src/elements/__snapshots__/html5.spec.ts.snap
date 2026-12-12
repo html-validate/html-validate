@@ -23573,25 +23573,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 126,
+        "line": 128,
         "message": "Prefer to use the native <button> element",
-        "offset": 2648,
+        "offset": 2687,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(82)",
+        "selector": "p:nth-child(84)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 133,
+        "line": 135,
         "message": "Inline style is not allowed",
-        "offset": 2757,
+        "offset": 2796,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(85)",
+        "selector": "p:nth-child(87)",
         "severity": 2,
         "size": 19,
       },
@@ -23608,6 +23608,8 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p id="foo"></p>
 <p id="foo_123-bar"></p>
 <p inert></p>
+<p inert=""></p>
+<p inert="inert"></p>
 <p hidden></p>
 <p hidden=""></p>
 <p hidden="hidden"></p>
