@@ -17384,11 +17384,13 @@ exports[`HTML elements <nextid> invalid markup 1`] = `
       {
         "column": 2,
         "context": {
+          "documentation": "Use GUIDs instead.",
+          "message": "use GUIDs instead",
           "source": "html32",
           "tagName": "nextid",
         },
         "line": 2,
-        "message": "<nextid> is deprecated",
+        "message": "<nextid> is deprecated: use GUIDs instead",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",

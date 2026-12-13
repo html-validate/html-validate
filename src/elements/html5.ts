@@ -2545,6 +2545,8 @@ export default {
 
 	nextid: {
 		deprecated: {
+			message: "use GUIDs instead",
+			documentation: "Use GUIDs instead.",
 			source: "html32",
 		},
 	},
