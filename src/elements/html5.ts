@@ -769,6 +769,7 @@ export default {
 	},
 
 	basefont: {
+		void: true,
 		deprecated: {
 			message: "use CSS instead",
 			documentation: "Use CSS `font-size` property instead.",

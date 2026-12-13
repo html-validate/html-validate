@@ -2503,7 +2503,7 @@ exports[`HTML elements <base> valid markup 1`] = `[]`;
 exports[`HTML elements <basefont> invalid markup 1`] = `
 [
   {
-    "errorCount": 1,
+    "errorCount": 2,
     "filePath": "test-files/elements/basefont-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -2522,9 +2522,22 @@ exports[`HTML elements <basefont> invalid markup 1`] = `
         "related": [],
         "ruleId": "deprecated",
         "ruleUrl": "https://html-validate.org/rules/deprecated.html",
-        "selector": "basefont",
+        "selector": "basefont:nth-child(1)",
         "severity": 2,
         "size": 8,
+      },
+      {
+        "column": 12,
+        "context": "basefont",
+        "line": 6,
+        "message": "End tag for <basefont> must be omitted",
+        "offset": 132,
+        "related": [],
+        "ruleId": "void-content",
+        "ruleUrl": "https://html-validate.org/rules/void-content.html",
+        "selector": null,
+        "severity": 2,
+        "size": 9,
       },
     ],
     "source": "",
