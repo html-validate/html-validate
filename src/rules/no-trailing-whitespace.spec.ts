@@ -29,7 +29,7 @@ describe("rule no-trailing-whitespace", () => {
 			const markup = /* RAW */ `<p>  ${newline}</p>`;
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeInvalid();
-			expect(report).toHaveError("no-trailing-whitespace", "Trailing whitespace");
+			expect(report).toMatchCodeframe();
 		});
 
 		it("should report error when empty line have trailing whitespace", async () => {
@@ -37,7 +37,7 @@ describe("rule no-trailing-whitespace", () => {
 			const markup = /* RAW */ `<p>${newline}  ${newline}</p>`;
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeInvalid();
-			expect(report).toHaveError("no-trailing-whitespace", "Trailing whitespace");
+			expect(report).toMatchCodeframe();
 		});
 
 		it("should report error for both tabs and spaces", async () => {
@@ -45,10 +45,7 @@ describe("rule no-trailing-whitespace", () => {
 			const markup = /* RAW */ ` <p>\n  \n\t\n</p> `;
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeInvalid();
-			expect(report).toHaveErrors([
-				["no-trailing-whitespace", "Trailing whitespace"],
-				["no-trailing-whitespace", "Trailing whitespace"],
-			]);
+			expect(report).toMatchCodeframe();
 		});
 
 		it("should remove trailing whitespace but keep the newline", async () => {

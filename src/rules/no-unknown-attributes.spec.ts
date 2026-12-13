@@ -135,10 +135,12 @@ describe("rule no-unknown-attributes", () => {
 			const markup = /* HTML */ `<div ARIA-HIDEN="true"></div>`;
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeInvalid();
-			expect(report).toHaveError(
-				"no-unknown-attributes",
-				`Attribute "ARIA-HIDEN" is not a known WAI-ARIA state or property (aria-1.2)`,
-			);
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "ARIA-HIDEN" is not a known WAI-ARIA state or property (aria-1.2) (no-unknown-attributes)
+				> 1 | <div ARIA-HIDEN="true"></div>
+				    |      ^^^^^^^^^^
+				Selector: div"
+			`);
 		});
 
 		it("attribute not defined by configured WAI-ARIA version", async () => {
@@ -146,10 +148,12 @@ describe("rule no-unknown-attributes", () => {
 			const markup = /* HTML */ `<div aria-description="lorem ipsum"></div>`;
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeInvalid();
-			expect(report).toHaveError(
-				"no-unknown-attributes",
-				`Attribute "aria-description" is not a known WAI-ARIA state or property (aria-1.2)`,
-			);
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "aria-description" is not a known WAI-ARIA state or property (aria-1.2) (no-unknown-attributes)
+				> 1 | <div aria-description="lorem ipsum"></div>
+				    |      ^^^^^^^^^^^^^^^^
+				Selector: div"
+			`);
 		});
 	});
 
