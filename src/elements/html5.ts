@@ -2344,6 +2344,8 @@ export default {
 
 	listing: {
 		deprecated: {
+			message: "use <pre> and <code> instead",
+			documentation: "Use the `<pre>` and `<code>` elements instead.",
 			source: "html32",
 		},
 	},

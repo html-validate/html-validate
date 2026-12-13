@@ -16193,11 +16193,13 @@ exports[`HTML elements <listing> invalid markup 1`] = `
       {
         "column": 2,
         "context": {
+          "documentation": "Use the \`<pre>\` and \`<code>\` elements instead.",
+          "message": "use <pre> and <code> instead",
           "source": "html32",
           "tagName": "listing",
         },
         "line": 2,
-        "message": "<listing> is deprecated",
+        "message": "<listing> is deprecated: use <pre> and <code> instead",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",
