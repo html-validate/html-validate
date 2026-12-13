@@ -10,8 +10,8 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "accesskey": {
       "enum": [
         {
-          "name": "/./u",
-          "pattern": /\\./u,
+          "name": "a single character",
+          "pattern": /\\^\\.\\$/u,
         },
       ],
       "list": true,
@@ -121,11 +121,15 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
       "enum": [
         "true",
         "false",
+        "plaintext-only",
       ],
       "omit": true,
     },
     "contextmenu": {
       "deprecated": true,
+    },
+    "customelementregistry": {
+      "boolean": true,
     },
     "datafld": {
       "deprecated": true,
@@ -148,6 +152,9 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
         "true",
         "false",
       ],
+    },
+    "dropzone": {
+      "deprecated": true,
     },
     "enterkeyhint": {
       "enum": [
@@ -205,13 +212,25 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "is": {},
     "itemid": {},
     "itemprop": {},
-    "itemref": {},
+    "itemref": {
+      "enum": [
+        {
+          "name": "a valid id",
+          "pattern": /\\^\\\\S\\+\\$/,
+        },
+      ],
+      "list": true,
+      "reference": "id",
+    },
     "itemscope": {
       "boolean": true,
     },
     "itemtype": {},
     "lang": {},
     "nonce": {},
+    "onshow": {
+      "deprecated": true,
+    },
     "part": {},
     "popover": {
       "enum": [
@@ -234,7 +253,7 @@ exports[`parser should postprocess elements allow modify element metadata 1`] = 
     "tabindex": {
       "enum": [
         {
-          "name": "/^-?\\d+$/",
+          "name": "a integer",
           "pattern": /\\^-\\?\\\\d\\+\\$/,
         },
       ],
@@ -314,8 +333,8 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     "accesskey": {
       "enum": [
         {
-          "name": "/./u",
-          "pattern": /\\./u,
+          "name": "a single character",
+          "pattern": /\\^\\.\\$/u,
         },
       ],
       "list": true,
@@ -422,11 +441,15 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
       "enum": [
         "true",
         "false",
+        "plaintext-only",
       ],
       "omit": true,
     },
     "contextmenu": {
       "deprecated": true,
+    },
+    "customelementregistry": {
+      "boolean": true,
     },
     "dir": {
       "enum": [
@@ -440,6 +463,9 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
         "true",
         "false",
       ],
+    },
+    "dropzone": {
+      "deprecated": true,
     },
     "enterkeyhint": {
       "enum": [
@@ -497,13 +523,25 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     "is": {},
     "itemid": {},
     "itemprop": {},
-    "itemref": {},
+    "itemref": {
+      "enum": [
+        {
+          "name": "a valid id",
+          "pattern": /\\^\\\\S\\+\\$/,
+        },
+      ],
+      "list": true,
+      "reference": "id",
+    },
     "itemscope": {
       "boolean": true,
     },
     "itemtype": {},
     "lang": {},
     "nonce": {},
+    "onshow": {
+      "deprecated": true,
+    },
     "part": {},
     "popover": {
       "enum": [
@@ -526,7 +564,7 @@ exports[`parser should postprocess elements allow modify element metadata 2`] = 
     "tabindex": {
       "enum": [
         {
-          "name": "/^-?\\d+$/",
+          "name": "a integer",
           "pattern": /\\^-\\?\\\\d\\+\\$/,
         },
       ],

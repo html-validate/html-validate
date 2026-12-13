@@ -19,11 +19,35 @@
 <p tabindex=""></p>
 <p tabindex="foobar"></p>
 <p tabindex="foobar4u"></p>
+<p tabindex="+1"></p>
+<p tabindex="1.5"></p>
 
 <p contextmenu="foobar"></p>
 
+<!-- should not allow obsolete onshow attribute -->
+<p onshow="foobar()"></p>
+
+<!-- should not allow obsolete dropzone attribute -->
+<p dropzone="copy"></p>
+
 <!-- invalid value -->
 <div spellcheck="invalid"></div>
+
+<!-- should not allow accesskey tokens longer than one code point -->
+<p accesskey="foo"></p>
+<p accesskey="a bar"></p>
+
+<!-- should not allow empty aria id reference attributes -->
+<div role="group" aria-activedescendant=""></div>
+<p aria-details=""></p>
+<div role="radiogroup" aria-errormessage=""></div>
+
+<!-- should not allow multiple ids in single id reference attributes -->
+<p id="aria-ref-1"></p>
+<p id="aria-ref-2"></p>
+<div role="group" aria-activedescendant="aria-ref-1 aria-ref-2"></div>
+<p aria-details="aria-ref-1 aria-ref-2"></p>
+<div role="radiogroup" aria-errormessage="aria-ref-1 aria-ref-2"></div>
 
 <!-- invalid autocapitalize value -->
 <p autocapitalize="invalid"></p>
@@ -33,6 +57,9 @@
 
 <!-- invalid autofocus value (boolean attribute) -->
 <p autofocus="foobar"></p>
+
+<!-- should not allow customelementregistry with a value (boolean attribute) -->
+<div customelementregistry="foobar"></div>
 
 <!-- invalid enterkeyhint value -->
 <p enterkeyhint="invalid"></p>
@@ -47,6 +74,13 @@
 
 <!-- invalid inputmode value -->
 <p inputmode="invalid"></p>
+
+<!-- should not allow itemscope with a value (boolean attribute) -->
+<div itemscope="foobar"></div>
+
+<!-- should not allow itemref referencing a missing element -->
+<p id="itemref-1"></p>
+<div itemscope itemref="itemref-1 itemref-missing"></div>
 
 <!-- invalid popover value -->
 <div popover="invalid"></div>

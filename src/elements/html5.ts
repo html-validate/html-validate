@@ -13,6 +13,12 @@ const {
 } = metadataHelper;
 
 /** @internal */
+export const validAccessKey = {
+	name: "a single character",
+	pattern: /^.$/u,
+} satisfies MetaAttributeNamedRegex;
+
+/** @internal */
 export const validId = {
 	name: "a valid id",
 	pattern: /^\S+$/,
@@ -165,7 +171,7 @@ export default {
 	"*": {
 		attributes: {
 			accesskey: {
-				enum: [/./u],
+				enum: [validAccessKey],
 				list: true,
 			},
 			"aria-activedescendant": {
@@ -219,10 +225,14 @@ export default {
 			class: {},
 			contenteditable: {
 				omit: true,
-				enum: ["true", "false"],
+				enum: ["true", "false", "plaintext-only"],
 			},
 			contextmenu: {
 				deprecated: true,
+			},
+			/* https://html.spec.whatwg.org/multipage/custom-elements.html#the-customelementregistry-attribute */
+			customelementregistry: {
+				boolean: true,
 			},
 			"data-*": {},
 			dir: {
@@ -230,6 +240,10 @@ export default {
 			},
 			draggable: {
 				enum: ["true", "false"],
+			},
+			/* https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features */
+			dropzone: {
+				deprecated: true,
 			},
 			enterkeyhint: {
 				enum: ["enter", "done", "go", "next", "previous", "search", "send"],
@@ -261,7 +275,11 @@ export default {
 			/* microdata */
 			itemprop: {},
 			/* microdata */
-			itemref: {},
+			itemref: {
+				list: true,
+				enum: [validId],
+				reference: "id",
+			},
 			/* microdata */
 			itemscope: {
 				boolean: true,
@@ -271,6 +289,10 @@ export default {
 			lang: {},
 			nonce: {},
 			"on*": {},
+			/* https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features */
+			onshow: {
+				deprecated: true,
+			},
 			/* css-shadow */
 			part: {},
 			popover: {
@@ -286,7 +308,7 @@ export default {
 			},
 			style: {},
 			tabindex: {
-				enum: ["/-?\\d+/"],
+				enum: [validInteger],
 			},
 			title: {},
 			translate: {
@@ -889,9 +911,6 @@ export default {
 		labelable: true,
 		submitButton: isButtonSubmitButton,
 		attributes: {
-			autofocus: {
-				boolean: true,
-			},
 			command: {
 				enum: [
 					"toggle-popover",
@@ -1815,13 +1834,7 @@ export default {
 				boolean: true,
 			},
 			alt: {},
-			autocapitalize: {
-				enum: ["off", "none", "on", "sentences", "words", "characters"],
-			},
 			autocomplete: {},
-			autofocus: {
-				boolean: true,
-			},
 			capture: {
 				omit: true,
 				enum: ["environment", "user"],
@@ -1882,9 +1895,6 @@ export default {
 			},
 			hspace: {
 				deprecated: true,
-			},
-			inputmode: {
-				enum: ["none", "text", "decimal", "numeric", "tel", "search", "email", "url"],
 			},
 			ismap: {
 				deprecated: true,
@@ -3038,9 +3048,6 @@ export default {
 		labelable: true,
 		attributes: {
 			autocomplete: {},
-			autofocus: {
-				boolean: true,
-			},
 			disabled: {
 				boolean: true,
 			},
@@ -3466,9 +3473,6 @@ export default {
 		labelable: true,
 		attributes: {
 			autocomplete: {},
-			autofocus: {
-				boolean: true,
-			},
 			cols: {
 				enum: [validPositiveInteger],
 			},

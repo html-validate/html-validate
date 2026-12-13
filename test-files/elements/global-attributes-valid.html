@@ -2,6 +2,7 @@
 <p contenteditable=""></p>
 <p contenteditable="true"></p>
 <p contenteditable="false"></p>
+<p contenteditable="plaintext-only"></p>
 <p dir="ltr"></p>
 <p dir="rtl"></p>
 <p dir="auto"></p>
@@ -10,6 +11,8 @@
 <p id="foo"></p>
 <p id="foo_123-bar"></p>
 <p inert></p>
+<p inert=""></p>
+<p inert="inert"></p>
 <p hidden></p>
 <p hidden=""></p>
 <p hidden="hidden"></p>
@@ -17,6 +20,7 @@
 <p tabindex="0"></p>
 <p tabindex="12"></p>
 <p tabindex="-1"></p>
+<div spellcheck></div>
 <div spellcheck=""></div>
 <div spellcheck="true"></div>
 <div spellcheck="false"></div>
@@ -24,6 +28,29 @@
 <!-- accesskey -->
 <p accesskey="a"></p>
 <p accesskey="b c"></p>
+<p accesskey="å"></p>
+<p accesskey="😀"></p>
+
+<!-- should allow aria id reference attributes referencing existing elements -->
+<p id="aria-ref-1"></p>
+<p id="aria-ref-2"></p>
+<div role="group" aria-activedescendant="aria-ref-1"></div>
+<p aria-controls="aria-ref-1"></p>
+<p aria-controls="aria-ref-1 aria-ref-2"></p>
+<p aria-describedby="aria-ref-1"></p>
+<p aria-describedby="aria-ref-1 aria-ref-2"></p>
+<p aria-details="aria-ref-1"></p>
+<div role="radiogroup" aria-errormessage="aria-ref-1"></div>
+<p aria-flowto="aria-ref-1"></p>
+<p aria-flowto="aria-ref-1 aria-ref-2"></p>
+<div role="group" aria-labelledby="aria-ref-1"></div>
+<div role="group" aria-labelledby="aria-ref-1 aria-ref-2"></div>
+<p aria-owns="aria-ref-1"></p>
+<p aria-owns="aria-ref-1 aria-ref-2"></p>
+
+<!-- should allow other aria attributes -->
+<p aria-hidden="true"></p>
+<div role="group" aria-label="foobar"></div>
 
 <!-- autocapitalize -->
 <p autocapitalize="off"></p>
@@ -42,10 +69,21 @@
 <!-- autofocus -->
 <p autofocus></p>
 <p autofocus=""></p>
+<p autofocus="autofocus"></p>
 
 <!-- class -->
 <p class="foo"></p>
 <p class="foo bar"></p>
+
+<!-- should allow customelementregistry as boolean attribute -->
+<div customelementregistry></div>
+<div customelementregistry=""></div>
+<div customelementregistry="customelementregistry"></div>
+
+<!-- should allow custom data attributes -->
+<p data-foo></p>
+<p data-foo="bar"></p>
+<p data-foo-bar="baz"></p>
 
 <!-- enterkeyhint -->
 <p enterkeyhint="enter"></p>
@@ -68,6 +106,7 @@
 <!-- headingreset -->
 <p headingreset></p>
 <p headingreset=""></p>
+<p headingreset="headingreset"></p>
 
 <!-- inputmode -->
 <p inputmode="none"></p>
@@ -90,11 +129,15 @@
 <p itemprop="name age"></p>
 
 <!-- itemref -->
-<div itemscope itemref="id1 id2"></div>
+<p id="itemref-1"></p>
+<p id="itemref-2"></p>
+<div itemscope itemref="itemref-1"></div>
+<div itemscope itemref="itemref-1 itemref-2"></div>
 
 <!-- itemscope -->
 <div itemscope></div>
 <div itemscope=""></div>
+<div itemscope="itemscope"></div>
 
 <!-- itemtype -->
 <div itemscope itemtype="https://schema.org/Person"></div>
@@ -102,9 +145,18 @@
 <!-- lang -->
 <p lang="en"></p>
 <p lang="en-US"></p>
+<p lang=""></p>
+
+<!-- should allow xml:lang together with lang -->
+<p lang="en" xml:lang="en"></p>
 
 <!-- nonce -->
 <p nonce="abc123"></p>
+
+<!-- should allow event handler attributes -->
+<p onclick="foobar()"></p>
+<p onbeforetoggle="foobar()"></p>
+<p onscrollend="foobar()"></p>
 
 <!-- part -->
 <p part="foo"></p>

@@ -22791,7 +22791,7 @@ exports[`HTML elements <xmp> valid markup 1`] = `[]`;
 exports[`HTML elements global attributes invalid markup 1`] = `
 [
   {
-    "errorCount": 29,
+    "errorCount": 47,
     "filePath": "test-files/elements/global-attributes-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -22803,6 +22803,7 @@ exports[`HTML elements global attributes invalid markup 1`] = `
             "enum": [
               "true",
               "false",
+              "plaintext-only",
             ],
           },
           "attribute": "contenteditable",
@@ -23044,7 +23045,7 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "allowed": {
             "enum": [
               {
-                "name": "/^-?\\d+$/",
+                "name": "a integer",
                 "pattern": /\\^-\\?\\\\d\\+\\$/,
               },
             ],
@@ -23069,7 +23070,7 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "allowed": {
             "enum": [
               {
-                "name": "/^-?\\d+$/",
+                "name": "a integer",
                 "pattern": /\\^-\\?\\\\d\\+\\$/,
               },
             ],
@@ -23094,7 +23095,7 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "allowed": {
             "enum": [
               {
-                "name": "/^-?\\d+$/",
+                "name": "a integer",
                 "pattern": /\\^-\\?\\\\d\\+\\$/,
               },
             ],
@@ -23114,16 +23115,90 @@ exports[`HTML elements global attributes invalid markup 1`] = `
         "size": 8,
       },
       {
-        "column": 4,
+        "column": 14,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a integer",
+                "pattern": /\\^-\\?\\\\d\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "tabindex",
+          "element": "p",
+          "value": "+1",
+        },
+        "line": 22,
+        "message": "Attribute "tabindex" has invalid value "+1"",
+        "offset": 466,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "p:nth-child(13)",
+        "severity": 2,
+        "size": 2,
+      },
+      {
+        "column": 14,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a integer",
+                "pattern": /\\^-\\?\\\\d\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "tabindex",
+          "element": "p",
+          "value": "1.5",
+        },
         "line": 23,
+        "message": "Attribute "tabindex" has invalid value "1.5"",
+        "offset": 488,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "p:nth-child(14)",
+        "severity": 2,
+        "size": 3,
+      },
+      {
+        "column": 4,
+        "line": 25,
         "message": "Attribute "contextmenu" is deprecated on <p> element",
-        "offset": 457,
+        "offset": 502,
         "related": [],
         "ruleId": "no-deprecated-attr",
         "ruleUrl": "https://html-validate.org/rules/no-deprecated-attr.html",
-        "selector": "p:nth-child(13)",
+        "selector": "p:nth-child(15)",
         "severity": 2,
         "size": 11,
+      },
+      {
+        "column": 4,
+        "line": 28,
+        "message": "Attribute "onshow" is deprecated on <p> element",
+        "offset": 584,
+        "related": [],
+        "ruleId": "no-deprecated-attr",
+        "ruleUrl": "https://html-validate.org/rules/no-deprecated-attr.html",
+        "selector": "p:nth-child(16)",
+        "severity": 2,
+        "size": 6,
+      },
+      {
+        "column": 4,
+        "line": 31,
+        "message": "Attribute "dropzone" is deprecated on <p> element",
+        "offset": 665,
+        "related": [],
+        "ruleId": "no-deprecated-attr",
+        "ruleUrl": "https://html-validate.org/rules/no-deprecated-attr.html",
+        "selector": "p:nth-child(17)",
+        "severity": 2,
+        "size": 8,
       },
       {
         "column": 18,
@@ -23138,15 +23213,265 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "div",
           "value": "invalid",
         },
-        "line": 26,
+        "line": 34,
         "message": "Attribute "spellcheck" has invalid value "invalid"",
-        "offset": 524,
+        "offset": 727,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "div:nth-child(14)",
+        "selector": "div:nth-child(18)",
         "severity": 2,
         "size": 7,
+      },
+      {
+        "column": 15,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a single character",
+                "pattern": /\\^\\.\\$/u,
+              },
+            ],
+            "list": true,
+          },
+          "attribute": "accesskey",
+          "element": "p",
+          "value": "foo",
+        },
+        "line": 37,
+        "message": "Attribute "accesskey" has invalid value "foo"",
+        "offset": 828,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "p:nth-child(19)",
+        "severity": 2,
+        "size": 3,
+      },
+      {
+        "column": 17,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a single character",
+                "pattern": /\\^\\.\\$/u,
+              },
+            ],
+            "list": true,
+          },
+          "attribute": "accesskey",
+          "element": "p",
+          "value": "bar",
+        },
+        "line": 38,
+        "message": "Attribute "accesskey" has invalid value "bar"",
+        "offset": 854,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "p:nth-child(20)",
+        "severity": 2,
+        "size": 3,
+      },
+      {
+        "column": 19,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a valid id",
+                "pattern": /\\^\\\\S\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "aria-activedescendant",
+          "element": "div",
+          "value": "",
+        },
+        "line": 41,
+        "message": "Attribute "aria-activedescendant" has invalid value """,
+        "offset": 944,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(21)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
+        "column": 4,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a valid id",
+                "pattern": /\\^\\\\S\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "aria-details",
+          "element": "p",
+          "value": "",
+        },
+        "line": 42,
+        "message": "Attribute "aria-details" has invalid value """,
+        "offset": 979,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "p:nth-child(22)",
+        "severity": 2,
+        "size": 12,
+      },
+      {
+        "column": 24,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a valid id",
+                "pattern": /\\^\\\\S\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "aria-errormessage",
+          "element": "div",
+          "value": "",
+        },
+        "line": 43,
+        "message": "Attribute "aria-errormessage" has invalid value """,
+        "offset": 1023,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(23)",
+        "severity": 2,
+        "size": 17,
+      },
+      {
+        "column": 42,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a valid id",
+                "pattern": /\\^\\\\S\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "aria-activedescendant",
+          "element": "div",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 48,
+        "message": "Attribute "aria-activedescendant" has invalid value "aria-ref-1 aria-ref-2"",
+        "offset": 1214,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(26)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
+        "column": 42,
+        "context": {
+          "key": "aria-activedescendant",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 48,
+        "message": "Element references missing id "aria-ref-1 aria-ref-2"",
+        "offset": 1214,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "div:nth-child(26)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
+        "column": 18,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a valid id",
+                "pattern": /\\^\\\\S\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "aria-details",
+          "element": "p",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 49,
+        "message": "Attribute "aria-details" has invalid value "aria-ref-1 aria-ref-2"",
+        "offset": 1261,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "p:nth-child(27)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
+        "column": 18,
+        "context": {
+          "key": "aria-details",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 49,
+        "message": "Element references missing id "aria-ref-1 aria-ref-2"",
+        "offset": 1261,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "p:nth-child(27)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
+        "column": 43,
+        "context": {
+          "allowed": {
+            "enum": [
+              {
+                "name": "a valid id",
+                "pattern": /\\^\\\\S\\+\\$/,
+              },
+            ],
+          },
+          "attribute": "aria-errormessage",
+          "element": "div",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 50,
+        "message": "Attribute "aria-errormessage" has invalid value "aria-ref-1 aria-ref-2"",
+        "offset": 1331,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(28)",
+        "severity": 2,
+        "size": 21,
+      },
+      {
+        "column": 43,
+        "context": {
+          "key": "aria-errormessage",
+          "value": "aria-ref-1 aria-ref-2",
+        },
+        "line": 50,
+        "message": "Element references missing id "aria-ref-1 aria-ref-2"",
+        "offset": 1331,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "div:nth-child(28)",
+        "severity": 2,
+        "size": 21,
       },
       {
         "column": 20,
@@ -23165,13 +23490,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 29,
+        "line": 53,
         "message": "Attribute "autocapitalize" has invalid value "invalid"",
-        "offset": 598,
+        "offset": 1419,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(15)",
+        "selector": "p:nth-child(29)",
         "severity": 2,
         "size": 7,
       },
@@ -23188,13 +23513,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 32,
+        "line": 56,
         "message": "Attribute "autocorrect" has invalid value "invalid"",
-        "offset": 664,
+        "offset": 1485,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(16)",
+        "selector": "p:nth-child(30)",
         "severity": 2,
         "size": 7,
       },
@@ -23208,13 +23533,33 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "foobar",
         },
-        "line": 35,
+        "line": 59,
         "message": "Attribute "autofocus" has invalid value "foobar"",
-        "offset": 746,
+        "offset": 1567,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(17)",
+        "selector": "p:nth-child(31)",
+        "severity": 2,
+        "size": 6,
+      },
+      {
+        "column": 29,
+        "context": {
+          "allowed": {
+            "boolean": true,
+          },
+          "attribute": "customelementregistry",
+          "element": "div",
+          "value": "foobar",
+        },
+        "line": 62,
+        "message": "Attribute "customelementregistry" has invalid value "foobar"",
+        "offset": 1690,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(32)",
         "severity": 2,
         "size": 6,
       },
@@ -23236,13 +23581,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 38,
+        "line": 65,
         "message": "Attribute "enterkeyhint" has invalid value "invalid"",
-        "offset": 813,
+        "offset": 1759,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(18)",
+        "selector": "p:nth-child(33)",
         "severity": 2,
         "size": 7,
       },
@@ -23261,13 +23606,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "9",
         },
-        "line": 41,
+        "line": 68,
         "message": "Attribute "headingoffset" has invalid value "9"",
-        "offset": 897,
+        "offset": 1843,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(19)",
+        "selector": "p:nth-child(34)",
         "severity": 2,
         "size": 1,
       },
@@ -23286,13 +23631,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "-1",
         },
-        "line": 42,
+        "line": 69,
         "message": "Attribute "headingoffset" has invalid value "-1"",
-        "offset": 923,
+        "offset": 1869,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(20)",
+        "selector": "p:nth-child(35)",
         "severity": 2,
         "size": 2,
       },
@@ -23311,13 +23656,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "foobar",
         },
-        "line": 43,
+        "line": 70,
         "message": "Attribute "headingoffset" has invalid value "foobar"",
-        "offset": 950,
+        "offset": 1896,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(21)",
+        "selector": "p:nth-child(36)",
         "severity": 2,
         "size": 6,
       },
@@ -23331,13 +23676,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "foobar",
         },
-        "line": 46,
+        "line": 73,
         "message": "Attribute "headingreset" has invalid value "foobar"",
-        "offset": 1037,
+        "offset": 1983,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(22)",
+        "selector": "p:nth-child(37)",
         "severity": 2,
         "size": 6,
       },
@@ -23360,15 +23705,51 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 49,
+        "line": 76,
         "message": "Attribute "inputmode" has invalid value "invalid"",
-        "offset": 1098,
+        "offset": 2044,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(23)",
+        "selector": "p:nth-child(38)",
         "severity": 2,
         "size": 7,
+      },
+      {
+        "column": 17,
+        "context": {
+          "allowed": {
+            "boolean": true,
+          },
+          "attribute": "itemscope",
+          "element": "div",
+          "value": "foobar",
+        },
+        "line": 79,
+        "message": "Attribute "itemscope" has invalid value "foobar"",
+        "offset": 2144,
+        "related": [],
+        "ruleId": "attribute-allowed-values",
+        "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
+        "selector": "div:nth-child(39)",
+        "severity": 2,
+        "size": 6,
+      },
+      {
+        "column": 35,
+        "context": {
+          "key": "itemref",
+          "value": "itemref-missing",
+        },
+        "line": 83,
+        "message": "Element references missing id "itemref-missing"",
+        "offset": 2281,
+        "related": [],
+        "ruleId": "no-missing-references",
+        "ruleUrl": "https://html-validate.org/rules/no-missing-references.html",
+        "selector": "div:nth-child(41)",
+        "severity": 2,
+        "size": 15,
       },
       {
         "column": 15,
@@ -23384,13 +23765,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "div",
           "value": "invalid",
         },
-        "line": 52,
+        "line": 86,
         "message": "Attribute "popover" has invalid value "invalid"",
-        "offset": 1158,
+        "offset": 2351,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "div:nth-child(24)",
+        "selector": "div:nth-child(42)",
         "severity": 2,
         "size": 7,
       },
@@ -23407,13 +23788,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 55,
+        "line": 89,
         "message": "Attribute "translate" has invalid value "invalid"",
-        "offset": 1222,
+        "offset": 2415,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(25)",
+        "selector": "p:nth-child(43)",
         "severity": 2,
         "size": 7,
       },
@@ -23430,13 +23811,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "p",
           "value": "invalid",
         },
-        "line": 58,
+        "line": 92,
         "message": "Attribute "writingsuggestions" has invalid value "invalid"",
-        "offset": 1302,
+        "offset": 2495,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "p:nth-child(26)",
+        "selector": "p:nth-child(44)",
         "severity": 2,
         "size": 7,
       },
@@ -23455,13 +23836,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
           "element": "div",
           "value": "",
         },
-        "line": 61,
+        "line": 95,
         "message": "Attribute "xmlns" has invalid value """,
-        "offset": 1368,
+        "offset": 2561,
         "related": [],
         "ruleId": "attribute-allowed-values",
         "ruleUrl": "https://html-validate.org/rules/attribute-allowed-values.html",
-        "selector": "div:nth-child(27)",
+        "selector": "div:nth-child(45)",
         "severity": 2,
         "size": 5,
       },
@@ -23487,11 +23868,35 @@ exports[`HTML elements global attributes invalid markup 1`] = `
 <p tabindex=""></p>
 <p tabindex="foobar"></p>
 <p tabindex="foobar4u"></p>
+<p tabindex="+1"></p>
+<p tabindex="1.5"></p>
 
 <p contextmenu="foobar"></p>
 
+<!-- should not allow obsolete onshow attribute -->
+<p onshow="foobar()"></p>
+
+<!-- should not allow obsolete dropzone attribute -->
+<p dropzone="copy"></p>
+
 <!-- invalid value -->
 <div spellcheck="invalid"></div>
+
+<!-- should not allow accesskey tokens longer than one code point -->
+<p accesskey="foo"></p>
+<p accesskey="a bar"></p>
+
+<!-- should not allow empty aria id reference attributes -->
+<div role="group" aria-activedescendant=""></div>
+<p aria-details=""></p>
+<div role="radiogroup" aria-errormessage=""></div>
+
+<!-- should not allow multiple ids in single id reference attributes -->
+<p id="aria-ref-1"></p>
+<p id="aria-ref-2"></p>
+<div role="group" aria-activedescendant="aria-ref-1 aria-ref-2"></div>
+<p aria-details="aria-ref-1 aria-ref-2"></p>
+<div role="radiogroup" aria-errormessage="aria-ref-1 aria-ref-2"></div>
 
 <!-- invalid autocapitalize value -->
 <p autocapitalize="invalid"></p>
@@ -23501,6 +23906,9 @@ exports[`HTML elements global attributes invalid markup 1`] = `
 
 <!-- invalid autofocus value (boolean attribute) -->
 <p autofocus="foobar"></p>
+
+<!-- should not allow customelementregistry with a value (boolean attribute) -->
+<div customelementregistry="foobar"></div>
 
 <!-- invalid enterkeyhint value -->
 <p enterkeyhint="invalid"></p>
@@ -23515,6 +23923,13 @@ exports[`HTML elements global attributes invalid markup 1`] = `
 
 <!-- invalid inputmode value -->
 <p inputmode="invalid"></p>
+
+<!-- should not allow itemscope with a value (boolean attribute) -->
+<div itemscope="foobar"></div>
+
+<!-- should not allow itemref referencing a missing element -->
+<p id="itemref-1"></p>
+<div itemscope itemref="itemref-1 itemref-missing"></div>
 
 <!-- invalid popover value -->
 <div popover="invalid"></div>
@@ -23550,25 +23965,25 @@ exports[`HTML elements global attributes valid markup 1`] = `
           ],
           "role": "button",
         },
-        "line": 121,
+        "line": 173,
         "message": "Prefer to use the native <button> element",
-        "offset": 2453,
+        "offset": 4187,
         "related": [],
         "ruleId": "prefer-native-element",
         "ruleUrl": "https://html-validate.org/rules/prefer-native-element.html",
-        "selector": "p:nth-child(79)",
+        "selector": "p:nth-child(119)",
         "severity": 2,
         "size": 13,
       },
       {
         "column": 4,
-        "line": 128,
+        "line": 180,
         "message": "Inline style is not allowed",
-        "offset": 2562,
+        "offset": 4296,
         "related": [],
         "ruleId": "no-inline-style",
         "ruleUrl": "https://html-validate.org/rules/no-inline-style.html",
-        "selector": "p:nth-child(82)",
+        "selector": "p:nth-child(122)",
         "severity": 2,
         "size": 19,
       },
@@ -23577,6 +23992,7 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p contenteditable=""></p>
 <p contenteditable="true"></p>
 <p contenteditable="false"></p>
+<p contenteditable="plaintext-only"></p>
 <p dir="ltr"></p>
 <p dir="rtl"></p>
 <p dir="auto"></p>
@@ -23585,6 +24001,8 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p id="foo"></p>
 <p id="foo_123-bar"></p>
 <p inert></p>
+<p inert=""></p>
+<p inert="inert"></p>
 <p hidden></p>
 <p hidden=""></p>
 <p hidden="hidden"></p>
@@ -23592,6 +24010,7 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p tabindex="0"></p>
 <p tabindex="12"></p>
 <p tabindex="-1"></p>
+<div spellcheck></div>
 <div spellcheck=""></div>
 <div spellcheck="true"></div>
 <div spellcheck="false"></div>
@@ -23599,6 +24018,29 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <!-- accesskey -->
 <p accesskey="a"></p>
 <p accesskey="b c"></p>
+<p accesskey="å"></p>
+<p accesskey="😀"></p>
+
+<!-- should allow aria id reference attributes referencing existing elements -->
+<p id="aria-ref-1"></p>
+<p id="aria-ref-2"></p>
+<div role="group" aria-activedescendant="aria-ref-1"></div>
+<p aria-controls="aria-ref-1"></p>
+<p aria-controls="aria-ref-1 aria-ref-2"></p>
+<p aria-describedby="aria-ref-1"></p>
+<p aria-describedby="aria-ref-1 aria-ref-2"></p>
+<p aria-details="aria-ref-1"></p>
+<div role="radiogroup" aria-errormessage="aria-ref-1"></div>
+<p aria-flowto="aria-ref-1"></p>
+<p aria-flowto="aria-ref-1 aria-ref-2"></p>
+<div role="group" aria-labelledby="aria-ref-1"></div>
+<div role="group" aria-labelledby="aria-ref-1 aria-ref-2"></div>
+<p aria-owns="aria-ref-1"></p>
+<p aria-owns="aria-ref-1 aria-ref-2"></p>
+
+<!-- should allow other aria attributes -->
+<p aria-hidden="true"></p>
+<div role="group" aria-label="foobar"></div>
 
 <!-- autocapitalize -->
 <p autocapitalize="off"></p>
@@ -23617,10 +24059,21 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <!-- autofocus -->
 <p autofocus></p>
 <p autofocus=""></p>
+<p autofocus="autofocus"></p>
 
 <!-- class -->
 <p class="foo"></p>
 <p class="foo bar"></p>
+
+<!-- should allow customelementregistry as boolean attribute -->
+<div customelementregistry></div>
+<div customelementregistry=""></div>
+<div customelementregistry="customelementregistry"></div>
+
+<!-- should allow custom data attributes -->
+<p data-foo></p>
+<p data-foo="bar"></p>
+<p data-foo-bar="baz"></p>
 
 <!-- enterkeyhint -->
 <p enterkeyhint="enter"></p>
@@ -23643,6 +24096,7 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <!-- headingreset -->
 <p headingreset></p>
 <p headingreset=""></p>
+<p headingreset="headingreset"></p>
 
 <!-- inputmode -->
 <p inputmode="none"></p>
@@ -23665,11 +24119,15 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <p itemprop="name age"></p>
 
 <!-- itemref -->
-<div itemscope itemref="id1 id2"></div>
+<p id="itemref-1"></p>
+<p id="itemref-2"></p>
+<div itemscope itemref="itemref-1"></div>
+<div itemscope itemref="itemref-1 itemref-2"></div>
 
 <!-- itemscope -->
 <div itemscope></div>
 <div itemscope=""></div>
+<div itemscope="itemscope"></div>
 
 <!-- itemtype -->
 <div itemscope itemtype="https://schema.org/Person"></div>
@@ -23677,9 +24135,18 @@ exports[`HTML elements global attributes valid markup 1`] = `
 <!-- lang -->
 <p lang="en"></p>
 <p lang="en-US"></p>
+<p lang=""></p>
+
+<!-- should allow xml:lang together with lang -->
+<p lang="en" xml:lang="en"></p>
 
 <!-- nonce -->
 <p nonce="abc123"></p>
+
+<!-- should allow event handler attributes -->
+<p onclick="foobar()"></p>
+<p onbeforetoggle="foobar()"></p>
+<p onscrollend="foobar()"></p>
 
 <!-- part -->
 <p part="foo"></p>
