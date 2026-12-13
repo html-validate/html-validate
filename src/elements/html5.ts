@@ -2895,8 +2895,8 @@ export default {
 
 	plaintext: {
 		deprecated: {
-			message: "use <pre> or CSS instead",
-			documentation: "Use the `<pre>` element or use CSS to set a monospace font.",
+			message: "use the text/plain MIME type instead",
+			documentation: "Serve the content with the `text/plain` MIME type instead.",
 			source: "html2",
 		},
 	},
