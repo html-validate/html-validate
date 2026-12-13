@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
 import { processAttribute } from "../transform/mocks/attribute";
-import { type RuleContext, DEFAULT_PATTERN } from "./attr-pattern";
+import { type RuleContext } from "./attr-pattern";
 
 describe("rule attr-pattern", () => {
 	let htmlvalidate: HtmlValidate;
@@ -43,18 +43,17 @@ describe("rule attr-pattern", () => {
 			expect(report).toBeValid();
 		});
 
-		it.each`
-			attr         | description
-			${"foo_bar"} | ${"underscore"}
-		`("should report error when attribute has $description", async ({ attr }) => {
+		it("should report error when attribute has underscore", async () => {
 			expect.assertions(2);
-			const markup = `<div ${attr}></div>`;
+			const markup = "<div foo_bar></div>";
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeInvalid();
-			expect(report).toHaveError(
-				"attr-pattern",
-				`Attribute "${attr}" should match /${DEFAULT_PATTERN}/`,
-			);
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "foo_bar" should match /[a-z0-9-:]+/ (attr-pattern)
+				> 1 | <div foo_bar></div>
+				    |      ^^^^^^^
+				Selector: div"
+			`);
 		});
 	});
 

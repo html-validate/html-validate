@@ -30,7 +30,12 @@ describe("rule no-utf8-bom", () => {
 		const markup = "\u{FEFF}<p>lorem ipsum</p>";
 		const report = await htmlvalidate.validateString(markup);
 		expect(report).toBeInvalid();
-		expect(report).toHaveError("no-utf8-bom", "File should be saved without UTF-8 BOM");
+		expect(report).toMatchInlineCodeframe(`
+			"error: File should be saved without UTF-8 BOM (no-utf8-bom)
+			> 1 | \u{FEFF}<p>lorem ipsum</p>
+			    | ^
+			Selector: -"
+		`);
 	});
 
 	it("should contain documentation", async () => {

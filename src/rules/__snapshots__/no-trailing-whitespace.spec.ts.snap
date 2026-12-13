@@ -1,5 +1,81 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`rule no-trailing-whitespace CRLF should report error for both tabs and spaces 1`] = `
+"error: Trailing whitespace (no-trailing-whitespace)
+  1 |  <p>
+> 2 |
+    | ^^
+> 3 |
+    | ^
+  4 | </p>
+Selector: -
+error: Trailing whitespace (no-trailing-whitespace)
+  1 |  <p>
+  2 |
+> 3 |
+    | ^
+> 4 | </p>
+    | ^
+Selector: -"
+`;
+
+exports[`rule no-trailing-whitespace CRLF should report error when empty line have trailing whitespace 1`] = `
+"error: Trailing whitespace (no-trailing-whitespace)
+  1 | <p>
+> 2 |
+    | ^^
+> 3 | </p>
+    | ^
+Selector: -"
+`;
+
+exports[`rule no-trailing-whitespace CRLF should report error when tag have trailing whitespace 1`] = `
+"error: Trailing whitespace (no-trailing-whitespace)
+> 1 | <p>
+    |    ^^
+> 2 | </p>
+    | ^
+Selector: -"
+`;
+
+exports[`rule no-trailing-whitespace LR should report error for both tabs and spaces 1`] = `
+"error: Trailing whitespace (no-trailing-whitespace)
+  1 |  <p>
+> 2 |
+    | ^^
+> 3 |
+    | ^
+  4 | </p>
+Selector: -
+error: Trailing whitespace (no-trailing-whitespace)
+  1 |  <p>
+  2 |
+> 3 |
+    | ^
+> 4 | </p>
+    | ^
+Selector: -"
+`;
+
+exports[`rule no-trailing-whitespace LR should report error when empty line have trailing whitespace 1`] = `
+"error: Trailing whitespace (no-trailing-whitespace)
+  1 | <p>
+> 2 |
+    | ^^
+> 3 | </p>
+    | ^
+Selector: -"
+`;
+
+exports[`rule no-trailing-whitespace LR should report error when tag have trailing whitespace 1`] = `
+"error: Trailing whitespace (no-trailing-whitespace)
+> 1 | <p>
+    |    ^^
+> 2 | </p>
+    | ^
+Selector: -"
+`;
+
 exports[`rule no-trailing-whitespace should contain documentation 1`] = `
 {
   "description": "Lines with trailing whitespace cause unnessecary diff when using version control and usually serve no special purpose in HTML.",

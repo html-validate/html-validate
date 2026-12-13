@@ -47,10 +47,12 @@ describe("rule deprecated", () => {
 		const markup = "<marquee>foobar</marquee>";
 		const report = await htmlvalidate.validateString(markup);
 		expect(report).toBeInvalid();
-		expect(report).toHaveError(
-			"deprecated",
-			"<marquee> is deprecated: use appropriate elements or CSS instead",
-		);
+		expect(report).toMatchInlineCodeframe(`
+			"error: <marquee> is deprecated: use appropriate elements or CSS instead (deprecated)
+			> 1 | <marquee>foobar</marquee>
+			    |  ^^^^^^^
+			Selector: marquee"
+		`);
 	});
 
 	it("should report error when element with deprecation message is used", async () => {
@@ -58,7 +60,12 @@ describe("rule deprecated", () => {
 		const markup = /* HTML */ ` <custom-deprecated> foobar </custom-deprecated> `;
 		const report = await htmlvalidate.validateString(markup);
 		expect(report).toBeInvalid();
-		expect(report).toHaveError("deprecated", "<custom-deprecated> is deprecated: lorem ipsum");
+		expect(report).toMatchInlineCodeframe(`
+			"error: <custom-deprecated> is deprecated: lorem ipsum (deprecated)
+			> 1 |  <custom-deprecated> foobar </custom-deprecated>
+			    |   ^^^^^^^^^^^^^^^^^
+			Selector: custom-deprecated"
+		`);
 	});
 
 	it("smoketest", async () => {

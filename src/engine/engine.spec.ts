@@ -188,7 +188,12 @@ describe("Engine", () => {
 			const source: Source[] = [inline("<div>")];
 			const report = engine.lint(source);
 			expect(report).toBeInvalid();
-			expect(report).toHaveError("close-order", expect.any(String));
+			expect(report).toMatchInlineCodeframe(`
+				"error: Unclosed element '<div>' (close-order)
+				> 1 | <div>
+				    |  ^^^
+				Selector: div"
+			`);
 		});
 
 		it("should generate config:ready event", async () => {
@@ -280,7 +285,12 @@ describe("Engine", () => {
 			];
 			const report = engine.lint(source);
 			expect(report).toBeInvalid();
-			expect(report).toHaveErrors([{ ruleId: "no-self-closing", column: 102 }]);
+			expect(report).toMatchInlineCodeframe(`
+				"error: <i> must not be self-closed (no-self-closing)
+				> 1 | <!-- [html-validate-disable no-self-closing] --><i/><!-- [html-validate-enable no-self-closing] --><i/>
+				    |                                                                                                      ^^
+				Selector: i:nth-child(2)"
+			`);
 		});
 
 		it('"enable" set severity to error if off', () => {
@@ -290,7 +300,12 @@ describe("Engine", () => {
 			];
 			const report = engine.lint(source);
 			expect(report).toBeInvalid();
-			expect(report).toHaveErrors([{ ruleId: "deprecated", column: 59 }]);
+			expect(report).toMatchInlineCodeframe(`
+				"error: <blink> is deprecated: use appropriate elements or CSS instead (deprecated)
+				> 1 | <blink></blink><!-- [html-validate-enable deprecated] --><blink></blink>
+				    |                                                           ^^^^^
+				Selector: blink:nth-child(2)"
+			`);
 		});
 
 		it('"disable" should only disable selected rule', () => {
@@ -298,10 +313,16 @@ describe("Engine", () => {
 			const source: Source[] = [inline("<!-- [html-validate-disable foobar] --><div></i>")];
 			const report = engine.lint(source);
 			expect(report).toBeInvalid();
-			expect(report).toHaveErrors([
-				["close-order", expect.any(String)],
-				["close-order", expect.any(String)],
-			]);
+			expect(report).toMatchInlineCodeframe(`
+				"error: Unclosed element '<div>' (close-order)
+				> 1 | <!-- [html-validate-disable foobar] --><div></i>
+				    |                                         ^^^
+				Selector: div
+				error: Stray end tag '</i>' (close-order)
+				> 1 | <!-- [html-validate-disable foobar] --><div></i>
+				    |                                              ^^
+				Selector: -"
+			`);
 		});
 
 		it('"disable-block" should disable rule for all subsequent occurrences until block closes', () => {
@@ -313,11 +334,20 @@ describe("Engine", () => {
 			];
 			const report = engine.lint(source);
 			expect(report).toBeInvalid();
-			expect(report).toHaveErrors([
-				{ ruleId: "no-self-closing", column: 3 },
-				{ ruleId: "no-self-closing", column: 12 },
-				{ ruleId: "no-self-closing", column: 84 },
-			]);
+			expect(report).toMatchInlineCodeframe(`
+				"error: <i> must not be self-closed (no-self-closing)
+				> 1 | <i/><div><i/><!-- [html-validate-disable-block no-self-closing] --><i/><i/></div><i/>
+				    |   ^^
+				Selector: i:nth-child(1)
+				error: <i> must not be self-closed (no-self-closing)
+				> 1 | <i/><div><i/><!-- [html-validate-disable-block no-self-closing] --><i/><i/></div><i/>
+				    |            ^^
+				Selector: div > i:nth-child(1)
+				error: <i> must not be self-closed (no-self-closing)
+				> 1 | <i/><div><i/><!-- [html-validate-disable-block no-self-closing] --><i/><i/></div><i/>
+				    |                                                                                    ^^
+				Selector: i:nth-child(3)"
+			`);
 		});
 
 		it('"disable-block" should disable rule on nodes', () => {
@@ -329,10 +359,16 @@ describe("Engine", () => {
 			];
 			const report = engine.lint(source);
 			expect(report).toBeInvalid();
-			expect(report).toHaveErrors([
-				{ ruleId: "attribute-allowed-values", column: 19 },
-				{ ruleId: "attribute-allowed-values", column: 124 },
-			]);
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "type" has invalid value "foo" (attribute-allowed-values)
+				> 1 | <div><input type="foo"><!-- [html-validate-disable-block attribute-allowed-values] --><input type="foo"></div><input type="foo">
+				    |                   ^^^
+				Selector: div > input:nth-child(1)
+				error: Attribute "type" has invalid value "foo" (attribute-allowed-values)
+				> 1 | <div><input type="foo"><!-- [html-validate-disable-block attribute-allowed-values] --><input type="foo"></div><input type="foo">
+				    |                                                                                                                            ^^^
+				Selector: input"
+			`);
 		});
 
 		it('"disable-block" should handle empty block', () => {
@@ -382,7 +418,15 @@ describe("Engine", () => {
 				const source: Source[] = [inline(markup)];
 				const report = engine.lint(source);
 				expect(report).toBeInvalid();
-				expect(report).toHaveError("void-style", expect.any(String));
+				expect(report).toMatchInlineCodeframe(`
+					"error: Expected omitted end tag <input> instead of self-closing element <input/> (void-style)
+					  2 | 					<!-- [html-validate-disable-next void-style] -->
+					  3 | 					<input type="hidden" />
+					> 4 | 					<input type="hidden" />
+					    | 					                     ^^
+					  5 |
+					Selector: input:nth-child(2)"
+				`);
 			});
 
 			it("should be canceled by end tag", () => {
@@ -396,7 +440,15 @@ describe("Engine", () => {
 				const source: Source[] = [inline(markup)];
 				const report = engine.lint(source);
 				expect(report).toBeInvalid();
-				expect(report).toHaveError("void-style", expect.any(String));
+				expect(report).toMatchInlineCodeframe(`
+					"error: Expected omitted end tag <input> instead of self-closing element <input/> (void-style)
+					  3 | 						<!-- [html-validate-disable-next void-style] -->
+					  4 | 					</div>
+					> 5 | 					<input type="hidden" />
+					    | 					                     ^^
+					  6 |
+					Selector: input"
+				`);
 			});
 		});
 
@@ -409,7 +461,12 @@ describe("Engine", () => {
 			];
 			const report = engine.lint(source);
 			expect(report).toBeInvalid();
-			expect(report).toHaveErrors([{ ruleId: "attribute-allowed-values", column: 94 }]);
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "type" has invalid value "foo" (attribute-allowed-values)
+				> 1 | <!-- [html-validate-disable-next attribute-allowed-values] --><input type="foo"><input type="foo">
+				    |                                                                                              ^^^
+				Selector: input:nth-child(2)"
+			`);
 		});
 
 		it("should report unknown directives", () => {

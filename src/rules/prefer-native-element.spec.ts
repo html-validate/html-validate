@@ -129,10 +129,12 @@ describe("rule prefer-native-element", () => {
 		const invalid = await htmlvalidate.validateString('<div role="group"></div>');
 		expect(valid).toBeValid();
 		expect(invalid).toBeInvalid();
-		expect(invalid).toHaveError(
-			"prefer-native-element",
-			"Prefer to use the native <fieldset> or <details> element",
-		);
+		expect(invalid).toMatchInlineCodeframe(`
+			"error: Prefer to use the native <fieldset> or <details> element (prefer-native-element)
+			> 1 | <div role="group"></div>
+			    |      ^^^^^^^^^^^^
+			Selector: div"
+		`);
 	});
 
 	it("should not report error when role is excluded", async () => {

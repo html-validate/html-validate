@@ -363,10 +363,12 @@ describe("rule unrecognized-char-ref", () => {
 			expect.assertions(1);
 			const markup = /* HTML */ ` <p>&notice</p> `;
 			const report = await htmlvalidate.validateString(markup);
-			expect(report).toHaveError(
-				"unrecognized-char-ref",
-				'Character reference "&not" must be terminated by a semicolon',
-			);
+			expect(report).toMatchInlineCodeframe(`
+				"error: Character reference "&not" must be terminated by a semicolon (unrecognized-char-ref)
+				> 1 |  <p>&notice</p>
+				    |     ^^^^
+				Selector: p"
+			`);
 		});
 
 		it("should prefer the legacy prefix over a longer semicolon-only name", async () => {
@@ -430,10 +432,12 @@ describe("rule unrecognized-char-ref", () => {
 				rules: { "unrecognized-char-ref": ["error", { ignoreCase: true }] },
 			});
 			const ignoreCaseReport = await htmlvalidate.validateString(markup);
-			expect(ignoreCaseReport).toHaveError(
-				"unrecognized-char-ref",
-				'Character reference "&SECT" must be terminated by a semicolon',
-			);
+			expect(ignoreCaseReport).toMatchInlineCodeframe(`
+				"error: Character reference "&SECT" must be terminated by a semicolon (unrecognized-char-ref)
+				> 1 |  <p>&SECTION</p>
+				    |     ^^^^^
+				Selector: p"
+			`);
 		});
 	});
 
