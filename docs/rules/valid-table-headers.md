@@ -70,4 +70,4 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
-- %version% - Rule added.
+- 11.29.0 - Rule added.

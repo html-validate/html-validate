@@ -53,7 +53,7 @@ If value matches either of the patterns it is considered valid.
 
 ## Version history
 
-- %version% - Treat form feed as separator between classes.
+- 11.29.0 - Treat form feed as separator between classes.
 - 10.6.0 - Support `tailwind` pattern.
 - 8.18.0 - Support `snakecase` (previously `underscore`) and `bem`.
 - 8.17.0 - Support multiple patterns.

@@ -25,6 +25,6 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
-- %version% - Treat form feed as separator between classes.
+- 11.29.0 - Treat form feed as separator between classes.
 - 11.11.0 - Autofix added.
 - 0.3.0 - Rule added.

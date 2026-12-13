@@ -1,5 +1,25 @@
 # html-validate changelog
 
+## 11.29.0 (2026-12-13)
+
+### Features
+
+- **deps:** replace `kleur` with `util.styleText` ([bd4875e](https://gitlab.com/html-validate/html-validate/commit/bd4875e57689e3475c7eed2a9a9385c0d091d3ca))
+- **html5:** mark `onshow` global attribute as deprecated ([27fa8d6](https://gitlab.com/html-validate/html-validate/commit/27fa8d641e7abcf86f394525beda9959778a8a50))
+- **html5:** validate `accesskey` attribute tokens are a single code point ([6e171cc](https://gitlab.com/html-validate/html-validate/commit/6e171ccd649a49e849a59bd2cd8942404fa05551))
+- **html5:** validate id references in `itemref` attribute ([5591cdc](https://gitlab.com/html-validate/html-validate/commit/5591cdc76de13d56e97db580df671cf30b7fe8a3))
+- **rules:** new `dialog-name` rule ([6625dfe](https://gitlab.com/html-validate/html-validate/commit/6625dfe23e4a88c2c368a36ce6ca205da8bc0134)), closes [#308](https://gitlab.com/html-validate/html-validate/issues/308)
+- **rules:** new rule `valid-table-headers` ([d87850b](https://gitlab.com/html-validate/html-validate/commit/d87850bdbb6f48927a9917233616a131e15c7cef)), closes [#397](https://gitlab.com/html-validate/html-validate/issues/397)
+
+### Bug Fixes
+
+- **dom:** `DOMTokenList` treats form feed as token separator ([4a660ca](https://gitlab.com/html-validate/html-validate/commit/4a660cab48ec8f448c959920b1b4d6d415f655e2))
+- **html5:** add `customelementregistry` global attribute ([531b959](https://gitlab.com/html-validate/html-validate/commit/531b9592b65a754c02a6be966fdfa69c34398608))
+- **html5:** allow `plaintext-only` keyword for `contenteditable` attribute ([ba87992](https://gitlab.com/html-validate/html-validate/commit/ba879920776e631e8db8ef5155025e08279bcdcf))
+- **html5:** mark `dropzone` global attribute as deprecated ([78475f1](https://gitlab.com/html-validate/html-validate/commit/78475f1226c428ca03152ead6888fe9099f7799a))
+- **html5:** use named integer pattern for `tabindex` attribute ([eb8767f](https://gitlab.com/html-validate/html-validate/commit/eb8767f0bfd872669d39eccec9486750a6b2c0d2))
+- **rules:** `wcag/h37` and `wcag/h36` report whitespace-only `alt` ([e394e9f](https://gitlab.com/html-validate/html-validate/commit/e394e9f147688afd0b8472cdf243080eed0bda2e)), closes [#389](https://gitlab.com/html-validate/html-validate/issues/389)
+
 ## 11.28.0 (2026-12-10)
 
 ### Features

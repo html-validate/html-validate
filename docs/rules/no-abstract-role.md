@@ -45,5 +45,5 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
-- %version% - Treat form feed as separator between roles.
+- 11.29.0 - Treat form feed as separator between roles.
 - 8.12.0 - Rule added.

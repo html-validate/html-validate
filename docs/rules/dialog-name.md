@@ -90,4 +90,4 @@ With this option enabled the following is **correct**:
 
 ## Version history
 
-- %version% - Rule added.
+- 11.29.0 - Rule added.
