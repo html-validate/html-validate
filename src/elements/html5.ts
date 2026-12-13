@@ -812,7 +812,8 @@ export default {
 	big: {
 		deprecated: {
 			message: "use CSS instead",
-			documentation: "Use CSS `font-size` property instead.",
+			documentation:
+				"Use CSS `font-size` property instead. If the element denotes a heading consider `<h1>`, for important passages consider `<strong>` and for text highlighted for reference purposes consider `<mark>`.",
 			source: "html5",
 		},
 	},

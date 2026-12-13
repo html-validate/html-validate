@@ -61,7 +61,7 @@ exports[`docs/rules/deprecated.md inline validation: incorrect 1`] = `
       {
         "column": 2,
         "context": {
-          "documentation": "Use CSS \`font-size\` property instead.",
+          "documentation": "Use CSS \`font-size\` property instead. If the element denotes a heading consider \`<h1>\`, for important passages consider \`<strong>\` and for text highlighted for reference purposes consider \`<mark>\`.",
           "message": "use CSS instead",
           "source": "html5",
           "tagName": "big",
