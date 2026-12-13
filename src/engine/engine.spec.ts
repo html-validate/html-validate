@@ -469,6 +469,23 @@ describe("Engine", () => {
 			`);
 		});
 
+		it("should not crash on unused directive when no-unused-disable is not configured", async () => {
+			expect.assertions(1);
+			const config = await Config.fromObject([], {
+				root: true,
+				rules: {
+					"void-style": "error",
+				},
+			});
+			const engine = new Engine(await config.resolve(), MockParser, { tracker: null });
+			const source: Source[] = [
+				inline("<!-- [html-validate-disable-next void-style] --><br>"),
+				inline("<div><!-- [html-validate-disable-block void-style] --><br></div>"),
+			];
+			const report = engine.lint(source);
+			expect(report).toBeValid();
+		});
+
 		it("should report unknown directives", () => {
 			expect.assertions(2);
 			const source: Source[] = [inline("<!-- [html-validate-foo] -->")];

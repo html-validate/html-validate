@@ -96,8 +96,9 @@ export class Engine<T extends Parser = Parser> {
 
 			/* setup plugins and rules */
 			const { rules } = this.setupPlugins(source, this.config, parser);
-			/* eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- false positive, it is created with new */
-			const noUnusedDisable = rules["no-unused-disable"] as NoUnusedDisable;
+			/* the rule is only present when it is configured (including when it is
+			 * configured as "off") */
+			const noUnusedDisable = rules["no-unused-disable"] as NoUnusedDisable | undefined;
 			const directiveContext: DirectiveContext = {
 				rules,
 				reportUnused(
@@ -106,7 +107,7 @@ export class Engine<T extends Parser = Parser> {
 					options: string,
 					location: Location,
 				): void {
-					if (!rules.has(noUnusedDisable.name)) {
+					if (noUnusedDisable && !rules.has(noUnusedDisable.name)) {
 						noUnusedDisable.reportUnused(unused, options, location);
 					}
 				},
