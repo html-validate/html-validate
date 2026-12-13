@@ -2951,6 +2951,12 @@ export default {
 	},
 
 	rb: {
+		deprecated: {
+			message: "provide the ruby base directly inside <ruby> instead",
+			documentation:
+				"Providing the ruby base directly inside the `<ruby>` element or using nested `<ruby>` elements is sufficient.",
+			source: "whatwg",
+		},
 		implicitClosed: ["rb", "rt", "rtc", "rp"],
 		permittedContent: ["@phrasing"],
 	},
