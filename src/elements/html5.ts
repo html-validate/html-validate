@@ -800,6 +800,7 @@ export default {
 	},
 
 	bgsound: {
+		void: true,
 		deprecated: {
 			message: "use <audio> instead",
 			documentation:

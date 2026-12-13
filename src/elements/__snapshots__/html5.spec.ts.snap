@@ -2619,7 +2619,7 @@ exports[`HTML elements <bdo> valid markup 1`] = `[]`;
 exports[`HTML elements <bgsound> invalid markup 1`] = `
 [
   {
-    "errorCount": 1,
+    "errorCount": 2,
     "filePath": "test-files/elements/bgsound-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -2638,9 +2638,22 @@ exports[`HTML elements <bgsound> invalid markup 1`] = `
         "related": [],
         "ruleId": "deprecated",
         "ruleUrl": "https://html-validate.org/rules/deprecated.html",
-        "selector": "bgsound",
+        "selector": "bgsound:nth-child(1)",
         "severity": 2,
         "size": 7,
+      },
+      {
+        "column": 11,
+        "context": "bgsound",
+        "line": 6,
+        "message": "End tag for <bgsound> must be omitted",
+        "offset": 130,
+        "related": [],
+        "ruleId": "void-content",
+        "ruleUrl": "https://html-validate.org/rules/void-content.html",
+        "selector": null,
+        "severity": 2,
+        "size": 8,
       },
     ],
     "source": "",
