@@ -513,7 +513,9 @@ export default {
 	/* https://html.spec.whatwg.org/multipage/obsolete.html#the-applet-element */
 	applet: {
 		deprecated: {
-			source: "html5",
+			message: "use <embed> or <object> instead",
+			documentation: "Use the `<embed>` or `<object>` element instead.",
+			source: "html4",
 		},
 		attributes: {
 			datafld: {
