@@ -17317,7 +17317,7 @@ exports[`HTML elements <multicol> invalid markup 1`] = `
         "context": {
           "documentation": "Use CSS columns instead.",
           "message": "use CSS instead",
-          "source": "html5",
+          "source": "non-standard",
           "tagName": "multicol",
         },
         "line": 2,

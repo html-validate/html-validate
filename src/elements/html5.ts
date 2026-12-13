@@ -2528,7 +2528,7 @@ export default {
 		deprecated: {
 			message: "use CSS instead",
 			documentation: "Use CSS columns instead.",
-			source: "html5",
+			source: "non-standard",
 		},
 	},
 
