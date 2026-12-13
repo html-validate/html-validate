@@ -47,7 +47,10 @@ describe("rule deprecated", () => {
 		const markup = "<marquee>foobar</marquee>";
 		const report = await htmlvalidate.validateString(markup);
 		expect(report).toBeInvalid();
-		expect(report).toHaveError("deprecated", "<marquee> is deprecated");
+		expect(report).toHaveError(
+			"deprecated",
+			"<marquee> is deprecated: use appropriate elements or CSS instead",
+		);
 	});
 
 	it("should report error when element with deprecation message is used", async () => {
@@ -62,7 +65,7 @@ describe("rule deprecated", () => {
 		expect.assertions(1);
 		const report = await htmlvalidate.validateFile("test-files/rules/deprecated.html");
 		expect(report).toMatchInlineCodeframe(`
-			"error: <marquee> is deprecated (deprecated)
+			"error: <marquee> is deprecated: use appropriate elements or CSS instead (deprecated)
 			  1 | <p>lorem ipsum</p>
 			> 2 | <marquee>foobar</marquee>
 			    |  ^^^^^^^

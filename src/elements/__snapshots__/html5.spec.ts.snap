@@ -16361,12 +16361,13 @@ exports[`HTML elements <marquee> invalid markup 1`] = `
       {
         "column": 2,
         "context": {
-          "documentation": "Marked as obsolete by both W3C and WHATWG standards but still implemented in most browsers. Animated text should be avoided for accessibility reasons as well.",
+          "documentation": "Use appropriate elements or CSS instead, but note that animated text should be avoided for accessibility reasons.",
+          "message": "use appropriate elements or CSS instead",
           "source": "html5",
           "tagName": "marquee",
         },
         "line": 2,
-        "message": "<marquee> is deprecated",
+        "message": "<marquee> is deprecated: use appropriate elements or CSS instead",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",

@@ -2386,8 +2386,9 @@ export default {
 
 	marquee: {
 		deprecated: {
+			message: "use appropriate elements or CSS instead",
 			documentation:
-				"Marked as obsolete by both W3C and WHATWG standards but still implemented in most browsers. Animated text should be avoided for accessibility reasons as well.",
+				"Use appropriate elements or CSS instead, but note that animated text should be avoided for accessibility reasons.",
 			source: "html5",
 		},
 		attributes: {
