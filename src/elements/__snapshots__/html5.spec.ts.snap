@@ -20151,7 +20151,7 @@ exports[`HTML elements <strike> invalid markup 1`] = `
         "context": {
           "documentation": "Use the \`<del>\` or \`<s>\` element instead.",
           "message": "use <del> or <s> instead",
-          "source": "html5",
+          "source": "html4",
           "tagName": "strike",
         },
         "line": 2,

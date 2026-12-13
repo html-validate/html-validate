@@ -3262,7 +3262,7 @@ export default {
 		deprecated: {
 			message: "use <del> or <s> instead",
 			documentation: "Use the `<del>` or `<s>` element instead.",
-			source: "html5",
+			source: "html4",
 		},
 	},
 
