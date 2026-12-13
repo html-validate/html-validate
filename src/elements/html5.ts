@@ -820,8 +820,9 @@ export default {
 
 	blink: {
 		deprecated: {
+			message: "use appropriate elements or CSS instead",
 			documentation:
-				"`<blink>` has no direct replacement and blinking text is frowned upon by accessibility standards.",
+				"Use appropriate elements or CSS instead, but note that blinking text is frowned upon by accessibility standards.",
 			source: "non-standard",
 		},
 	},

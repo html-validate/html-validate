@@ -152,12 +152,13 @@ exports[`docs/index.md inline validation: frontpage-contentmodel 1`] = `
       {
         "column": 6,
         "context": {
-          "documentation": "\`<blink>\` has no direct replacement and blinking text is frowned upon by accessibility standards.",
+          "documentation": "Use appropriate elements or CSS instead, but note that blinking text is frowned upon by accessibility standards.",
+          "message": "use appropriate elements or CSS instead",
           "source": "non-standard",
           "tagName": "blink",
         },
         "line": 8,
-        "message": "<blink> is deprecated",
+        "message": "<blink> is deprecated: use appropriate elements or CSS instead",
         "offset": 138,
         "related": [],
         "ruleId": "deprecated",

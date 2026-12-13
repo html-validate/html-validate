@@ -82,12 +82,13 @@ exports[`docs/usage/index.md inline validation: disable-next-deprecated 1`] = `
       {
         "column": 2,
         "context": {
-          "documentation": "\`<blink>\` has no direct replacement and blinking text is frowned upon by accessibility standards.",
+          "documentation": "Use appropriate elements or CSS instead, but note that blinking text is frowned upon by accessibility standards.",
+          "message": "use appropriate elements or CSS instead",
           "source": "non-standard",
           "tagName": "blink",
         },
         "line": 3,
-        "message": "<blink> is deprecated",
+        "message": "<blink> is deprecated: use appropriate elements or CSS instead",
         "offset": 143,
         "related": [],
         "ruleId": "deprecated",
