@@ -3784,9 +3784,10 @@ export default {
 
 	tt: {
 		deprecated: {
+			message: "use <kbd>, <var>, <code> or <samp> instead",
 			documentation:
-				"Use a more semantically correct element such as `<code>`, `<var>` or `<pre>`.",
-			source: "html4",
+				"Use a more semantically correct element or CSS instead: `<kbd>` for keyboard input, `<var>` for variables, `<code>` for computer code and `<samp>` for computer output.",
+			source: "html5",
 		},
 	},
 
