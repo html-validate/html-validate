@@ -2090,7 +2090,12 @@ export default {
 		interactive: true,
 		void: true,
 		labelable: true,
-		deprecated: true,
+		deprecated: {
+			message: "use the Web Cryptography API instead",
+			documentation:
+				"For enterprise device management use cases, use native on-device management capabilities. For certificate enrollment use cases, use the Web Cryptography API to generate a keypair for the certificate, and then export the certificate and key to allow the user to install them manually.",
+			source: "whatwg",
+		},
 	},
 
 	/* https://html.spec.whatwg.org/multipage/forms.html#the-label-element */
