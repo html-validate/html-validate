@@ -22929,12 +22929,13 @@ exports[`HTML elements <xmp> invalid markup 1`] = `
       {
         "column": 2,
         "context": {
-          "documentation": "Use \`<pre>\` or \`<code>\` and escape content using HTML entities instead.",
+          "documentation": "Use the \`<pre>\` and \`<code>\` elements instead, and escape \`<\` and \`&\` characters as \`&lt;\` and \`&amp;\` respectively.",
+          "message": "use <pre> and <code> instead",
           "source": "html2",
           "tagName": "xmp",
         },
         "line": 2,
-        "message": "<xmp> is deprecated",
+        "message": "<xmp> is deprecated: use <pre> and <code> instead",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",

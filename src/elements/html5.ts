@@ -3899,7 +3899,9 @@ export default {
 	/* https://html.spec.whatwg.org/multipage/obsolete.html#the-xmp-element */
 	xmp: {
 		deprecated: {
-			documentation: "Use `<pre>` or `<code>` and escape content using HTML entities instead.",
+			message: "use <pre> and <code> instead",
+			documentation:
+				"Use the `<pre>` and `<code>` elements instead, and escape `<` and `&` characters as `&lt;` and `&amp;` respectively.",
 			source: "html2",
 		},
 	},
