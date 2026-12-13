@@ -4826,12 +4826,13 @@ exports[`HTML elements <dir> invalid markup 1`] = `
       {
         "column": 2,
         "context": {
-          "documentation": "The non-standard \`<dir>\` element has no direct replacement but MDN recommends replacing with \`<ul>\` and CSS.",
+          "documentation": "Use the \`<ul>\` element instead.",
+          "message": "use <ul> instead",
           "source": "html4",
           "tagName": "dir",
         },
         "line": 2,
-        "message": "<dir> is deprecated",
+        "message": "<dir> is deprecated: use <ul> instead",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",

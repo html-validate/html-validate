@@ -1197,8 +1197,8 @@ export default {
 
 	dir: {
 		deprecated: {
-			documentation:
-				"The non-standard `<dir>` element has no direct replacement but MDN recommends replacing with `<ul>` and CSS.",
+			message: "use <ul> instead",
+			documentation: "Use the `<ul>` element instead.",
 			source: "html4",
 		},
 	},
