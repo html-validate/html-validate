@@ -6218,11 +6218,12 @@ exports[`HTML elements <frameset> invalid markup 1`] = `
         "column": 2,
         "context": {
           "documentation": "The \`<frameset>\` element can be replaced with the \`<iframe>\` element but a better solution is to remove usage of frames entirely.",
+          "message": "use <iframe> and CSS or server-side includes instead",
           "source": "html5",
           "tagName": "frameset",
         },
         "line": 2,
-        "message": "<frameset> is deprecated",
+        "message": "<frameset> is deprecated: use <iframe> and CSS or server-side includes instead",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",

@@ -1452,6 +1452,7 @@ export default {
 
 	frameset: {
 		deprecated: {
+			message: "use <iframe> and CSS or server-side includes instead",
 			documentation:
 				"The `<frameset>` element can be replaced with the `<iframe>` element but a better solution is to remove usage of frames entirely.",
 			source: "html5",
