@@ -8,13 +8,26 @@ import { ErrorObject } from 'ajv';
 import { SchemaObject } from 'ajv';
 
 // @public (undocumented)
+export type AriaAttribute = string & {
+    	readonly __ariaAttribute?: never;
+};
+
+// @public (undocumented)
 export interface AriaModule {
     	// (undocumented)
+    attributes: Partial<Record<string, NormalizedAttribute>>;
+    	// (undocumented)
     default: Partial<Record<string, NormalizedAriaRole>>;
+    	// (undocumented)
+    getAttributeData(this: void, name: AriaAttribute): NormalizedAttribute;
+    	// (undocumented)
+    getAttributeData(this: void, name: string): NormalizedAttribute | null;
     	// (undocumented)
     getRoleData(this: void, role: AriaRole): NormalizedAriaRole;
     	// (undocumented)
     getRoleData(this: void, role: string): NormalizedAriaRole | null;
+    	// (undocumented)
+    isValidAttribute(this: void, name: string): name is AriaAttribute;
     	// (undocumented)
     isValidRole(this: void, role: string): role is AriaRole;
 }
@@ -74,6 +87,12 @@ export interface AttributeEvent extends Event_2 {
     value: string | DynamicValue | null;
     valueLocation: Location_2 | null;
 }
+
+// @public (undocumented)
+export type AttributeKind = "state" | "property";
+
+// @public
+export type AttributeType = "true-false" | "true-false-undefined" | "tristate" | "token" | "tokens" | "idref" | "idrefs" | "integer" | "number" | "string";
 
 // @internal (undocumented)
 export interface AttrNameToken extends BaseToken {
@@ -1255,6 +1274,16 @@ export interface NormalizedAriaState {
 
 // @public (undocumented)
 export type NormalizedAriaStateTable = Readonly<Partial<Record<string, NormalizedAriaState>>>;
+
+// @public (undocumented)
+export interface NormalizedAttribute {
+    	readonly default: string | undefined;
+    	readonly deprecated: boolean;
+    	readonly kind: AttributeKind;
+    	readonly name: string;
+    	readonly type: AttributeType;
+    	readonly values: readonly string[];
+}
 
 // @public
 export interface NormalizedMetaAria {

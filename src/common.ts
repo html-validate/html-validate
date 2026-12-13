@@ -1,8 +1,12 @@
 /* used when calling require('htmlvalidate'); */
 
 export {
+	type AriaAttribute,
 	type AriaModule,
 	type AriaRole,
+	type AttributeKind,
+	type AttributeType,
+	type NormalizedAttribute,
 	type NormalizedProperty as NormalizedAriaProperty,
 	type NormalizedPropertyTable as NormalizedAriaPropertyTable,
 	type NormalizedRole as NormalizedAriaRole,
