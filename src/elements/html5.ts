@@ -2561,6 +2561,9 @@ export default {
 
 	noembed: {
 		deprecated: {
+			message: "use <object> instead of <embed> when fallback is necessary",
+			documentation:
+				"Use the `<object>` element instead of `<embed>` when fallback content is necessary.",
 			source: "non-standard",
 		},
 	},

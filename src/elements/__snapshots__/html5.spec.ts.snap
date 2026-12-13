@@ -17454,11 +17454,13 @@ exports[`HTML elements <noembed> invalid markup 1`] = `
       {
         "column": 2,
         "context": {
+          "documentation": "Use the \`<object>\` element instead of \`<embed>\` when fallback content is necessary.",
+          "message": "use <object> instead of <embed> when fallback is necessary",
           "source": "non-standard",
           "tagName": "noembed",
         },
         "line": 2,
-        "message": "<noembed> is deprecated",
+        "message": "<noembed> is deprecated: use <object> instead of <embed> when fallback is necessary",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",
