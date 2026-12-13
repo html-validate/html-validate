@@ -2570,6 +2570,9 @@ export default {
 
 	noframes: {
 		deprecated: {
+			message: "use <iframe> and CSS or server-side includes instead",
+			documentation:
+				"Either use the `<iframe>` element and CSS instead, or use server-side includes to generate complete pages with the various invariant parts merged in.",
 			source: "html5",
 		},
 	},

@@ -17489,11 +17489,13 @@ exports[`HTML elements <noframes> invalid markup 1`] = `
       {
         "column": 2,
         "context": {
+          "documentation": "Either use the \`<iframe>\` element and CSS instead, or use server-side includes to generate complete pages with the various invariant parts merged in.",
+          "message": "use <iframe> and CSS or server-side includes instead",
           "source": "html5",
           "tagName": "noframes",
         },
         "line": 2,
-        "message": "<noframes> is deprecated",
+        "message": "<noframes> is deprecated: use <iframe> and CSS or server-side includes instead",
         "offset": 32,
         "related": [],
         "ruleId": "deprecated",
