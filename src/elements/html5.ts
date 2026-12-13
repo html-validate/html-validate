@@ -1430,6 +1430,7 @@ export default {
 	},
 
 	frame: {
+		void: true,
 		deprecated: {
 			documentation:
 				"The `<frame>` element can be replaced with the `<iframe>` element but a better solution is to remove usage of frames entirely.",
