@@ -1432,6 +1432,7 @@ export default {
 	frame: {
 		void: true,
 		deprecated: {
+			message: "use <iframe> and CSS or server-side includes instead",
 			documentation:
 				"The `<frame>` element can be replaced with the `<iframe>` element but a better solution is to remove usage of frames entirely.",
 			source: "html5",
