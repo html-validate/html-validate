@@ -219,7 +219,7 @@ export default class AreaCoords extends Rule<RuleContext> {
 			const values = tokens.map(Number);
 			switch (shape) {
 				case "circle": {
-					const radiusLocation = coords.valueLocation ? (tokens.location(2) ?? null) : null;
+					const radiusLocation = coords.valueLocation ? tokens.location(2) : null;
 					this.validateCircle(target, values, radiusLocation);
 					break;
 				}
@@ -236,7 +236,11 @@ export default class AreaCoords extends Rule<RuleContext> {
 	/**
 	 * "the third integer must be non-negative"
 	 */
-	private validateCircle(target: HtmlElement, values: number[], location: Location | null): void {
+	private validateCircle(
+		target: HtmlElement,
+		values: number[],
+		location: Location | null | undefined,
+	): void {
 		const radius = values[2];
 		if (radius >= 0) {
 			return;

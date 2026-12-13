@@ -1,5 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
 import { HtmlValidate } from "../htmlvalidate";
+import { type AttributeData } from "../parser";
 import { processAttribute } from "../transform/mocks/attribute";
 import { type RuleContext } from "./area-coords";
 import "html-validate/jest";
@@ -270,6 +271,33 @@ describe("rule area-coords", () => {
 		  6 | 			</map>
 		Selector: map > area:nth-child(1)"
 	`);
+	});
+
+	it("should report error when circle has a negative radius without value location", async () => {
+		expect.assertions(2);
+		/* attribute without value has no value location, inject a value */
+		function* injectValue(attr: AttributeData): Iterable<AttributeData> {
+			yield attr.key === "coords" ? { ...attr, value: "10,10,-5" } : attr;
+		}
+		const markup = /* HTML */ `
+			<map name="foo">
+				<area shape="circle" coords />
+			</map>
+		`;
+		const report = await htmlvalidate.validateString(markup, {
+			processAttribute: injectValue,
+		});
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: "coords" for a circle must have a non-negative radius (found -5) (area-coords)
+			  1 |
+			  2 | 			<map name="foo">
+			> 3 | 				<area shape="circle" coords />
+			    | 				                            ^^
+			  4 | 			</map>
+			  5 |
+			Selector: map > area"
+		`);
 	});
 
 	it("should report error when rectangle edges are not in order", async () => {

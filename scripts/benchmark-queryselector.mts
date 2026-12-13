@@ -73,6 +73,81 @@ const scenarios = [
 			return { pass: el?.id === id };
 		},
 	}),
+	defineScenario({
+		name: "#id selector (scoped)",
+		description:
+			"20 `<section>` elements with 25 nested `<p><span>` each, queried from the section",
+		setup(parser) {
+			const sections = 20;
+			const perSection = 25;
+			const ids = Array.from({ length: sections }, (_, s) =>
+				Array.from({ length: perSection }, (_, i) => `item-${s}-${i}`),
+			);
+			const markup = ids
+				.map((list) => {
+					const items = list.map((id) => `<p><span id="${id}"></span></p>`).join("");
+					return `<section>${items}</section>`;
+				})
+				.join("");
+			const document = parser.parseHtml(markup);
+			const roots = document.querySelectorAll("section");
+			return { roots, ids };
+		},
+		run(context, rng) {
+			const { roots, ids } = context;
+			const s = Math.floor(rng() * roots.length);
+			const i = Math.floor(rng() * ids[s].length);
+			const id = ids[s][i];
+			const el = roots[s].querySelector(`#${id}`);
+			return { pass: el?.id === id };
+		},
+	}),
+	defineScenario({
+		name: "#id selector (child combinator)",
+		description: "20 `<section>` elements with 25 `<p>` children each, `section > #id`",
+		setup(parser) {
+			const sections = 20;
+			const perSection = 25;
+			const ids = Array.from({ length: sections * perSection }, (_, i) => `item-${i}`);
+			const markup = Array.from({ length: sections }, (_, s) => {
+				const items = ids
+					.slice(s * perSection, (s + 1) * perSection)
+					.map((id) => `<p id="${id}"></p>`)
+					.join("");
+				return `<section>${items}</section>`;
+			}).join("");
+			const document = parser.parseHtml(markup);
+			return { document, ids };
+		},
+		run(context, rng) {
+			const { document, ids } = context;
+			const index = Math.floor(rng() * ids.length);
+			const id = ids[index];
+			const el = document.querySelector(`section > #${id}`);
+			return { pass: el?.id === id };
+		},
+	}),
+	defineScenario({
+		name: "#id selector (cold)",
+		description:
+			"Flat document with 500 `<span>` siblings, cache is reset before every lookup (worst case for a lookup table)",
+		setup(parser) {
+			const count = 500;
+			const ids = Array.from({ length: count }, (_, i) => `item-${i}`);
+			const spans = ids.map((id) => `<span id="${id}"></span>`).join("");
+			const markup = `<div>${spans}</div>`;
+			const document = parser.parseHtml(markup);
+			return { document, ids };
+		},
+		run(context, rng) {
+			const { document, ids } = context;
+			const index = Math.floor(rng() * ids.length);
+			const id = ids[index];
+			document.cacheEnable();
+			const el = document.querySelector(`#${id}`);
+			return { pass: el?.id === id };
+		},
+	}),
 ];
 
 const isTTY = process.stdout.isTTY === true;

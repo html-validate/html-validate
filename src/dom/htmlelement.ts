@@ -18,6 +18,7 @@ const CHILD_ELEMENTS = Symbol("childElements");
 const ROLE = Symbol("role");
 const NOMINAL_ROLE = Symbol("nominalRole");
 const TABINDEX = Symbol("tabindex");
+const ID_TABLE = Symbol("idTable");
 
 declare module "./cache" {
 	export interface DOMNodeCache {
@@ -25,6 +26,7 @@ declare module "./cache" {
 		[ROLE]: string;
 		[NOMINAL_ROLE]: string | null;
 		[TABINDEX]: number | null;
+		[ID_TABLE]: Map<string, readonly HtmlElement[]>;
 	}
 }
 
@@ -865,6 +867,30 @@ export class HtmlElement extends DOMNode {
 		}
 	}
 
+	/**
+	 * Get all elements in the owner document with an `id` attribute matching
+	 * given value, in document order.
+	 *
+	 * Returns `null` if the lookup table is not available (i.e. before
+	 * `dom:ready` or when the element is not attached to a document).
+	 *
+	 * The lookup table is built once, on first use, and is never invalidated:
+	 * the DOM must not be mutated after `dom:ready` (the same assumption the
+	 * rest of the node cache makes). The returned array is shared with the
+	 * cache and must not be modified.
+	 *
+	 * @internal
+	 */
+	public _getElementsById(id: string): readonly HtmlElement[] | null {
+		const document = this.isRootElement() ? this : this.ownerDocument;
+		if (!document?.cacheEnabled) {
+			return null;
+		}
+		const table =
+			document.cacheGet(ID_TABLE) ?? document.cacheSet(ID_TABLE, buildIdTable(document));
+		return table.get(id) ?? [];
+	}
+
 	public querySelector(selector: string): HtmlElement | null {
 		const it = this.querySelectorImpl(selector);
 		const next = it.next();
@@ -990,6 +1016,27 @@ export class HtmlElement extends DOMNode {
 			child.assignOwnerDocument(ownerDocument);
 		}
 	}
+}
+
+/* indexes every `id` attribute (including duplicates and dynamic values) so it is a superset for both `#id` and `[id=".."]` */
+function buildIdTable(document: HtmlElement): Map<string, readonly HtmlElement[]> {
+	const table = new Map<string, HtmlElement[]>();
+	/* eslint-disable-next-line unicorn/prefer-query-selector -- this is used by the implementation of querySelector() */
+	for (const element of document.getElementsByTagName("*")) {
+		for (const attr of element.getAttribute("id", true)) {
+			if (attr.value === null) {
+				continue;
+			}
+			const key = attr.value.toString();
+			const list = table.get(key);
+			if (!list) {
+				table.set(key, [element]);
+			} else if (list.at(-1) !== element) {
+				list.push(element);
+			}
+		}
+	}
+	return table;
 }
 
 function isClosed(endToken: TagCloseToken, meta: MetaElement | null): NodeClosed {

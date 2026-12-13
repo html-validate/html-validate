@@ -16,6 +16,8 @@ import { splitCompound } from "./split-compound";
 export class Compound {
 	public readonly combinator: Combinator;
 	public readonly tagName: string;
+	/** id required by this compound (from `#id` or `[id=".."]`) or `null` */
+	public readonly id: string | null;
 	private readonly selector: string;
 	private readonly conditions: Condition[];
 
@@ -31,6 +33,7 @@ export class Compound {
 		this.combinator = parseCombinator(match.shift(), pattern);
 		this.tagName = match.shift() || "*"; // eslint-disable-line @typescript-eslint/prefer-nullish-coalescing -- empty string */
 		this.conditions = Array.from(splitCompound(match[0]), (it) => this.createCondition(it));
+		this.id = findId(this.conditions);
 	}
 
 	public match(node: HtmlElement, context: SelectorContext): boolean {
@@ -53,4 +56,21 @@ export class Compound {
 				throw new Error(`Failed to create selector condition for "${pattern}"`);
 		}
 	}
+}
+
+function findId(conditions: Condition[]): string | null {
+	for (const condition of conditions) {
+		if (condition.kind === "id") {
+			return condition.id;
+		}
+		if (
+			condition.kind === "attribute" &&
+			condition.key.toLowerCase() === "id" &&
+			condition.op === "=" &&
+			condition.value !== undefined
+		) {
+			return condition.value;
+		}
+	}
+	return null;
 }

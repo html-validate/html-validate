@@ -1,8 +1,11 @@
+import { getAriaData } from "@html-validate/w3c-data/aria";
 import { afterEach, beforeEach, describe, expect, it } from "@jest/globals";
 import { Config } from "../../config";
+import { type Location } from "../../location";
 import { Parser } from "../../parser";
 import { reset as resetDOMCounter } from "../domnode";
-import { type HtmlElement } from "../htmlelement";
+import { DynamicValue } from "../dynamic-value";
+import { HtmlElement } from "../htmlelement";
 import { type NodeType } from "../nodetype";
 import { ComplexSelector } from "./complex-selector";
 import { generateIdSelector } from "./generate-id-selector";
@@ -363,3 +366,179 @@ describe("Selector", () => {
 		expect(() => fetch(selector.match(doc))).toThrow('Pseudo-class "missing" is not implemented');
 	});
 });
+
+/* eslint-disable unicorn/no-incorrect-query-selector -- querySelectorAll() is needed to test id collisions */
+describe("Selector id lookup", () => {
+	const location: Location = { filename: "inline", offset: 0, line: 1, column: 1, size: 1 };
+	let parser: Parser;
+
+	beforeEach(async () => {
+		const resolvedConfig = await Config.empty().resolve();
+		parser = new Parser(resolvedConfig);
+	});
+
+	afterEach(() => {
+		resetDOMCounter();
+	});
+
+	function testIds(elements: HtmlElement[]): Array<string | null> {
+		return elements.map((it) => it.getAttributeValue("test-id"));
+	}
+
+	it("should return all elements with colliding ids in document order", () => {
+		expect.assertions(2);
+		const document = parser.parseHtml(/* HTML */ `
+			<div id="foo" test-id="a">
+				<p id="foo" test-id="b"></p>
+			</div>
+			<p id="foo" test-id="c"></p>
+		`);
+		expect(testIds(document.querySelectorAll("#foo"))).toEqual(["a", "b", "c"]);
+		expect(document.querySelector("#foo")?.getAttributeValue("test-id")).toBe("a");
+	});
+
+	it("should handle [id] attribute selector", () => {
+		expect.assertions(3);
+		const document = parser.parseHtml(/* HTML */ `
+			<p id="1foo" test-id="a"></p>
+			<p id="1foobar" test-id="b"></p>
+		`);
+		const selector = generateIdSelector("1foo");
+		expect(testIds(document.querySelectorAll('[id="1foo"]'))).toEqual(["a"]);
+		expect(testIds(document.querySelectorAll(selector))).toEqual(["a"]);
+		expect(testIds(document.querySelectorAll('[ID="1foo"]'))).toEqual(["a"]);
+	});
+
+	it("should verify remaining conditions in compound", () => {
+		expect.assertions(3);
+		const document = parser.parseHtml(/* HTML */ `
+			<div id="foo" class="bar" test-id="a"></div>
+			<p id="foo" test-id="b"></p>
+		`);
+		expect(testIds(document.querySelectorAll("div#foo.bar"))).toEqual(["a"]);
+		expect(testIds(document.querySelectorAll("p#foo"))).toEqual(["b"]);
+		expect(testIds(document.querySelectorAll("span#foo"))).toEqual([]);
+	});
+
+	it("should handle child combinator", () => {
+		expect.assertions(2);
+		const document = parser.parseHtml(/* HTML */ `
+			<ul>
+				<li id="foo" test-id="a"><span id="foo" test-id="b"></span></li>
+			</ul>
+		`);
+		expect(testIds(document.querySelectorAll("ul > #foo"))).toEqual(["a"]);
+		expect(testIds(document.querySelectorAll("li > #foo"))).toEqual(["b"]);
+	});
+
+	it("should only match descendants when searching from element", () => {
+		expect.assertions(2);
+		const document = parser.parseHtml(/* HTML */ `
+			<p id="foo" test-id="a"></p>
+			<div id="parent">
+				<p id="foo" test-id="b"></p>
+			</div>
+			<p id="foo" test-id="c"></p>
+		`);
+		const parent = document.querySelector("#parent")!;
+		expect(testIds(parent.querySelectorAll("#foo"))).toEqual(["b"]);
+		expect(parent.querySelector("#parent")).toBeNull();
+	});
+
+	it("should handle ids not present in document", () => {
+		expect.assertions(1);
+		const document = parser.parseHtml(/* HTML */ ` <p id="foo"></p> `);
+		expect(document.querySelector("#bar")).toBeNull();
+	});
+
+	it("should find elements before dom:ready", () => {
+		expect.assertions(2);
+		const found: Array<string | null> = [];
+		const tables: Array<readonly HtmlElement[] | null> = [];
+		parser.on("element:ready", (_, event) => {
+			if (!event.target.is("div")) {
+				return;
+			}
+			found.push(...testIds(event.target.querySelectorAll("#foo")));
+			tables.push(event.target._getElementsById("foo"));
+		});
+		parser.parseHtml(/* HTML */ `
+			<div>
+				<p id="foo" test-id="a"></p>
+			</div>
+		`);
+		expect(found).toEqual(["a"]);
+		expect(tables).toEqual([null]);
+	});
+
+	it("should find elements with child combinator before dom:ready", () => {
+		expect.assertions(1);
+		const found: Array<string | null> = [];
+		parser.on("element:ready", (_, event) => {
+			if (!event.target.is("div")) {
+				return;
+			}
+			found.push(...testIds(event.target.querySelectorAll("div > #foo")));
+		});
+		parser.parseHtml(/* HTML */ `
+			<div>
+				<div>
+					<p id="foo" test-id="a"></p>
+				</div>
+			</div>
+		`);
+		expect(found).toEqual(["a"]);
+	});
+
+	it("should handle sibling combinators", () => {
+		expect.assertions(2);
+		const document = parser.parseHtml(/* HTML */ `
+			<p></p>
+			<span id="foo" test-id="a"></span>
+			<div><span id="foo" test-id="b"></span></div>
+		`);
+		expect(testIds(document.querySelectorAll("p + #foo"))).toEqual(["a"]);
+		expect(testIds(document.querySelectorAll("p ~ #foo"))).toEqual(["a"]);
+	});
+
+	it("should ignore id attribute without value", () => {
+		expect.assertions(2);
+		const document = parser.parseHtml(/* HTML */ ` <p id test-id="a"></p> `);
+		expect(testIds(document.querySelectorAll('[id=""]'))).toEqual([]);
+		expect(document._getElementsById("")).toEqual([]);
+	});
+
+	it("should only index element once when id attribute is repeated", () => {
+		expect.assertions(1);
+		const document = parser.parseHtml(/* HTML */ ` <p id="foo" id="foo" test-id="a"></p> `);
+		const elements = document._getElementsById("foo")!;
+		expect(testIds(Array.from(elements))).toEqual(["a"]);
+	});
+
+	it("should handle element with multiple id attributes", () => {
+		expect.assertions(3);
+		const document = parser.parseHtml(/* HTML */ ` <p id="foo" id="bar" test-id="a"></p> `);
+		expect(testIds(document.querySelectorAll("#foo"))).toEqual(["a"]);
+		expect(testIds(document.querySelectorAll("#bar"))).toEqual([]);
+		expect(testIds(document.querySelectorAll('[id="bar"]'))).toEqual(["a"]);
+	});
+
+	it("should handle dynamic id", () => {
+		expect.assertions(2);
+		const document = parser.parseHtml(/* HTML */ ` <p test-id="a"></p> `);
+		const p = document.querySelector("p")!;
+		p.setAttribute("id", new DynamicValue("expr"), location, location, location);
+		expect(testIds(document.querySelectorAll("#expr"))).toEqual(["a"]);
+		expect(testIds(document.querySelectorAll('[id="expr"]'))).toEqual([]);
+	});
+
+	it("should fall back to traversal for detached elements", () => {
+		expect.assertions(1);
+		const aria = getAriaData("1.2");
+		const parent = HtmlElement.createElement("div", location, { aria });
+		const child = HtmlElement.createElement("p", location, { parent, aria });
+		child.setAttribute("id", "foo", location, location, location);
+		expect(parent.querySelector("#foo")).toBe(child);
+	});
+});
+/* eslint-enable unicorn/no-incorrect-query-selector */

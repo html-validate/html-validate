@@ -22,6 +22,6 @@ test-files/**/*.html
 tests/**/*.html
 
 # local test files
-sites
+sites/**/*.html
 test.html
 sandbox/**/*.html

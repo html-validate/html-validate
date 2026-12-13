@@ -409,6 +409,8 @@ export class DOMNode {
     blockRules(rules: string[] | Set<string>, blocker: RuleBlocker): void;
     // @internal
     cacheEnable(enable?: boolean): void;
+    // @internal
+    get cacheEnabled(): boolean;
     cacheExists(key: string | number | symbol): boolean;
     cacheGet<K extends keyof DOMNodeCache>(key: K): DOMNodeCache[K] | undefined;
     // (undocumented)
@@ -730,6 +732,8 @@ export class HtmlElement extends DOMNode {
     // (undocumented)
     getAttribute(key: string, all: true): Attribute[];
     getAttributeValue(key: string): string | null;
+    // @internal
+    _getElementsById(id: string): readonly HtmlElement[] | null;
     // (undocumented)
     getElementsByTagName(tagName: string): HtmlElement[];
     // (undocumented)
