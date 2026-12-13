@@ -2859,6 +2859,12 @@ export default {
 
 	param: {
 		void: true,
+		deprecated: {
+			message: "use the data attribute of <object> instead",
+			documentation:
+				"Use the `data` attribute of the `<object>` element to set the URL of the external resource.",
+			source: "whatwg",
+		},
 		attributes: {
 			datafld: {
 				deprecated: true,
