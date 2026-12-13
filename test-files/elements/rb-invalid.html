@@ -1,10 +1,18 @@
+<!-- element is deprecated -->
+<ruby>
+	<rb>foo</rb>
+	<rt>bar</rt>
+</ruby>
+
 <!-- should not be allowed under other content -->
 <div>
+	<!-- [html-validate-disable-next deprecated] -->
 	<rb></rb>
 </div>
 
 <!-- should not allow flow content -->
 <ruby>
+	<!-- [html-validate-disable-next deprecated] -->
 	<rb>
 		<div>foo</div>
 	</rb>

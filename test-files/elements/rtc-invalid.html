@@ -1,11 +1,28 @@
+<!-- element is deprecated -->
+<ruby>
+	foo
+	<rtc>bar</rtc>
+</ruby>
+
 <!-- should not be allowed under other content -->
 <div>
+	<!-- [html-validate-disable-next deprecated] -->
 	<rtc></rtc>
 </div>
 
 <!-- should not allow flow content -->
 <ruby>
+	<!-- [html-validate-disable-next deprecated] -->
 	<rtc>
 		<div>foo</div>
+	</rtc>
+</ruby>
+
+<!-- should not be implicitly closed by <rp> (HTML parsing algorithm) -->
+<ruby>
+	<!-- [html-validate-disable-next deprecated] -->
+	<rtc>
+		<rt>foo</rt>
+		<rp>(</rp>
 	</rtc>
 </ruby>

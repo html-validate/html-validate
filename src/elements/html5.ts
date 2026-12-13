@@ -513,7 +513,9 @@ export default {
 	/* https://html.spec.whatwg.org/multipage/obsolete.html#the-applet-element */
 	applet: {
 		deprecated: {
-			source: "html5",
+			message: "use <embed> or <object> instead",
+			documentation: "Use the `<embed>` or `<object>` element instead.",
+			source: "html4",
 		},
 		attributes: {
 			datafld: {
@@ -767,6 +769,7 @@ export default {
 	},
 
 	basefont: {
+		void: true,
 		deprecated: {
 			message: "use CSS instead",
 			documentation: "Use CSS `font-size` property instead.",
@@ -797,6 +800,7 @@ export default {
 	},
 
 	bgsound: {
+		void: true,
 		deprecated: {
 			message: "use <audio> instead",
 			documentation:
@@ -808,15 +812,17 @@ export default {
 	big: {
 		deprecated: {
 			message: "use CSS instead",
-			documentation: "Use CSS `font-size` property instead.",
+			documentation:
+				"Use CSS `font-size` property instead. If the element denotes a heading consider `<h1>`, for important passages consider `<strong>` and for text highlighted for reference purposes consider `<mark>`.",
 			source: "html5",
 		},
 	},
 
 	blink: {
 		deprecated: {
+			message: "use appropriate elements or CSS instead",
 			documentation:
-				"`<blink>` has no direct replacement and blinking text is frowned upon by accessibility standards.",
+				"Use appropriate elements or CSS instead, but note that blinking text is frowned upon by accessibility standards.",
 			source: "non-standard",
 		},
 	},
@@ -1191,8 +1197,8 @@ export default {
 
 	dir: {
 		deprecated: {
-			documentation:
-				"The non-standard `<dir>` element has no direct replacement but MDN recommends replacing with `<ul>` and CSS.",
+			message: "use <ul> instead",
+			documentation: "Use the `<ul>` element instead.",
 			source: "html4",
 		},
 	},
@@ -1424,7 +1430,9 @@ export default {
 	},
 
 	frame: {
+		void: true,
 		deprecated: {
+			message: "use <iframe> and CSS or server-side includes instead",
 			documentation:
 				"The `<frame>` element can be replaced with the `<iframe>` element but a better solution is to remove usage of frames entirely.",
 			source: "html5",
@@ -1444,6 +1452,7 @@ export default {
 
 	frameset: {
 		deprecated: {
+			message: "use <iframe> and CSS or server-side includes instead",
 			documentation:
 				"The `<frameset>` element can be replaced with the `<iframe>` element but a better solution is to remove usage of frames entirely.",
 			source: "html5",
@@ -2061,6 +2070,8 @@ export default {
 	/* https://html.spec.whatwg.org/multipage/obsolete.html#isindex */
 	isindex: {
 		deprecated: {
+			message: "use <form> and <input> instead",
+			documentation: "Use an explicit `<form>` and text control (`<input>`) combination instead.",
 			source: "html4",
 		},
 	},
@@ -2081,7 +2092,12 @@ export default {
 		interactive: true,
 		void: true,
 		labelable: true,
-		deprecated: true,
+		deprecated: {
+			message: "use the Web Cryptography API instead",
+			documentation:
+				"For enterprise device management use cases, use native on-device management capabilities. For certificate enrollment use cases, use the Web Cryptography API to generate a keypair for the certificate, and then export the certificate and key to allow the user to install them manually.",
+			source: "whatwg",
+		},
 	},
 
 	/* https://html.spec.whatwg.org/multipage/forms.html#the-label-element */
@@ -2330,7 +2346,9 @@ export default {
 
 	listing: {
 		deprecated: {
-			source: "html32",
+			message: "use <pre> and <code> instead",
+			documentation: "Use the `<pre>` and `<code>` elements instead.",
+			source: "html2",
 		},
 	},
 
@@ -2370,8 +2388,9 @@ export default {
 
 	marquee: {
 		deprecated: {
+			message: "use appropriate elements or CSS instead",
 			documentation:
-				"Marked as obsolete by both W3C and WHATWG standards but still implemented in most browsers. Animated text should be avoided for accessibility reasons as well.",
+				"Use appropriate elements or CSS instead, but note that animated text should be avoided for accessibility reasons.",
 			source: "html5",
 		},
 		attributes: {
@@ -2428,6 +2447,16 @@ export default {
 			implicitRole: "list",
 		},
 		permittedContent: ["@script", "li"],
+	},
+
+	/* https://html.spec.whatwg.org/multipage/obsolete.html#menuitem */
+	menuitem: {
+		deprecated: {
+			message: "use script to handle the contextmenu event instead",
+			documentation:
+				"To implement a custom context menu, use script to handle the `contextmenu` event.",
+			source: "whatwg",
+		},
 	},
 
 	/* https://html.spec.whatwg.org/multipage/semantics.html#the-meta-element */
@@ -2501,7 +2530,7 @@ export default {
 		deprecated: {
 			message: "use CSS instead",
 			documentation: "Use CSS columns instead.",
-			source: "html5",
+			source: "non-standard",
 		},
 	},
 
@@ -2518,7 +2547,9 @@ export default {
 
 	nextid: {
 		deprecated: {
-			source: "html32",
+			message: "use GUIDs instead",
+			documentation: "Use GUIDs instead.",
+			source: "html2",
 		},
 	},
 
@@ -2532,12 +2563,18 @@ export default {
 
 	noembed: {
 		deprecated: {
+			message: "use <object> instead of <embed> when fallback is necessary",
+			documentation:
+				"Use the `<object>` element instead of `<embed>` when fallback content is necessary.",
 			source: "non-standard",
 		},
 	},
 
 	noframes: {
 		deprecated: {
+			message: "use <iframe> and CSS or server-side includes instead",
+			documentation:
+				"Either use the `<iframe>` element and CSS instead, or use server-side includes to generate complete pages with the various invariant parts merged in.",
 			source: "html5",
 		},
 	},
@@ -2763,9 +2800,11 @@ export default {
 			"article",
 			"aside",
 			"blockquote",
+			"center",
 			"dd",
 			"details",
 			"dialog",
+			"dir",
 			"div",
 			"dl",
 			"dt",
@@ -2784,16 +2823,19 @@ export default {
 			"hgroup",
 			"hr",
 			"li",
+			"listing",
 			"main",
 			"menu",
 			"nav",
 			"ol",
 			"p",
+			"plaintext",
 			"pre",
 			"search",
 			"section",
 			"table",
 			"ul",
+			"xmp",
 		],
 		optionalEndExcludedParents: [
 			"a",
@@ -2819,6 +2861,12 @@ export default {
 
 	param: {
 		void: true,
+		deprecated: {
+			message: "use the data attribute of <object> instead",
+			documentation:
+				"Use the `data` attribute of the `<object>` element to set the URL of the external resource.",
+			source: "whatwg",
+		},
 		attributes: {
 			datafld: {
 				deprecated: true,
@@ -2849,8 +2897,8 @@ export default {
 
 	plaintext: {
 		deprecated: {
-			message: "use <pre> or CSS instead",
-			documentation: "Use the `<pre>` element or use CSS to set a monospace font.",
+			message: "use the text/plain MIME type instead",
+			documentation: "Serve the content with the `text/plain` MIME type instead.",
 			source: "html2",
 		},
 	},
@@ -2905,6 +2953,12 @@ export default {
 	},
 
 	rb: {
+		deprecated: {
+			message: "provide the ruby base directly inside <ruby> instead",
+			documentation:
+				"Providing the ruby base directly inside the `<ruby>` element or using nested `<ruby>` elements is sufficient.",
+			source: "whatwg",
+		},
 		implicitClosed: ["rb", "rt", "rtc", "rp"],
 		permittedContent: ["@phrasing"],
 	},
@@ -2928,7 +2982,13 @@ export default {
 	},
 
 	rtc: {
-		implicitClosed: ["rb", "rtc", "rp"],
+		deprecated: {
+			message: "use nested <ruby> elements instead",
+			documentation:
+				"Providing the ruby base directly inside the `<ruby>` element or using nested `<ruby>` elements is sufficient.",
+			source: "whatwg",
+		},
+		implicitClosed: ["rb", "rtc"],
 		permittedContent: ["@phrasing", "rt"],
 	},
 
@@ -3204,7 +3264,7 @@ export default {
 		deprecated: {
 			message: "use <del> or <s> instead",
 			documentation: "Use the `<del>` or `<s>` element instead.",
-			source: "html5",
+			source: "html4",
 		},
 	},
 
@@ -3726,9 +3786,10 @@ export default {
 
 	tt: {
 		deprecated: {
+			message: "use <kbd>, <var>, <code> or <samp> instead",
 			documentation:
-				"Use a more semantically correct element such as `<code>`, `<var>` or `<pre>`.",
-			source: "html4",
+				"Use a more semantically correct element or CSS instead: `<kbd>` for keyboard input, `<var>` for variables, `<code>` for computer code and `<samp>` for computer output.",
+			source: "html5",
 		},
 	},
 
@@ -3840,8 +3901,10 @@ export default {
 	/* https://html.spec.whatwg.org/multipage/obsolete.html#the-xmp-element */
 	xmp: {
 		deprecated: {
-			documentation: "Use `<pre>` or `<code>` and escape content using HTML entities instead.",
-			source: "html32",
+			message: "use <pre> and <code> instead",
+			documentation:
+				"Use the `<pre>` and `<code>` elements instead, and escape `<` and `&` characters as `&lt;` and `&amp;` respectively.",
+			source: "html2",
 		},
 	},
 } satisfies MetaDataTable;
