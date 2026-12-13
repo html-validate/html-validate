@@ -2980,6 +2980,12 @@ export default {
 	},
 
 	rtc: {
+		deprecated: {
+			message: "use nested <ruby> elements instead",
+			documentation:
+				"Providing the ruby base directly inside the `<ruby>` element or using nested `<ruby>` elements is sufficient.",
+			source: "whatwg",
+		},
 		implicitClosed: ["rb", "rtc", "rp"],
 		permittedContent: ["@phrasing", "rt"],
 	},
