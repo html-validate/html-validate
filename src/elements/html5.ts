@@ -2346,7 +2346,7 @@ export default {
 		deprecated: {
 			message: "use <pre> and <code> instead",
 			documentation: "Use the `<pre>` and `<code>` elements instead.",
-			source: "html32",
+			source: "html2",
 		},
 	},
 
@@ -2547,7 +2547,7 @@ export default {
 		deprecated: {
 			message: "use GUIDs instead",
 			documentation: "Use GUIDs instead.",
-			source: "html32",
+			source: "html2",
 		},
 	},
 
@@ -3900,7 +3900,7 @@ export default {
 	xmp: {
 		deprecated: {
 			documentation: "Use `<pre>` or `<code>` and escape content using HTML entities instead.",
-			source: "html32",
+			source: "html2",
 		},
 	},
 } satisfies MetaDataTable;

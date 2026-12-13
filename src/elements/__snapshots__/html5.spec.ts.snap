@@ -16195,7 +16195,7 @@ exports[`HTML elements <listing> invalid markup 1`] = `
         "context": {
           "documentation": "Use the \`<pre>\` and \`<code>\` elements instead.",
           "message": "use <pre> and <code> instead",
-          "source": "html32",
+          "source": "html2",
           "tagName": "listing",
         },
         "line": 2,
@@ -17386,7 +17386,7 @@ exports[`HTML elements <nextid> invalid markup 1`] = `
         "context": {
           "documentation": "Use GUIDs instead.",
           "message": "use GUIDs instead",
-          "source": "html32",
+          "source": "html2",
           "tagName": "nextid",
         },
         "line": 2,
@@ -22930,7 +22930,7 @@ exports[`HTML elements <xmp> invalid markup 1`] = `
         "column": 2,
         "context": {
           "documentation": "Use \`<pre>\` or \`<code>\` and escape content using HTML entities instead.",
-          "source": "html32",
+          "source": "html2",
           "tagName": "xmp",
         },
         "line": 2,
