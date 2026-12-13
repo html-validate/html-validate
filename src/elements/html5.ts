@@ -2068,6 +2068,8 @@ export default {
 	/* https://html.spec.whatwg.org/multipage/obsolete.html#isindex */
 	isindex: {
 		deprecated: {
+			message: "use <form> and <input> instead",
+			documentation: "Use an explicit `<form>` and text control (`<input>`) combination instead.",
 			source: "html4",
 		},
 	},
