@@ -2447,6 +2447,16 @@ export default {
 		permittedContent: ["@script", "li"],
 	},
 
+	/* https://html.spec.whatwg.org/multipage/obsolete.html#menuitem */
+	menuitem: {
+		deprecated: {
+			message: "use script to handle the contextmenu event instead",
+			documentation:
+				"To implement a custom context menu, use script to handle the `contextmenu` event.",
+			source: "whatwg",
+		},
+	},
+
 	/* https://html.spec.whatwg.org/multipage/semantics.html#the-meta-element */
 	meta: {
 		flow(node) {

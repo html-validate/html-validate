@@ -16580,6 +16580,41 @@ exports[`HTML elements <menu> invalid markup 1`] = `
 
 exports[`HTML elements <menu> valid markup 1`] = `[]`;
 
+exports[`HTML elements <menuitem> invalid markup 1`] = `
+[
+  {
+    "errorCount": 1,
+    "filePath": "test-files/elements/menuitem-invalid.html",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 2,
+        "context": {
+          "documentation": "To implement a custom context menu, use script to handle the \`contextmenu\` event.",
+          "message": "use script to handle the contextmenu event instead",
+          "source": "whatwg",
+          "tagName": "menuitem",
+        },
+        "line": 2,
+        "message": "<menuitem> is deprecated: use script to handle the contextmenu event instead",
+        "offset": 32,
+        "related": [],
+        "ruleId": "deprecated",
+        "ruleUrl": "https://html-validate.org/rules/deprecated.html",
+        "selector": "menuitem",
+        "severity": 2,
+        "size": 8,
+      },
+    ],
+    "source": "",
+    "warningCount": 0,
+  },
+]
+`;
+
+exports[`HTML elements <menuitem> valid markup 1`] = `[]`;
+
 exports[`HTML elements <meta> invalid markup 1`] = `
 [
   {
