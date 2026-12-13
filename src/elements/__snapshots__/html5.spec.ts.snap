@@ -18662,7 +18662,7 @@ exports[`HTML elements <rt> valid markup 1`] = `[]`;
 exports[`HTML elements <rtc> invalid markup 1`] = `
 [
   {
-    "errorCount": 3,
+    "errorCount": 4,
     "filePath": "test-files/elements/rtc-invalid.html",
     "fixableErrorCount": 0,
     "fixableWarningCount": 0,
@@ -18718,6 +18718,23 @@ exports[`HTML elements <rtc> invalid markup 1`] = `
         "selector": "ruby:nth-child(3) > rtc > div",
         "severity": 2,
         "size": 3,
+      },
+      {
+        "column": 4,
+        "context": {
+          "child": "<rp>",
+          "kind": "content",
+          "parent": "<rtc>",
+        },
+        "line": 26,
+        "message": "<rp> element is not permitted as content under <rtc>",
+        "offset": 489,
+        "related": [],
+        "ruleId": "element-permitted-content",
+        "ruleUrl": "https://html-validate.org/rules/element-permitted-content.html",
+        "selector": "ruby:nth-child(4) > rtc > rp",
+        "severity": 2,
+        "size": 2,
       },
     ],
     "source": "",

@@ -2986,7 +2986,7 @@ export default {
 				"Providing the ruby base directly inside the `<ruby>` element or using nested `<ruby>` elements is sufficient.",
 			source: "whatwg",
 		},
-		implicitClosed: ["rb", "rtc", "rp"],
+		implicitClosed: ["rb", "rtc"],
 		permittedContent: ["@phrasing", "rt"],
 	},
 
