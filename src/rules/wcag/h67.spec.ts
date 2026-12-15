@@ -40,17 +40,11 @@ describe("wcag/h67", () => {
 		expect(report).toBeValid();
 	});
 
-	it("should report error when img has only title", async () => {
-		expect.assertions(2);
+	it("should not report when img has title but is missing alt", async () => {
+		expect.assertions(1);
 		const markup = /* HTML */ ` <img title="bar" /> `;
 		const report = await htmlvalidate.validateString(markup);
-		expect(report).toBeInvalid();
-		expect(report).toMatchInlineCodeframe(`
-			"error: <img> with empty alt text cannot have title attribute (wcag/h67)
-			> 1 |  <img title="bar" />
-			    |       ^^^^^
-			Selector: img"
-		`);
+		expect(report).toBeValid();
 	});
 
 	it("should report error when img has empty alt and non-empty title", async () => {
@@ -66,20 +60,24 @@ describe("wcag/h67", () => {
 		`);
 	});
 
+	it("should report error when img has boolean alt and non-empty title", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <img alt title="bar" /> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: <img> with empty alt text cannot have title attribute (wcag/h67)
+			> 1 |  <img alt title="bar" />
+			    |           ^^^^^
+			Selector: img"
+		`);
+	});
+
 	it("smoketest", async () => {
 		expect.assertions(1);
 		const report = await htmlvalidate.validateFile("test-files/rules/wcag/h67.html");
 		expect(report).toMatchInlineCodeframe(`
 			"error: <img> with empty alt text cannot have title attribute (wcag/h67)
-			  3 | <img alt="foo" title="bar">
-			  4 | <img title="">
-			> 5 | <img title="bar">
-			    |      ^^^^^
-			  6 | <img alt="" title="bar">
-			  7 |
-			  8 | <!-- regression #33 (https://gitlab.com/html-validate/html-validate/issues/33) -->
-			Selector: img:nth-child(5)
-			error: <img> with empty alt text cannot have title attribute (wcag/h67)
 			  4 | <img title="">
 			  5 | <img title="bar">
 			> 6 | <img alt="" title="bar">
