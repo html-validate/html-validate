@@ -289,7 +289,7 @@
     "rollup-plugin-esbuild": "6.2.1",
     "ts-jest": "29.4.15",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "8.4.2",
+    "vite": "8.4.3",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
