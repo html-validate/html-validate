@@ -25,9 +25,16 @@ export default class H67 extends Rule {
 				return;
 			}
 
+			/* ignore images without alt: only images with null alt text (`alt=""`
+			 * or a bare `alt`) are marked to be ignored by assistive technology, a
+			 * missing alt attribute is reported by wcag/h37 */
+			const alt = node.getAttribute("alt");
+			if (!alt) {
+				return;
+			}
+
 			/* ignore elements with non-empty alt-text */
-			const alt = node.getAttributeValue("alt");
-			if (alt && alt !== "") {
+			if (alt.value?.toString()) {
 				return;
 			}
 
