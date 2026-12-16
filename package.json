@@ -284,7 +284,7 @@
     "magic-string": "1.4.5",
     "markdownlint-cli2": "0.24.2",
     "memfs": "4.80.1",
-    "npm-pkg-lint": "5.6.9",
+    "npm-pkg-lint": "5.6.10",
     "rollup": "4.71.0",
     "rollup-plugin-esbuild": "6.2.1",
     "ts-jest": "29.4.15",
