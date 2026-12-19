@@ -1,5 +1,5 @@
 export { Attribute, isDynamicAttribute, isStaticAttribute } from "./attribute";
-export { type CSSStyleDeclaration, parseCssDeclaration } from "./css";
+export { type CSSStyleDeclaration, normalizePropertyName, parseCssDeclaration } from "./css";
 export { HtmlElement, isElementNode } from "./htmlelement";
 export { type DOMInternalID, DOMNode } from "./domnode";
 export { DOMTokenList } from "./domtokenlist";

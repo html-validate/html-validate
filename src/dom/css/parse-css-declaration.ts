@@ -40,14 +40,14 @@ const closingBracket = new Map([
 const trailingHexEscape = /\\[\da-f]{1,6}$/i;
 
 /**
- * Matches ASCII uppercase letters `A-Z`.
- */
-const asciiUppercase = /[A-Z]/g;
-
-/**
  * Matches the `url` function name, ASCII case-insensitive.
  */
 const urlKeyword = /^url$/i;
+
+/**
+ * Matches ASCII uppercase letters `A-Z`.
+ */
+const asciiUppercase = /[A-Z]/g;
 
 /**
  * Returns true if the character is CSS whitespace (space, tab or newline).
@@ -93,18 +93,6 @@ function trimWhitespace(value: string): string {
 		end--;
 	}
 	return value.slice(begin, end);
-}
-
-/**
- * Property names are ASCII case-insensitive except custom properties
- * (`--foo`) which are case-sensitive. Only ASCII `A-Z` is lowercased as
- * Unicode case mapping could turn non-ASCII characters into ASCII letters.
- * Escapes are decoded first, e.g. `c\6flor` is `color`.
- */
-function normalizePropertyName(property: string): string {
-	/* decode before checking for custom properties as `\2d-foo` is `--foo` */
-	const name = decodeEscapes(trimWhitespace(property));
-	return name.startsWith("--") ? name : name.replaceAll(asciiUppercase, (ch) => ch.toLowerCase());
 }
 
 /**
@@ -428,6 +416,20 @@ function getCSSDeclarations(value: string): PropertyValuePair[] {
 		const value = index !== -1 ? it.slice(index + 1) : undefined;
 		return [normalizePropertyName(property), normalizePropertyValue(value)];
 	});
+}
+
+/**
+ * Normalize a CSS property name: escapes are decoded (e.g. `c\6flor` is
+ * `color`) and property names are ASCII case-insensitive except custom
+ * properties (`--foo`) which are case-sensitive. Only ASCII `A-Z` is lowercased
+ * as Unicode case mapping could turn non-ASCII characters into ASCII letters.
+ *
+ * @internal
+ */
+export function normalizePropertyName(property: string): string {
+	/* decode before checking for custom properties as `\2d-foo` is `--foo` */
+	const name = decodeEscapes(trimWhitespace(property));
+	return name.startsWith("--") ? name : name.replaceAll(asciiUppercase, (ch) => ch.toLowerCase());
 }
 
 /**

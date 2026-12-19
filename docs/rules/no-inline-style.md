@@ -58,6 +58,7 @@ If set attributes listed in this array is ignored.
 
 List of CSS properties to ignore.
 If the `style` attribute contains only the properties listed no error will be yielded.
+Property names are case-insensitive, except custom properties (e.g. `--foo`) which are case-sensitive.
 
 By default `display` is allowed.
 
@@ -82,5 +83,5 @@ Setting this option to `false` disallows CSS variables as well:
 
 ## Version history
 
-- %version% - Improved parsing of the `style` attribute: property names are matched case-insensitively against `allowedProperties`, comments are ignored and semicolons inside strings or blocks such as `url(..)` no longer split declarations.
+- %version% - Improved parsing of the `style` attribute: standard property names (both in the attribute and in `allowedProperties`) are matched case-insensitively while custom properties (e.g. `--foo`) remain case-sensitive, CSS escapes in property names are decoded, comments are ignored and semicolons inside strings or blocks such as `url(..)` no longer split declarations.
 - 10.16.0 - `allowVariables` option added
