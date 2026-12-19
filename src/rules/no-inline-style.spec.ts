@@ -285,6 +285,17 @@ describe("rule no-inline-style", () => {
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeValid();
 		});
+
+		it("should decode escapes in property names", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: { "no-inline-style": ["error", { allowedProperties: ["color"] }] },
+			});
+			const markup = /* HTML */ ` <p style="c\\6flor: red"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
 	});
 
 	describe("allowVariables", () => {

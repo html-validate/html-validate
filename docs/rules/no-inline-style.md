@@ -82,5 +82,5 @@ Setting this option to `false` disallows CSS variables as well:
 
 ## Version history
 
-- %version% - CSS property names are matched case-insensitively against `allowedProperties` and CSS comments are ignored.
+- %version% - Improved parsing of the `style` attribute: property names are matched case-insensitively against `allowedProperties`, comments are ignored and semicolons inside strings or blocks such as `url(..)` no longer split declarations.
 - 10.16.0 - `allowVariables` option added

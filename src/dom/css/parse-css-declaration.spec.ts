@@ -65,6 +65,84 @@ it("should preserve colons in value", () => {
 	});
 });
 
+it("should not split on escaped colon in property name", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("--a\\:b: 1; --c\\:d:e: 2; color: red");
+	expect(decl).toEqual({
+		"--a:b": "1",
+		"--c:d": "e: 2",
+		color: "red",
+	});
+});
+
+it("should decode escapes in property names", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			"c\\6flor: red",
+			"\\42 ACKGROUND: blue",
+			"MAR\\gin: 0",
+			"\\2d-Foo: 1",
+			"-\\2d Bar: 2",
+			"--B\\61z: 3",
+			"\\212a: 4",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		color: "red",
+		background: "blue",
+		margin: "0",
+		"--Foo": "1",
+		"--Bar": "2",
+		"--Baz": "3",
+		"\u{212A}": "4",
+	});
+});
+
+it("should only trim CSS whitespace", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		"\tcolor\t:\nred\f;\r--a\u{A0}: 1; --b: \u{A0}b\u{A0}; --c: c !\u{A0}important",
+	);
+	expect(decl).toEqual({
+		color: "red",
+		"--a\u{A0}": "1",
+		"--b": "\u{A0}b\u{A0}",
+		"--c": "c !\u{A0}important",
+	});
+});
+
+it("should keep escaped trailing whitespace", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			"--a: a\\ !important",
+			"--b: b\\  ",
+			"--c: c\\\t",
+			"--d: d\\\\ ",
+			"--e\\ : e",
+			"--f: \\41 ",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": "a\\ ",
+		"--b": "b\\ ",
+		"--c": "c\\\t",
+		"--d": "d\\\\",
+		"--e ": "e",
+		"--f": "\\41",
+	});
+});
+
+it("should keep internal whitespace runs", () => {
+	expect.assertions(1);
+	const spaces = " ".repeat(100_000);
+	const decl = parseCssDeclaration(`--x: a${spaces}b${spaces}`);
+	expect(decl).toEqual({
+		"--x": `a${spaces}b`,
+	});
+});
+
 it("should strip !important from value", () => {
 	expect.assertions(1);
 	const decl = parseCssDeclaration(
@@ -74,6 +152,119 @@ it("should strip !important from value", () => {
 		color: "red",
 		background: "blue",
 		margin: "0",
+	});
+});
+
+it("should preserve token boundaries when stripping comments", () => {
+	expect.assertions(4);
+	/* comment ends the hex escape: `i` and `mportant` are separate identifiers */
+	expect(parseCssDeclaration("--a: a !\\69/**/mportant")).toEqual({ "--a": "a !\\69  mportant" });
+	expect(parseCssDeclaration("--a: a !\\69 /**/mportant")).toEqual({ "--a": "a !\\69  mportant" });
+	/* escaped backslash is not a hex escape */
+	expect(parseCssDeclaration("--a: a\\\\69/**/b")).toEqual({ "--a": "a\\\\69 b" });
+	/* uninterrupted escape is still recognized */
+	expect(parseCssDeclaration("--a: a !\\69mportant/**/")).toEqual({ "--a": "a" });
+});
+
+it("should terminate hex escape before comment", () => {
+	expect.assertions(4);
+	expect(parseCssDeclaration("--a: \\69/**/b")).toEqual({ "--a": "\\69  b" });
+	/* escaped backslash followed by plain text */
+	expect(parseCssDeclaration("--a: \\\\69/**/b")).toEqual({ "--a": "\\\\69 b" });
+	/* hex escape at the start of the input */
+	expect(parseCssDeclaration("\\69/**/: b")).toEqual({ i: "b" });
+	/* consecutive comments only need a single terminator */
+	expect(parseCssDeclaration("--a: \\69/**//**/b")).toEqual({ "--a": "\\69   b" });
+});
+
+it("should handle long backslash run before hex escape and comment", () => {
+	expect.assertions(2);
+	const even = "\\".repeat(1000);
+	const odd = "\\".repeat(1001);
+	/* odd run: the last backslash starts a hex escape */
+	expect(parseCssDeclaration(`--a: ${odd}69/**/b`)).toEqual({ "--a": `${odd}69  b` });
+	/* even run: all backslashes are escaped, no hex escape */
+	expect(parseCssDeclaration(`--a: ${even}69/**/b`)).toEqual({ "--a": `${even}69 b` });
+});
+
+it("should not look past declaration boundary when replacing comments", () => {
+	expect.assertions(2);
+	/* the hex escape ends the previous declaration, not the one with the comment */
+	expect(parseCssDeclaration("--a: \\69;/**/--b: c")).toEqual({ "--a": "\\69", "--b": "c" });
+	/* semicolon inside a block belongs to the same declaration */
+	expect(parseCssDeclaration("--a: (\\69;\\69/**/b)")).toEqual({ "--a": "(\\69;\\69  b)" });
+});
+
+it("should replace many comments in a single declaration", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration(`--a: ${"a/**/".repeat(1000)}`)).toEqual({
+		"--a": "a ".repeat(1000).trimEnd(),
+	});
+	expect(parseCssDeclaration(`--a: ${"\\69/**/".repeat(1000)}`)).toEqual({
+		"--a": "\\69  ".repeat(1000).trimEnd(),
+	});
+});
+
+it("should strip escaped !important from value", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			"--a: a !\\69mportant",
+			"--b: b !IMPORT\\41NT",
+			"--c: c !\\49 mportant ",
+			"--d: d ! \\69mportant",
+			"--e: e !/* x */\\69mportant/* y */",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": "a",
+		"--b": "b",
+		"--c": "c",
+		"--d": "d",
+		"--e": "e",
+	});
+});
+
+it("should not strip other values resembling !important", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			"--a: a !\\69mportan",
+			"--b: b !\\69mportantx",
+			"--c: c !\\131mportant",
+			'--d: d !"important"',
+			"--e: e !\\69mportant\\21",
+			"--f: f \\!important",
+			"--g: g important",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": "a !\\69mportan",
+		"--b": "b !\\69mportantx",
+		"--c": "c !\\131mportant",
+		"--d": 'd !"important"',
+		"--e": "e !\\69mportant\\21",
+		"--f": "f \\!important",
+		"--g": "g important",
+	});
+});
+
+it("should only strip top-level !important", () => {
+	expect.assertions(6);
+	expect(parseCssDeclaration("--a: url(a) !important")).toEqual({ "--a": "url(a)" });
+	expect(parseCssDeclaration("--a: (a) !important")).toEqual({ "--a": "(a)" });
+	/* unclosed blocks runs until the end, the priority is part of the block */
+	expect(parseCssDeclaration("--a: (a !important")).toEqual({ "--a": "(a !important" });
+	expect(parseCssDeclaration("--a: f(a !important")).toEqual({ "--a": "f(a !important" });
+	expect(parseCssDeclaration("--a: [a !important")).toEqual({ "--a": "[a !important" });
+	expect(parseCssDeclaration("--a: {a !important")).toEqual({ "--a": "{a !important" });
+});
+
+it("should not strip !important inside unterminated url", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("--a: url(a!important");
+	expect(decl).toEqual({
+		"--a": "url(a!important",
 	});
 });
 
@@ -167,6 +358,260 @@ it("should handle unterminated string", () => {
 	expect(decl).toEqual({
 		color: "red",
 		content: '"/* b',
+	});
+});
+
+it("should not split on semicolons inside strings", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(`content: "a;b"; quotes: 'c;d' "e\\";f"; color: red`);
+	expect(decl).toEqual({
+		content: '"a;b"',
+		quotes: `'c;d' "e\\";f"`,
+		color: "red",
+	});
+});
+
+it("should not split on escaped semicolons", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("content: a\\;b; color: red");
+	expect(decl).toEqual({
+		content: "a\\;b",
+		color: "red",
+	});
+});
+
+it("should not split on semicolons inside blocks", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		"background-image: url(data:image/png;base64,AAAA); --a: (a;b); --b: [a;b]; --c: {a;b}; --d: f(a;[b;{c;d}]); color: red",
+	);
+	expect(decl).toEqual({
+		"background-image": "url(data:image/png;base64,AAAA)",
+		"--a": "(a;b)",
+		"--b": "[a;b]",
+		"--c": "{a;b}",
+		"--d": "f(a;[b;{c;d}])",
+		color: "red",
+	});
+});
+
+it("should handle unquoted url", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			"--a: url(a/*b*/c.png)",
+			"--b: url(a[b{c]d.png)",
+			"--c: URL(a\\)b;c.png)",
+			"--d: url( a.png )",
+			"--e: url(a(b).png)",
+			`--f: url(a"b'c.png)`,
+			"color: red",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": "url(a/*b*/c.png)",
+		"--b": "url(a[b{c]d.png)",
+		"--c": "URL(a\\)b;c.png)",
+		"--d": "url( a.png )",
+		"--e": "url(a(b).png)",
+		"--f": `url(a"b'c.png)`,
+		color: "red",
+	});
+});
+
+it("should handle quoted url", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(`--a: url("a[b;c.png"); --b: url( 'a/*b*/c.png' ); color: red`);
+	expect(decl).toEqual({
+		"--a": 'url("a[b;c.png")',
+		"--b": "url( 'a/*b*/c.png' )",
+		color: "red",
+	});
+});
+
+it("should handle unterminated unquoted url", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("--a: url(a[b.png; color: red");
+	expect(decl).toEqual({
+		"--a": "url(a[b.png; color: red",
+	});
+});
+
+it("should not handle function ending with url as url", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("--a: myurl(a[b); color: red");
+	expect(decl).toEqual({
+		"--a": "myurl(a[b); color: red",
+	});
+});
+
+it("should handle unquoted url with escaped function name", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			"--a: u\\72l(a[b)",
+			"--b: \\75 rl(a[b)",
+			"--c: \\55\\52\\4c(a[b)",
+			"--d: u\\rl(a[b)",
+			"color: red",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": "u\\72l(a[b)",
+		"--b": "\\75 rl(a[b)",
+		"--c": "\\55\\52\\4c(a[b)",
+		"--d": "u\\rl(a[b)",
+		color: "red",
+	});
+});
+
+it("should not handle other identifiers decoding to url as url", () => {
+	expect.assertions(10);
+	/* each of these is a regular function (or a dimension, hash or at-keyword) */
+	const prefixes = ["m\\75rl", "\\6d url", "-url", "\\-url", "1url", "#url", "@url"];
+	/* invalid code points decode to U+FFFD */
+	prefixes.push("u\\0 rl", "u\\d800 rl", "u\\110000 rl");
+	for (const prefix of prefixes) {
+		expect(parseCssDeclaration(`--a: ${prefix}(a[b); color: red`)).toEqual({
+			"--a": `${prefix}(a[b); color: red`,
+		});
+	}
+});
+
+it("should keep backslash not forming a valid escape", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration("--a: a\\\n(b; color: red")).toEqual({
+		"--a": "a\\\n(b; color: red",
+	});
+	expect(parseCssDeclaration("--a: a; color: red\\")).toEqual({
+		"--a": "a",
+		color: "red\\",
+	});
+});
+
+it("should handle url after CDO token as url", () => {
+	expect.assertions(4);
+	expect(parseCssDeclaration('--a: <!--url(a"b); color: red')).toEqual({
+		"--a": '<!--url(a"b)',
+		color: "red",
+	});
+	expect(parseCssDeclaration("--a: <!--a; color: red")).toEqual({
+		"--a": "<!--a",
+		color: "red",
+	});
+	/* not a CDO token, `-url(` and `--url(` are regular functions */
+	expect(parseCssDeclaration('--a: <!-url(a"b); color: red')).toEqual({
+		"--a": '<!-url(a"b); color: red',
+	});
+	expect(parseCssDeclaration('--a: a--url(a"b); color: red')).toEqual({
+		"--a": 'a--url(a"b); color: red',
+	});
+});
+
+it("should handle url after delimiter as url", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("--a: .url(a[b); color: red");
+	expect(decl).toEqual({
+		"--a": ".url(a[b)",
+		color: "red",
+	});
+});
+
+it("should ignore mismatched closing brackets", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("--a: (a]; b); --b: a); color: red");
+	expect(decl).toEqual({
+		"--a": "(a]; b)",
+		"--b": "a)",
+		color: "red",
+	});
+});
+
+it("should handle unterminated blocks", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("color: red (; background: blue");
+	expect(decl).toEqual({
+		color: "red (; background: blue",
+	});
+});
+
+it("should end strings at unescaped newline", () => {
+	expect.assertions(4);
+	expect(parseCssDeclaration('content: "a\n; color: red')).toEqual({
+		content: '"a',
+		color: "red",
+	});
+	expect(parseCssDeclaration("content: 'a\r\n; color: red")).toEqual({
+		content: "'a",
+		color: "red",
+	});
+	expect(parseCssDeclaration('content: "a\r; color: red')).toEqual({
+		content: '"a',
+		color: "red",
+	});
+	expect(parseCssDeclaration('content: "a\f; color: red')).toEqual({
+		content: '"a',
+		color: "red",
+	});
+});
+
+it("should not end strings at escaped newline", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration('content: "a\\\n; b"; color: red')).toEqual({
+		content: '"a\\\n; b"',
+		color: "red",
+	});
+	expect(parseCssDeclaration('content: "a\\\r\n; b"; color: red')).toEqual({
+		content: '"a\\\r\n; b"',
+		color: "red",
+	});
+});
+
+it("should not end strings at newline terminating a hex escape", () => {
+	expect.assertions(4);
+	expect(parseCssDeclaration('content: "\\41\n; b"; color: red')).toEqual({
+		content: '"\\41\n; b"',
+		color: "red",
+	});
+	expect(parseCssDeclaration('content: "\\41\r\n; b"; color: red')).toEqual({
+		content: '"\\41\r\n; b"',
+		color: "red",
+	});
+	expect(parseCssDeclaration('content: "\\41\f; b"; color: red')).toEqual({
+		content: '"\\41\f; b"',
+		color: "red",
+	});
+	expect(parseCssDeclaration("content: '\\00004a\n; b'; color: red")).toEqual({
+		content: "'\\00004a\n; b'",
+		color: "red",
+	});
+});
+
+it("should end strings at newline after a complete hex escape", () => {
+	expect.assertions(3);
+	/* hex escape is at most six digits, the seventh is a regular character */
+	expect(parseCssDeclaration('content: "\\0000411\n; color: red')).toEqual({
+		content: '"\\0000411',
+		color: "red",
+	});
+	/* only a single whitespace is consumed by the hex escape */
+	expect(parseCssDeclaration('content: "\\41 \n; color: red')).toEqual({
+		content: '"\\41',
+		color: "red",
+	});
+	/* non-hex escape */
+	expect(parseCssDeclaration('content: "\\g\n; color: red')).toEqual({
+		content: '"\\g',
+		color: "red",
+	});
+});
+
+it("should omit empty declarations", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("color: red;; ; /* a */; background: blue");
+	expect(decl).toEqual({
+		color: "red",
+		background: "blue",
 	});
 });
 
