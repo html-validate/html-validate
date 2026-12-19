@@ -113,6 +113,63 @@ it("should preserve case of values", () => {
 	});
 });
 
+it("should strip comments", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		"/* a */ color/* b */: /* c */ hotpink !/* d */important; /* e; f: g */ background: blue /* h */",
+	);
+	expect(decl).toEqual({
+		color: "hotpink",
+		background: "blue",
+	});
+});
+
+it("should strip comments containing declarations", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("color: hotpink /* ; background: blue */");
+	expect(decl).toEqual({
+		color: "hotpink",
+	});
+});
+
+it("should strip unterminated comment", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("color: red /* unterminated; background: blue");
+	expect(decl).toEqual({
+		color: "red",
+	});
+});
+
+it("should not strip comments inside strings", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		`content: "/* a */"; quotes: '/* b */' "\\" /* c */"; --foo: /* d */ bar`,
+	);
+	expect(decl).toEqual({
+		content: '"/* a */"',
+		quotes: `'/* b */' "\\" /* c */"`,
+		"--foo": "bar",
+	});
+});
+
+it("should strip comments after escaped quotes", () => {
+	expect.assertions(1);
+	/* escaped quote outside a string does not start a string */
+	const decl = parseCssDeclaration(`font-family: a\\"b /* c */`);
+	expect(decl).toEqual({
+		"font-family": 'a\\"b',
+	});
+});
+
+it("should handle unterminated string", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(`color: red /* a */; content: "/* b`);
+	expect(decl).toEqual({
+		color: "red",
+		content: '"/* b',
+	});
+});
+
 it("should handle empty string", () => {
 	expect.assertions(1);
 	const decl = parseCssDeclaration("");

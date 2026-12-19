@@ -82,5 +82,5 @@ Setting this option to `false` disallows CSS variables as well:
 
 ## Version history
 
-- %version% - CSS property names are matched case-insensitively against `allowedProperties`.
+- %version% - CSS property names are matched case-insensitively against `allowedProperties` and CSS comments are ignored.
 - 10.16.0 - `allowVariables` option added
