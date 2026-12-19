@@ -274,6 +274,85 @@ describe("rule no-inline-style", () => {
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeValid();
 		});
+
+		it("should normalize allowed properties", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: {
+					"no-inline-style": [
+						"error",
+						{ allowedProperties: ["Color", " BACKGROUND "], allowVariables: false },
+					],
+				},
+			});
+			const markup = /* HTML */ ` <p style="color: red; background: blue"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should not trim non-CSS whitespace from allowed properties", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: {
+					"no-inline-style": [
+						"error",
+						{ allowedProperties: ["--Foo\u{A0}"], allowVariables: false },
+					],
+				},
+			});
+			const markup = /* HTML */ ` <p style="--Foo: red"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+		});
+
+		it("should match allowed custom properties case-sensitively", async () => {
+			expect.assertions(2);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: {
+					"no-inline-style": ["error", { allowedProperties: ["--Foo"], allowVariables: false }],
+				},
+			});
+			const valid = await htmlvalidate.validateString(/* HTML */ ` <p style="--Foo: red"></p> `);
+			const invalid = await htmlvalidate.validateString(/* HTML */ ` <p style="--foo: red"></p> `);
+			expect(valid).toBeValid();
+			expect(invalid).toBeInvalid();
+		});
+
+		it("should handle property names case-insensitively", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: { "no-inline-style": ["error", { allowedProperties: ["color"] }] },
+			});
+			const markup = /* HTML */ ` <p style="COLOR: red !important"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should decode escapes in property names", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: { "no-inline-style": ["error", { allowedProperties: ["color"] }] },
+			});
+			const markup = /* HTML */ ` <p style="c\\6flor: red"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should report __proto__ property", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: { "no-inline-style": ["error", { allowedProperties: ["display"] }] },
+			});
+			const markup = /* HTML */ ` <p style="display: block; __proto__: red"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+		});
 	});
 
 	describe("allowVariables", () => {

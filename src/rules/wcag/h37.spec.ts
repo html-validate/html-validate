@@ -58,6 +58,47 @@ describe("rule h37", () => {
 			expect(report).toBeValid();
 		});
 
+		it("should not report when img is hidden by important declaration", async () => {
+			expect.assertions(1);
+			const markup = /* HTML */ ` <img style="display: none !important; display: block" /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should report when comment splits important keyword", async () => {
+			expect.assertions(1);
+			const markup = /* HTML */ ` <img style="display: none !\\69/**/mportant; display: block" /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+		});
+
+		it("should not report when img is hidden after invalid important declaration", async () => {
+			expect.assertions(1);
+			const markup = /* HTML */ ` <img style="display: !important; display: none" /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should not report when img is hidden after important declaration with bad url", async () => {
+			expect.assertions(1);
+			const markup = /* HTML */ ` <img style='display: url(a"b) !important; display: none' /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should report when img is shown by important declaration", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ ` <img style="display: block !important; display: none" /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: <img> is missing required "alt" attribute (wcag/h37)
+				> 1 |  <img style="display: block !important; display: none" />
+				    |   ^^^
+				Selector: img"
+			`);
+		});
+
 		it("should report error when img is missing alt attribute", async () => {
 			expect.assertions(2);
 			const markup = /* HTML */ ` <img /> `;
