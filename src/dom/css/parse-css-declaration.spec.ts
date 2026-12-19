@@ -260,11 +260,185 @@ it("should only strip top-level !important", () => {
 	expect(parseCssDeclaration("--a: {a !important")).toEqual({ "--a": "{a !important" });
 });
 
+it("should ignore declaration with repeated priority", () => {
+	expect.assertions(3);
+	expect(parseCssDeclaration("display: none; display: block !important !important")).toEqual({
+		display: "none",
+	});
+	expect(parseCssDeclaration("display: block !important !important; display: none")).toEqual({
+		display: "none",
+	});
+	/* retained as written when there is no other declaration */
+	expect(parseCssDeclaration("display: none !important !important")).toEqual({
+		display: "none !important",
+	});
+});
+
+it("should ignore custom property declaration with repeated priority", () => {
+	expect.assertions(1);
+	expect(parseCssDeclaration("--x: a; --x: b !important !important")).toEqual({ "--x": "a" });
+});
+
+it("should ignore declaration with top-level ! in value", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration("--x: a; --x: a ! b")).toEqual({ "--x": "a" });
+	expect(parseCssDeclaration("display: none; display: block ! inline")).toEqual({
+		display: "none",
+	});
+});
+
+it("should ignore declaration with bad string", () => {
+	expect.assertions(3);
+	expect(parseCssDeclaration('display: "bad\n!important; display: none')).toEqual({
+		display: "none",
+	});
+	expect(parseCssDeclaration('display: none; display: "bad\n')).toEqual({ display: "none" });
+	/* also inside a block */
+	expect(parseCssDeclaration('--x: a; --x: f("b\n)')).toEqual({ "--x": "a" });
+});
+
+it("should ignore declaration with bad url", () => {
+	expect.assertions(7);
+	expect(parseCssDeclaration('display: url(a"b) !important; display: none')).toEqual({
+		display: "none",
+	});
+	expect(parseCssDeclaration('display: none; display: url(a"b)')).toEqual({ display: "none" });
+	for (const bad of ["url(a'b)", "url(a(b)", "url(a b)", "url(a\\\nb)", "url(a\u{1}b)"]) {
+		expect(parseCssDeclaration(`--x: a; --x: ${bad}`)).toEqual({ "--x": "a" });
+	}
+});
+
+it("should keep declaration with bad token when it is the only one for the property", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration('display: url(a"b) !important')).toEqual({ display: 'url(a"b)' });
+	expect(parseCssDeclaration('--x: "bad\n')).toEqual({ "--x": '"bad' });
+});
+
+it("should not treat well-formed strings and urls as bad", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			'--a: x; --a: "b\\\nc" !important; --a: y',
+			"--b: x; --b: url( a ) !important; --b: y",
+			'--c: x; --c: url(a\\"b) !important; --c: y',
+			'--d: x; --d: "a"\n!important; --d: y',
+			"--e: x; --e: url(\\29 ) !important; --e: y",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": '"b\\\nc"',
+		"--b": "url( a )",
+		"--c": 'url(a\\"b)',
+		"--d": '"a"',
+		"--e": "url(\\29 )",
+	});
+});
+
+it("should not treat unterminated string or url at end of input as bad", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration('--x: a; --x: "unterminated')).toEqual({ "--x": '"unterminated' });
+	expect(parseCssDeclaration("--x: a; --x: url(unterminated")).toEqual({
+		"--x": "url(unterminated",
+	});
+});
+
+it("should not treat url with backslash at end of input as bad", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration("--x: a; --x: url(b\\")).toEqual({ "--x": "url(b\\" });
+	expect(parseCssDeclaration("--x: a; --x: url(b\\\n")).toEqual({ "--x": "a" });
+});
+
+it("should allow ! inside strings, blocks, urls and escapes", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		[
+			'--a: x; --a: "!"',
+			"--b: x; --b: (!)",
+			"--c: x; --c: [!]",
+			"--d: x; --d: {!}",
+			"--e: x; --e: url(a!b)",
+			"--f: x; --f: \\!",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": '"!"',
+		"--b": "(!)",
+		"--c": "[!]",
+		"--d": "{!}",
+		"--e": "url(a!b)",
+		"--f": "\\!",
+	});
+});
+
+it("should strip priority after ! inside strings, blocks, urls and escapes", () => {
+	expect.assertions(1);
+	/* the later normal declarations lose against the important ones */
+	const decl = parseCssDeclaration(
+		[
+			'--a: "!" !important; --a: x',
+			"--b: (!) !important; --b: x",
+			"--c: url(a!b) !important; --c: x",
+			"--d: \\! !important; --d: x",
+		].join(";"),
+	);
+	expect(decl).toEqual({
+		"--a": '"!"',
+		"--b": "(!)",
+		"--c": "url(a!b)",
+		"--d": "\\!",
+	});
+});
+
+it("should allow ! inside unclosed block", () => {
+	expect.assertions(1);
+	expect(parseCssDeclaration("--x: a; --x: f(! !important")).toEqual({ "--x": "f(! !important" });
+});
+
 it("should not strip !important inside unterminated url", () => {
 	expect.assertions(1);
 	const decl = parseCssDeclaration("--a: url(a!important");
 	expect(decl).toEqual({
 		"--a": "url(a!important",
+	});
+});
+
+it("should use last declaration for duplicate properties", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration("display: block; DISPLAY: none")).toEqual({ display: "none" });
+	expect(parseCssDeclaration("display: block !important; display: none !important")).toEqual({
+		display: "none",
+	});
+});
+
+it("should ignore empty values for standard properties when resolving duplicates", () => {
+	expect.assertions(5);
+	expect(parseCssDeclaration("display: !important; display: none")).toEqual({ display: "none" });
+	expect(parseCssDeclaration("display: none; display:")).toEqual({ display: "none" });
+	expect(parseCssDeclaration("display: none; display: !important")).toEqual({ display: "none" });
+	/* retained when there is no other declaration */
+	expect(parseCssDeclaration("display:")).toEqual({ display: "" });
+	/* empty values are valid for custom properties */
+	expect(parseCssDeclaration("--x: !important; --x: a; --y: a; --y:")).toEqual({
+		"--x": "",
+		"--y": "",
+	});
+});
+
+it("should handle __proto__ as regular property", () => {
+	expect.assertions(3);
+	const decl = parseCssDeclaration("display: block; __proto__: red; constructor: blue");
+	expect(Object.keys(decl)).toEqual(["display", "__proto__", "constructor"]);
+	expect(Object.getPrototypeOf(decl)).toBe(Object.prototype);
+	expect(Object.getOwnPropertyDescriptor(decl, "__proto__")?.value).toBe("red");
+});
+
+it("should prefer important declaration for duplicate properties", () => {
+	expect.assertions(2);
+	expect(parseCssDeclaration("display: block !important; display: none")).toEqual({
+		display: "block",
+	});
+	expect(parseCssDeclaration("display: block; display: none !important; display: inline")).toEqual({
+		display: "none",
 	});
 });
 

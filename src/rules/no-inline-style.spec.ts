@@ -342,6 +342,17 @@ describe("rule no-inline-style", () => {
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeValid();
 		});
+
+		it("should report __proto__ property", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: { "no-inline-style": ["error", { allowedProperties: ["display"] }] },
+			});
+			const markup = /* HTML */ ` <p style="display: block; __proto__: red"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+		});
 	});
 
 	describe("allowVariables", () => {

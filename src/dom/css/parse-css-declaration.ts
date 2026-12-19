@@ -1,7 +1,19 @@
 import { DynamicValue } from "../dynamic-value";
 import { type CSSStyleDeclaration } from "./css-style-declaration";
 
-type PropertyValuePair = [property: string, value: string];
+interface Declaration {
+	property: string;
+	value: string;
+	important: boolean;
+	/** `false` if the value is syntactically invalid, e.g. contains a stray `!` */
+	valid: boolean;
+}
+
+interface PropertyValue {
+	value: string;
+	important: boolean;
+	valid: boolean;
+}
 
 /**
  * Matches a hexadecimal escape (without the leading backslash): up to six hex
@@ -66,6 +78,14 @@ function isNewline(ch: string): boolean {
 }
 
 /**
+ * Returns true if the character is a non-printable code point (U+0000 to
+ * U+0008, U+000B, U+000E to U+001F or U+007F).
+ */
+function isNonPrintable(ch: string): boolean {
+	return ch <= "\u{8}" || ch === "\u{B}" || (ch >= "\u{E}" && ch <= "\u{1F}") || ch === "\u{7F}";
+}
+
+/**
  * Returns true if the character at `index` is escaped, i.e. preceded by an odd
  * number of backslashes.
  */
@@ -98,12 +118,14 @@ function trimWhitespace(value: string): string {
 /**
  * Strips the `!important` priority from the value, similar to how
  * `CSSStyleDeclaration.getPropertyValue()` returns the value without priority.
+ * The priority and whether the value is valid are returned separately.
  */
-function normalizePropertyValue(value: string | undefined): string {
+function normalizePropertyValue(value: string | undefined): PropertyValue {
 	if (!value) {
-		return "";
+		return { value: "", important: false, valid: true };
 	}
-	return trimWhitespace(stripImportant(value));
+	const result = stripImportant(value);
+	return { ...result, value: trimWhitespace(result.value) };
 }
 
 /**
@@ -124,25 +146,26 @@ function escapeLength(value: string, index: number): number {
 }
 
 /**
- * Returns the index after the string starting at `start`. Unterminated strings
- * run until the end of the input. Similar to browsers, an unescaped newline
- * ends the string (as an invalid string) without consuming the newline.
+ * Scans the string starting at `start` and returns the index after it.
+ * Unterminated strings run until the end of the input. Similar to browsers, an
+ * unescaped newline ends the string as a bad string (`bad` is set) without
+ * consuming the newline.
  */
-function findStringEnd(value: string, start: number): number {
+function scanString(value: string, start: number): { end: number; bad: boolean } {
 	const quote = value[start];
 	let i = start + 1;
 	while (i < value.length) {
 		const ch = value[i];
 		if (ch === quote) {
-			return i + 1;
+			return { end: i + 1, bad: false };
 		}
 		if (isNewline(ch)) {
-			return i;
+			return { end: i, bad: true };
 		}
 		/* skip escaped characters, e.g. \" or an escaped newline */
 		i += ch === "\\" ? escapeLength(value, i) : 1;
 	}
-	return value.length;
+	return { end: value.length, bad: false };
 }
 
 /**
@@ -241,6 +264,55 @@ function findUrlEnd(value: string, start: number): number | null {
 }
 
 /**
+ * Returns true if the code point at `index` makes an unquoted URL a bad URL: a
+ * quote, `(`, a non-printable code point or an invalid escape (`\` followed by
+ * a newline, a `\` at the end of the input is valid).
+ */
+function isBadUrlCodePoint(value: string, index: number): boolean {
+	const ch = value[index];
+	if (ch === "\\") {
+		/* a backslash at the end of the input is valid */
+		return isNewline(value[index + 1] ?? "");
+	}
+	return ch === '"' || ch === "'" || ch === "(" || isNonPrintable(ch);
+}
+
+/**
+ * Returns true if the whitespace at `index` inside an unquoted URL makes it a
+ * bad URL, i.e. it is not followed by `)` or the end of the input.
+ */
+function isBadUrlWhitespace(value: string, index: number): boolean {
+	let i = index;
+	while (isWhitespace(value[i])) {
+		i++;
+	}
+	return i < value.length && value[i] !== ")";
+}
+
+/**
+ * Returns true if the unquoted URL whose content starts at `start` (i.e. after
+ * `url(`) and ends at `end` is a bad URL: it contains a quote, `(`, a
+ * non-printable code point, an invalid escape (`\` followed by a newline) or
+ * whitespace not directly followed by `)` (or the end of the input).
+ */
+function isBadUrl(value: string, start: number, end: number): boolean {
+	let i = start;
+	while (isWhitespace(value[i])) {
+		i++;
+	}
+	while (i < end && value[i] !== ")") {
+		if (isWhitespace(value[i])) {
+			return isBadUrlWhitespace(value, i);
+		}
+		if (isBadUrlCodePoint(value, i)) {
+			return true;
+		}
+		i += value[i] === "\\" ? escapeLength(value, i) : 1;
+	}
+	return false;
+}
+
+/**
  * Returns the index after the identifier starting at `start`. If the
  * identifier is `url` (compared after decoding escapes, e.g. `u\72l`) followed
  * by `(` the unquoted URL is consumed as well.
@@ -284,7 +356,7 @@ function findTokenEnd(value: string, start: number): number {
 		return start + escapeLength(value, start);
 	}
 	if (ch === '"' || ch === "'") {
-		return findStringEnd(value, start);
+		return scanString(value, start).end;
 	}
 	if (ch === "/" && value[start + 1] === "*") {
 		const end = value.indexOf("*/", start + 2);
@@ -294,33 +366,84 @@ function findTokenEnd(value: string, start: number): number {
 }
 
 /**
- * Strips a trailing top-level `!important` priority. The keyword is compared
- * after decoding escapes so `!\69mportant` is also stripped. Whitespace (and
- * comments, which have already been replaced with whitespace) is allowed
- * around it.
+ * Returns true if the token between `start` and `end` is a bad string (ended
+ * by a newline) or a bad URL. Similar to browsers, a value containing such a
+ * token is invalid.
  */
-function stripImportant(value: string): string {
-	/* find the last two non-whitespace tokens */
+function isBadToken(value: string, start: number, end: number): boolean {
+	const ch = value[start];
+	if (ch === '"' || ch === "'") {
+		return scanString(value, start).bad;
+	}
+	if (isIdentContinuation(value, start)) {
+		/* the token extends past the identifier only for an unquoted URL */
+		const identEnd = consumeIdent(value, start).end;
+		return identEnd < end && isBadUrl(value, identEnd + 1, end);
+	}
+	return false;
+}
+
+/**
+ * Scans the tokens of a value and returns the start of the last two
+ * non-whitespace tokens, the number of top-level `!` tokens, whether any token
+ * is a bad string or bad URL and whether a block is left unclosed.
+ */
+function scanValue(value: string): {
+	prev: number;
+	last: number;
+	bangs: number;
+	bad: boolean;
+	unclosed: boolean;
+} {
 	const stack: string[] = [];
 	let prev = -1;
 	let last = -1;
+	let bangs = 0;
+	let bad = false;
 	let i = 0;
 	while (i < value.length) {
 		const end = findTokenEnd(value, i);
 		updateBlockStack(stack, value.slice(i, end));
+		bad ||= isBadToken(value, i, end);
 		if (!isWhitespace(value[i])) {
 			prev = last;
 			last = i;
 		}
+		if (value[i] === "!" && stack.length === 0) {
+			bangs++;
+		}
 		i = end;
 	}
-	/* inside an unclosed block, e.g. `(a !important`, the priority is part of the block */
-	if (stack.length > 0 || prev === -1 || value[prev] !== "!") {
-		return value;
-	}
-	/* the last token must be an identifier: `"important"` or `\69mportant\21` are not */
-	const { name } = consumeIdent(value, last);
-	return importantKeyword.test(name) ? value.slice(0, prev) : value;
+	return { prev, last, bangs, bad, unclosed: stack.length > 0 };
+}
+
+/**
+ * Strips a trailing top-level `!important` priority. The keyword is compared
+ * after decoding escapes so `!\69mportant` is also stripped. Whitespace (and
+ * comments, which have already been replaced with whitespace) is allowed
+ * around it.
+ *
+ * A top-level `!` (i.e. not inside a string, block, URL or escaped) is only
+ * allowed as part of the trailing priority, any other top-level `!` (e.g.
+ * `a !important !important` or `a ! b`) makes the value invalid.
+ * Likewise a bad string or bad URL token anywhere in the value makes it
+ * invalid.
+ */
+function stripImportant(value: string): PropertyValue {
+	const { prev, last, bangs, bad, unclosed } = scanValue(value);
+	/* inside an unclosed block, e.g. `(a !important`, the priority is part of the
+	 * block. The last token must be an identifier: `"important"` or
+	 * `\69mportant\21` are not */
+	const important =
+		!unclosed &&
+		prev !== -1 &&
+		value[prev] === "!" &&
+		importantKeyword.test(consumeIdent(value, last).name);
+	return {
+		value: important ? value.slice(0, prev) : value,
+		important,
+		valid: !bad && bangs === (important ? 1 : 0),
+	};
 }
 
 /**
@@ -390,7 +513,9 @@ function splitDeclarations(value: string): string[] {
 		current.push(part.startsWith("/*") ? commentReplacement(value, start) : part);
 	}
 	declarations.push(current.join(""));
-	return declarations.map(trimWhitespace).filter(Boolean);
+	/* declarations are not trimmed here (names and values are trimmed when
+	 * normalized) as a trailing newline can end a bad string, e.g. `"a\n` */
+	return declarations.filter((it) => trimWhitespace(it) !== "");
 }
 
 /**
@@ -408,14 +533,24 @@ function findPropertyColon(value: string): number {
 	return -1;
 }
 
-function getCSSDeclarations(value: string): PropertyValuePair[] {
-	return splitDeclarations(value).map((it): PropertyValuePair => {
+function getCSSDeclarations(value: string): Declaration[] {
+	return splitDeclarations(value).map((it): Declaration => {
 		/* split on first colon only, the value itself may contain colons */
 		const index = findPropertyColon(it);
 		const property = index !== -1 ? it.slice(0, index) : it;
 		const value = index !== -1 ? it.slice(index + 1) : undefined;
-		return [normalizePropertyName(property), normalizePropertyValue(value)];
+		return { property: normalizePropertyName(property), ...normalizePropertyValue(value) };
 	});
+}
+
+/**
+ * Returns true if the declaration is valid: the value must be syntactically
+ * valid (e.g. no stray `!`) and non-empty, except for custom properties where
+ * an empty value is valid.
+ */
+function isValidDeclaration(declaration: Declaration): boolean {
+	const { property, value, valid } = declaration;
+	return valid && (value !== "" || property.startsWith("--"));
 }
 
 /**
@@ -439,6 +574,29 @@ export function parseCssDeclaration(value?: string | DynamicValue | null): CSSSt
 	if (!value || value instanceof DynamicValue) {
 		return {};
 	}
-	const pairs = getCSSDeclarations(value);
-	return Object.fromEntries(pairs);
+	/* similar to the cascade: an important declaration wins over a normal
+	 * declaration, otherwise the last declaration wins */
+	const result = new Map<string, string>();
+	const important = new Set<string>();
+	for (const declaration of getCSSDeclarations(value)) {
+		const { property } = declaration;
+		/* an invalid declaration is dropped by the cascade, it never overrides
+		 * another declaration and is only retained (as written) if there is no
+		 * other declaration for the property */
+		if (!isValidDeclaration(declaration)) {
+			if (!result.has(property)) {
+				result.set(property, declaration.value);
+			}
+			continue;
+		}
+		if (important.has(property) && !declaration.important) {
+			continue;
+		}
+		result.set(property, declaration.value);
+		if (declaration.important) {
+			important.add(property);
+		}
+	}
+	/* `Object.fromEntries()` creates own properties even for names such as `__proto__` */
+	return Object.fromEntries(result);
 }
