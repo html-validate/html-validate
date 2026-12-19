@@ -814,6 +814,13 @@ export class HtmlElement extends DOMNode {
 		return this._ownerDocument;
 	}
 
+	/**
+	 * Parsed declarations from the inline `style` attribute.
+	 *
+	 * Property names are lowercased (except custom properties) and values
+	 * have `!important` stripped. Values are otherwise returned as written.
+	 * Dynamic values yield an empty object.
+	 */
 	public get style(): CSSStyleDeclaration {
 		const attr = this.getAttribute("style");
 		return parseCssDeclaration(attr?.value);

@@ -54,6 +54,65 @@ it("should handle missing value", () => {
 	});
 });
 
+it("should preserve colons in value", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		'background: url("https://example.net/a.png") !important; content: "a:b:c"',
+	);
+	expect(decl).toEqual({
+		background: 'url("https://example.net/a.png")',
+		content: '"a:b:c"',
+	});
+});
+
+it("should strip !important from value", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration(
+		"color: red !important; background: blue!important; margin: 0 ! IMPORTANT",
+	);
+	expect(decl).toEqual({
+		color: "red",
+		background: "blue",
+		margin: "0",
+	});
+});
+
+it("should lowercase property names", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("COLOR: red; Background: blue");
+	expect(decl).toEqual({
+		color: "red",
+		background: "blue",
+	});
+});
+
+it("should only lowercase ASCII letters in property names", () => {
+	expect.assertions(1);
+	/* U+212A KELVIN SIGN lowercases to ASCII "k" with Unicode case mapping */
+	const decl = parseCssDeclaration("\u{212A}olor: red");
+	expect(decl).toEqual({
+		"\u{212A}olor": "red",
+	});
+});
+
+it("should preserve case of custom property names", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration("--Foo: red; --bar: blue");
+	expect(decl).toEqual({
+		"--Foo": "red",
+		"--bar": "blue",
+	});
+});
+
+it("should preserve case of values", () => {
+	expect.assertions(1);
+	const decl = parseCssDeclaration('font-family: "Open Sans"; visibility: HIDDEN');
+	expect(decl).toEqual({
+		"font-family": '"Open Sans"',
+		visibility: "HIDDEN",
+	});
+});
+
 it("should handle empty string", () => {
 	expect.assertions(1);
 	const decl = parseCssDeclaration("");

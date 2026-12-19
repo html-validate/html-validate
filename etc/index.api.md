@@ -799,7 +799,6 @@ export class HtmlElement extends DOMNode {
     // @internal
     someChildren(callback: (node: HtmlElement) => boolean): boolean;
     get startTagLocation(): Location_2;
-    // (undocumented)
     get style(): CSSStyleDeclaration_2;
     get tabIndex(): number | null;
     // (undocumented)

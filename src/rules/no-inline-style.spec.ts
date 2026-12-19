@@ -274,6 +274,17 @@ describe("rule no-inline-style", () => {
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeValid();
 		});
+
+		it("should handle property names case-insensitively", async () => {
+			expect.assertions(1);
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: { "no-inline-style": ["error", { allowedProperties: ["color"] }] },
+			});
+			const markup = /* HTML */ ` <p style="COLOR: red !important"></p> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
 	});
 
 	describe("allowVariables", () => {
