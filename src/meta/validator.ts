@@ -279,12 +279,12 @@ export class Validator {
 		}
 
 		const decoded = decodeCharacterReferences(value);
-		const caseInsensitiveValue = decoded.toLowerCase();
+		const caseInsensitiveValue = asciiLowercase(decoded);
 
 		return rule.enum.some((entry: string | RegExp | MetaAttributeNamedRegex) => {
 			if (typeof entry === "string") {
-				/* strings matched case-insensitive */
-				return caseInsensitiveValue === entry;
+				/* strings matched ASCII case-insensitive */
+				return caseInsensitiveValue === asciiLowercase(entry);
 			}
 			if (entry instanceof RegExp) {
 				/* bare RegExp (pre-expansion path, e.g. direct API usage) */

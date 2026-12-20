@@ -10,7 +10,7 @@ standards:
 # Allowed attribute values
 
 Validates attributes for allowed values.
-Enumerated string values are matched case insensitive while regular expressions are matched case sensitive unless `/i` is used.
+Enumerated string values are matched ASCII case-insensitive while regular expressions are matched case sensitive unless `/i` is used.
 
 Use [element-required-attributes](/rules/element-required-attributes.html) to validate presence of attributes.
 
@@ -59,6 +59,6 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
-- %version% - Decode character references before matching attribute values and match boolean attribute values ASCII case-insensitive.
+- %version% - Decode character references before matching attribute values and match boolean and enumerated values ASCII case-insensitive.
 - 11.29.0 - Treat form feed as separator in space-separated list attributes.
 - 11.28.0 - Each invalid token in list attributes is reported separately.

@@ -14,6 +14,9 @@ const metadata: MetaDataTable = {
 			"case-insensitive": {
 				enum: ["/foo/i"],
 			},
+			"mixed-case-keyword": {
+				enum: ["FooBar"],
+			},
 			"named-regex": {
 				enum: [{ name: "a positive integer", pattern: /^\d+$/ }],
 			},
@@ -105,6 +108,45 @@ describe("rule attribute-allowed-values", () => {
 			> 1 |  <input type="checkbox" checked="chec\u{212A}ed" />
 			    |                                  ^^^^^^^
 			Selector: input"
+		`);
+	});
+
+	it("should not report error when value is an ASCII case-insensitive match for mixed-case enumerated keyword", async () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<mock-element mixed-case-keyword="FooBar"></mock-element>
+			<mock-element mixed-case-keyword="foobar"></mock-element>
+			<mock-element mixed-case-keyword="FOOBAR"></mock-element>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
+	});
+
+	it("should report error when enumerated value only matches with non-ASCII case folding", async () => {
+		expect.assertions(2);
+		/* KELVIN SIGN lowercases to "k" with toLowerCase() but is not an ASCII letter */
+		const kelvin = "\u{212A}";
+		const markup = /* HTML */ `
+			<input type="chec${kelvin}box" />
+			<input type="chec&#x212A;box" />
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "type" has invalid value "chec\u{212A}box" (attribute-allowed-values)
+			  1 |
+			> 2 | 			<input type="chec\u{212A}box" />
+			    | 			             ^^^^^^^^
+			  3 | 			<input type="chec&#x212A;box" />
+			  4 |
+			Selector: input:nth-child(1)
+			error: Attribute "type" has invalid value "chec&#x212A;box" (attribute-allowed-values)
+			  1 |
+			  2 | 			<input type="chec\u{212A}box" />
+			> 3 | 			<input type="chec&#x212A;box" />
+			    | 			             ^^^^^^^^^^^^^^^
+			  4 |
+			Selector: input:nth-child(2)"
 		`);
 	});
 
