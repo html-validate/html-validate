@@ -2,6 +2,35 @@
 
 exports[`docs/rules/attribute-boolean-style.md inline validation: correct 1`] = `[]`;
 
+exports[`docs/rules/attribute-boolean-style.md inline validation: ignore-case-disabled 1`] = `
+[
+  {
+    "errorCount": 1,
+    "filePath": "inline",
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "messages": [
+      {
+        "column": 8,
+        "line": 1,
+        "message": "Attribute "required" should be set to required="required"",
+        "offset": 7,
+        "related": [],
+        "ruleId": "attribute-boolean-style",
+        "ruleUrl": "https://html-validate.org/rules/attribute-boolean-style.html",
+        "selector": "input",
+        "severity": 2,
+        "size": 8,
+      },
+    ],
+    "source": "<input required="REQUIRED" />",
+    "warningCount": 0,
+  },
+]
+`;
+
+exports[`docs/rules/attribute-boolean-style.md inline validation: ignore-case-enabled 1`] = `[]`;
+
 exports[`docs/rules/attribute-boolean-style.md inline validation: incorrect 1`] = `
 [
   {

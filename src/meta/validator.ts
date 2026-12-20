@@ -1,4 +1,5 @@
 import { type Attribute, type HtmlElement, DOMTokenList, DynamicValue, TokenList } from "../dom";
+import { asciiLowercase } from "../utils/ascii-lowercase";
 import { decodeCharacterReferences } from "../utils/decode-character-references";
 import {
 	type CategoryOrTag,
@@ -376,15 +377,6 @@ export class Validator {
 				throw new Error(`Invalid content category "${category}"`);
 		}
 	}
-}
-
-/**
- * Lowercase ASCII letters only, other characters are kept as-is.
- *
- * @see https://infra.spec.whatwg.org/#ascii-lowercase
- */
-function asciiLowercase(value: string): string {
-	return value.replaceAll(/[A-Z]+/g, (match) => match.toLowerCase());
 }
 
 function validateKeys(rule: PermittedGroup): void {

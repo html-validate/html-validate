@@ -45,7 +45,8 @@ This rule takes an optional object:
 
 ```json
 {
-  "style": "omit"
+  "style": "omit",
+  "ignoreCase": false
 }
 ```
 
@@ -54,3 +55,29 @@ This rule takes an optional object:
 - `omit` require boolean attributes to omit value, e.g. `<input required>`
 - `empty` require boolean attributes to be empty string, e.g. `<input required="">`
 - `name` require boolean attributes to be the attributes name, e.g. `<input required="required">`
+
+### `ignoreCase`
+
+- type: `boolean`
+- default: `false`
+
+Only used with the `name` style.
+By default the value must match the attribute name exactly as written, including case: `<input required="required">` and `<input REQUIRED="REQUIRED">` are both correct, but `<input required="REQUIRED">` is not.
+
+When enabled the value can be written in a different case than the attribute name (ASCII case-insensitive), e.g. `<input required="REQUIRED">`.
+
+With `ignoreCase` disabled (default):
+
+```html validate name="ignore-case-disabled" rules="attribute-boolean-style" attribute-boolean-style='{ "style": "name" }'
+<input required="REQUIRED" />
+```
+
+With `ignoreCase` enabled:
+
+```html validate name="ignore-case-enabled" rules="attribute-boolean-style" attribute-boolean-style='{ "style": "name", "ignoreCase": true }'
+<input required="REQUIRED" />
+```
+
+## Version history
+
+- %version% - `ignoreCase` option added.

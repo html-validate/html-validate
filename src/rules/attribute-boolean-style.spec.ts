@@ -273,6 +273,54 @@ describe("rule attribute-boolean-style", () => {
 			expect(report).toBeValid();
 		});
 
+		it("should not report error when value is attribute name with same mixed case", async () => {
+			expect.assertions(1);
+			/* not tagged as HTML as prettier would lowercase the attribute names */
+			const markup = `
+				<input REQUIRED="REQUIRED" />
+				<input reQuiRed="reQuiRed" />
+			`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should report error when value is attribute name in different case", async () => {
+			expect.assertions(2);
+			/* not tagged as HTML as prettier would lowercase the attribute names */
+			const markup = `
+				<input required="REQUIRED" />
+				<input required="reQuiRed" />
+				<input REQUIRED="required" />
+			`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "required" should be set to required="required" (attribute-boolean-style)
+				  1 |
+				> 2 | 				<input required="REQUIRED" />
+				    | 				       ^^^^^^^^
+				  3 | 				<input required="reQuiRed" />
+				  4 | 				<input REQUIRED="required" />
+				  5 |
+				Selector: input:nth-child(1)
+				error: Attribute "required" should be set to required="required" (attribute-boolean-style)
+				  1 |
+				  2 | 				<input required="REQUIRED" />
+				> 3 | 				<input required="reQuiRed" />
+				    | 				       ^^^^^^^^
+				  4 | 				<input REQUIRED="required" />
+				  5 |
+				Selector: input:nth-child(2)
+				error: Attribute "REQUIRED" should be set to REQUIRED="REQUIRED" (attribute-boolean-style)
+				  2 | 				<input required="REQUIRED" />
+				  3 | 				<input required="reQuiRed" />
+				> 4 | 				<input REQUIRED="required" />
+				    | 				       ^^^^^^^^
+				  5 |
+				Selector: input:nth-child(3)"
+			`);
+		});
+
 		it("should report error when attribute is dynamic", async () => {
 			expect.assertions(2);
 			const markup = /* HTML */ ` <input required="{{ dynamic }}" /> `;
@@ -324,6 +372,72 @@ describe("rule attribute-boolean-style", () => {
 				    |        ^^^^^^^^
 				  5 |
 				Selector: input:nth-child(4)"
+			`);
+		});
+	});
+
+	describe('configured with "name" and "ignoreCase"', () => {
+		beforeAll(() => {
+			htmlvalidate = new HtmlValidate({
+				root: true,
+				rules: { "attribute-boolean-style": ["error", { style: "name", ignoreCase: true }] },
+			});
+		});
+
+		it("should not report error when value is attribute name in any case", async () => {
+			expect.assertions(1);
+			/* not tagged as HTML as prettier would lowercase the attribute names */
+			const markup = `
+				<input required="required" />
+				<input required="REQUIRED" />
+				<input required="reQuiRed" />
+				<input REQUIRED="required" />
+				<input reQuiRed="reQuiRed" />
+			`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
+		it("should report error when value only matches attribute name with non-ASCII case folding", async () => {
+			expect.assertions(2);
+			/* KELVIN SIGN lowercases to "k" with toLowerCase() but is not an ASCII letter */
+			const kelvin = "\u{212A}";
+			const markup = /* HTML */ ` <input type="checkbox" checked="chec${kelvin}ed" /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "checked" should be set to checked="checked" (attribute-boolean-style)
+				> 1 |  <input type="checkbox" checked="chec\u{212A}ed" />
+				    |                         ^^^^^^^
+				Selector: input"
+			`);
+		});
+
+		it("should report error when value is omitted", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ ` <input required /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "required" should be set to required="required" (attribute-boolean-style)
+				> 1 |  <input required />
+				    |         ^^^^^^^^
+				Selector: input"
+			`);
+		});
+
+		it("should report error when attribute is dynamic", async () => {
+			expect.assertions(2);
+			const markup = /* HTML */ ` <input required="{{ dynamic }}" /> `;
+			const report = await htmlvalidate.validateString(markup, {
+				processAttribute,
+			});
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "required" should be set to required="required" (attribute-boolean-style)
+				> 1 |  <input required="{{ dynamic }}" />
+				    |         ^^^^^^^^
+				Selector: input"
 			`);
 		});
 	});
