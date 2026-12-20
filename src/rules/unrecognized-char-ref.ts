@@ -1,5 +1,5 @@
 import { type HtmlElement, Node } from "../dom";
-import entities from "../elements/entities.json";
+import entityTable from "../elements/entities.json";
 import { type AttributeEvent, type ElementReadyEvent } from "../event";
 import { type Location, sliceLocation } from "../location";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
@@ -31,6 +31,7 @@ const defaults: RuleOptions = {
 };
 
 const regexp = /&(?:[\da-z]+|#x?[\da-f]+)([^\da-z]|$)/gi;
+const entities = Object.keys(entityTable);
 const lowercaseEntities = entities.map((it) => it.toLowerCase());
 
 /* longest first so the longest matching prefix wins, same as browsers */
