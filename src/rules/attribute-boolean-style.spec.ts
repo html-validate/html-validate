@@ -273,6 +273,16 @@ describe("rule attribute-boolean-style", () => {
 			expect(report).toBeValid();
 		});
 
+		it("should not report error when value is attribute name with character references", async () => {
+			expect.assertions(1);
+			const markup = /* HTML */ `
+				<input required="&#114;equired" />
+				<input required="&#x72;&#x65;&#x71;&#x75;&#x69;&#x72;&#x65;&#x64;" />
+			`;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
+		});
+
 		it("should not report error when value is attribute name with same mixed case", async () => {
 			expect.assertions(1);
 			/* not tagged as HTML as prettier would lowercase the attribute names */
@@ -382,6 +392,13 @@ describe("rule attribute-boolean-style", () => {
 				root: true,
 				rules: { "attribute-boolean-style": ["error", { style: "name", ignoreCase: true }] },
 			});
+		});
+
+		it("should not report error when value is attribute name in any case with character references", async () => {
+			expect.assertions(1);
+			const markup = /* HTML */ ` <input required="&#82;EQUIRED" /> `;
+			const report = await htmlvalidate.validateString(markup);
+			expect(report).toBeValid();
 		});
 
 		it("should not report error when value is attribute name in any case", async () => {

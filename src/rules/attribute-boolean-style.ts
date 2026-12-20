@@ -4,6 +4,7 @@ import { type Location } from "../location";
 import { type MetaAttribute } from "../meta/element";
 import { type RuleDocumentation, type SchemaObject, Rule, ruleDocumentationUrl } from "../rule";
 import { asciiLowercase } from "../utils/ascii-lowercase";
+import { decodeCharacterReferences } from "../utils/decode-character-references";
 import { walk } from "../utils/walk";
 
 interface RuleOptions {
@@ -115,9 +116,11 @@ function parseStyle(style: string, ignoreCase: boolean): checkFunction {
 			/* attr.key is already lowercase */
 			if (ignoreCase) {
 				return (attr: Attribute) =>
-					typeof attr.value !== "string" || asciiLowercase(attr.value) !== attr.key;
+					typeof attr.value !== "string" ||
+					asciiLowercase(decodeCharacterReferences(attr.value)) !== attr.key;
 			}
-			return (attr: Attribute, key: string) => attr.value !== key;
+			return (attr: Attribute, key: string) =>
+				typeof attr.value !== "string" || decodeCharacterReferences(attr.value) !== key;
 		/* istanbul ignore next: covered by schema validation */
 		default:
 			throw new Error(`Invalid style "${style}" for "attribute-boolean-style" rule`);
