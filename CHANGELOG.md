@@ -1,5 +1,60 @@
 # html-validate changelog
 
+## 11.30.0 (2026-12-20)
+
+### Features
+
+- **html5:** report obsolete `<param>` element as deprecated ([fba0087](https://gitlab.com/html-validate/html-validate/commit/fba0087c0dbc124150ce31bb49dafbb1e555837b))
+- **html5:** report obsolete `<rb>` element as deprecated ([58c59c7](https://gitlab.com/html-validate/html-validate/commit/58c59c707717ae04064df7db25c668616523f36d))
+- **html5:** report obsolete `<rtc>` element as deprecated ([e900c64](https://gitlab.com/html-validate/html-validate/commit/e900c64b3d2681ecb7b4fcfc4bc697e6e359326a))
+- **rules:** `attribute-boolean-style` adds `ignoreCase` option ([86a7da5](https://gitlab.com/html-validate/html-validate/commit/86a7da528cad2baae5e912d239e53e1496edb6b1))
+
+### Bug Fixes
+
+- crash on unused directive when `no-unused-disable` is not configured ([8595e88](https://gitlab.com/html-validate/html-validate/commit/8595e88619874e6302bdab5539d7e94123d7eaef)), closes [#417](https://gitlab.com/html-validate/html-validate/issues/417)
+- **deps:** update dependency @html-validate/w3c-data to v1.20261213.0 ([561a52f](https://gitlab.com/html-validate/html-validate/commit/561a52fd5c4f051a5925686a0b7ba2a5b41dfa05))
+- **deps:** update dependency @html-validate/w3c-data to v1.20261220.0 ([967d0c8](https://gitlab.com/html-validate/html-validate/commit/967d0c8774b6de6ffe0328809f1ffe21ef2431fa))
+- **deps:** update dependency ignore to v7.0.18 ([93565d5](https://gitlab.com/html-validate/html-validate/commit/93565d5a23b08342e2ef94bba86f62f840fbc9e2))
+- **dom:** `!important` declarations take precedence when parsing inline style ([655eece](https://gitlab.com/html-validate/html-validate/commit/655eece47b3e8d30a05b91df295930bf32ed5ea1))
+- **dom:** handle semicolons inside strings and blocks when parsing inline style ([f8f2f75](https://gitlab.com/html-validate/html-validate/commit/f8f2f75487c3badd5ed962f2557ce61e434e9134))
+- **dom:** normalize property names and strip `!important` when parsing inline style ([fbd7897](https://gitlab.com/html-validate/html-validate/commit/fbd7897cc1c980e77ce8579e409d7186be55710e))
+- **dom:** strip comments when parsing inline style ([507e049](https://gitlab.com/html-validate/html-validate/commit/507e049f45067a6dae65eacfdcabe84e0a48a6df))
+- **html5:** `<listing>`, `<xmp>` and `<nextid>` were deprecated in HTML 2.0 ([4ad9e5b](https://gitlab.com/html-validate/html-validate/commit/4ad9e5b72520f2b8997ca36c3eb96afe82154845))
+- **html5:** `<strike>` was deprecated in HTML 4.01 ([efad469](https://gitlab.com/html-validate/html-validate/commit/efad469c061e66661a2e83339aef6b5102949983))
+- **html5:** add obsolete `<menuitem>` element ([da3521d](https://gitlab.com/html-validate/html-validate/commit/da3521d7b3ae23a0df32cfe02785929f9a810eeb))
+- **html5:** add replacement message for deprecated `<frame>` ([80f6a19](https://gitlab.com/html-validate/html-validate/commit/80f6a19bbbefb88a2994e04c20aeccad9daf35cc))
+- **html5:** add replacement message for deprecated `<frameset>` ([97612b7](https://gitlab.com/html-validate/html-validate/commit/97612b7ea9e82426cebcc20d22f015cf60591c28))
+- **html5:** add replacement message for deprecated `<xmp>` ([5158eea](https://gitlab.com/html-validate/html-validate/commit/5158eea14ff6c502821712cc65debd9297b2524d))
+- **html5:** do not implicitly close obsolete `<rtc>` by `<rp>` ([aad0d90](https://gitlab.com/html-validate/html-validate/commit/aad0d905f63f4db65c08177560e33cf069690d5c))
+- **html5:** implicitly close `<p>` by obsolete `<center>`, `<dir>`, `<listing>`, `<plaintext>`, `<xmp>` ([50d439d](https://gitlab.com/html-validate/html-validate/commit/50d439d977fd5aafd5d66b96f41b9f1a488bc00c))
+- **html5:** mark deprecated `<multicol>` as non-standard ([8ca18d7](https://gitlab.com/html-validate/html-validate/commit/8ca18d715a61a66ac698ee41673ad4b75185a772))
+- **html5:** mark obsolete `<basefont>` element as void ([11f89c1](https://gitlab.com/html-validate/html-validate/commit/11f89c13596539d30b31771fd429bfe6f64eabc5))
+- **html5:** mark obsolete `<bgsound>` element as void ([a4140b5](https://gitlab.com/html-validate/html-validate/commit/a4140b5853462a5139bf0017757a651b829fbb63))
+- **html5:** mark obsolete `<frame>` element as void ([00e2fd0](https://gitlab.com/html-validate/html-validate/commit/00e2fd0b2822bf13be3cc9990b3b6e29e336b558))
+- **html5:** name `<embed>` and `<object>` as replacement for deprecated `<applet>` ([77d178c](https://gitlab.com/html-validate/html-validate/commit/77d178c0c3fda4586b8b42038ac734303b162862))
+- **html5:** name `<form>` and `<input>` as replacement for deprecated `<isindex>` ([8b27da9](https://gitlab.com/html-validate/html-validate/commit/8b27da9a6743def668217ad9a8d5b053097527b5))
+- **html5:** name `<iframe>` as replacement for deprecated `<noframes>` ([b5c495b](https://gitlab.com/html-validate/html-validate/commit/b5c495b2124749a5ab0355c61cee308a4f8d6354))
+- **html5:** name `<object>` as replacement for deprecated `<noembed>` ([a4a808b](https://gitlab.com/html-validate/html-validate/commit/a4a808bf38b645092fcd1a8e87597fcdf0a2ea46))
+- **html5:** name `<pre>` and `<code>` as replacement for deprecated `<listing>` ([b162783](https://gitlab.com/html-validate/html-validate/commit/b162783aed843570f4ccc51dde20ff12f18ea5de))
+- **html5:** name `<ul>` as replacement for deprecated `<dir>` ([2d14d67](https://gitlab.com/html-validate/html-validate/commit/2d14d67d99bdc75642bd54024844fa26186b05ff))
+- **html5:** name `text/plain` MIME type as replacement for deprecated `<plaintext>` ([8abdfb6](https://gitlab.com/html-validate/html-validate/commit/8abdfb65ba83020d2c111207d03601dff1a81922))
+- **html5:** name GUIDs as replacement for deprecated `<nextid>` ([1e84bb4](https://gitlab.com/html-validate/html-validate/commit/1e84bb4fa8b70df3c97af5a3bb11cff0b6fe06d6))
+- **html5:** name replacements for deprecated `<keygen>` ([7cbd0ac](https://gitlab.com/html-validate/html-validate/commit/7cbd0ac7f179c9f41fa32e6f974af51c75192aff))
+- **html5:** suggest replacement for deprecated `<blink>` ([dd709cc](https://gitlab.com/html-validate/html-validate/commit/dd709cca45deecd94018e3a356e75d23a5756e8c))
+- **html5:** suggest replacement for deprecated `<marquee>` ([2ac5d82](https://gitlab.com/html-validate/html-validate/commit/2ac5d82caa3c3b4ca8635c264af6da3fffbb4c17))
+- **html5:** suggest semantic replacements for deprecated `<big>` ([bbf4c8c](https://gitlab.com/html-validate/html-validate/commit/bbf4c8ce9c5c6cb7587e6801e2eb7ac118f1934a))
+- **html5:** suggest spec replacements for deprecated `<tt>` ([cc3325d](https://gitlab.com/html-validate/html-validate/commit/cc3325d2a5d3fe5839fcef83f8e650d17ae29966))
+- **rules:** `attribute-allowed-values` decodes character references ([daf3b88](https://gitlab.com/html-validate/html-validate/commit/daf3b88c7d33d81c84fe6e55d69397dc6303a520)), closes [#422](https://gitlab.com/html-validate/html-validate/issues/422), references [#116](https://gitlab.com/html-validate/html-validate/issues/116)
+- **rules:** `attribute-allowed-values` matches boolean attributes case-insensitive ([fa09caf](https://gitlab.com/html-validate/html-validate/commit/fa09caf1f83fdcc47d2597eb5f80c52d8a874c4f))
+- **rules:** `attribute-allowed-values` matches enumerated values ASCII case-insensitive ([0b27a7d](https://gitlab.com/html-validate/html-validate/commit/0b27a7da7976e77d7ec8701248bd1b59bfacf68b)), references [#x212A](https://gitlab.com/html-validate/html-validate/issues/x212A)
+- **rules:** `attribute-boolean-style` decodes character references ([ac4fc10](https://gitlab.com/html-validate/html-validate/commit/ac4fc10baa0407919a537c089aa1e931a6ee5ecc)), references [#114](https://gitlab.com/html-validate/html-validate/issues/114)
+- **rules:** `no-inline-style` normalizes `allowedProperties` ([b956f0c](https://gitlab.com/html-validate/html-validate/commit/b956f0cb77e44c009d80b6738d92e2087808ac06))
+- **rules:** `wcag/h67` only applies to images with empty alt text ([5e0eaf1](https://gitlab.com/html-validate/html-validate/commit/5e0eaf16b8aa02b1976ca7520e21f53aa86fcd8d)), closes [#390](https://gitlab.com/html-validate/html-validate/issues/390)
+
+### Performance Improvements
+
+- cache id lookups ([d9a528f](https://gitlab.com/html-validate/html-validate/commit/d9a528fc224b971ca7507a8af4e26ba6ff11d500))
+
 ## 11.29.0 (2026-12-13)
 
 ### Features

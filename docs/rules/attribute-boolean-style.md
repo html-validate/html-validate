@@ -80,4 +80,4 @@ With `ignoreCase` enabled:
 
 ## Version history
 
-- %version% - `ignoreCase` option added and decode character references before matching the attribute name with the `name` style.
+- 11.30.0 - `ignoreCase` option added and decode character references before matching the attribute name with the `name` style.
