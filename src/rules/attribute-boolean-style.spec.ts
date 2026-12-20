@@ -1,5 +1,7 @@
 import { beforeAll, describe, expect, it } from "@jest/globals";
+import { type HtmlElement } from "../dom";
 import { HtmlValidate } from "../htmlvalidate";
+import { type Location } from "../location";
 import "html-validate/jest";
 import { processAttribute } from "../transform/mocks/attribute";
 
@@ -342,6 +344,32 @@ describe("rule attribute-boolean-style", () => {
 				"error: Attribute "required" should be set to required="required" (attribute-boolean-style)
 				> 1 |  <input required="{{ dynamic }}" />
 				    |         ^^^^^^^^
+				Selector: input"
+			`);
+		});
+
+		it("should handle attributes added by element transformation", async () => {
+			expect.assertions(2);
+			/* attributes added outside of the parser do not trigger the attr event */
+			const location: Location = {
+				filename: "inline",
+				offset: 2,
+				line: 1,
+				column: 3,
+				size: 5,
+			};
+			function processElement(node: HtmlElement): void {
+				node.setAttribute("required", "REQUIRED", location, location, null);
+			}
+			const markup = /* HTML */ ` <input /> `;
+			const report = await htmlvalidate.validateString(markup, {
+				processElement,
+			});
+			expect(report).toBeInvalid();
+			expect(report).toMatchInlineCodeframe(`
+				"error: Attribute "required" should be set to required="required" (attribute-boolean-style)
+				> 1 |  <input />
+				    |   ^^^^^
 				Selector: input"
 			`);
 		});
