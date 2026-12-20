@@ -279,6 +279,69 @@ describe("rule attribute-allowed-values", () => {
 		expect(report).toBeValid();
 	});
 
+	it("should not report error when attribute value with character references is valid", async () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<p dir="&#108;tr">Text</p>
+			<input type="&#116;ext" />
+			<button type="&#x62;utton">Button</button>
+			<mock-element named-regex="&#49;&#50;"></mock-element>
+			<input required="&#114;equired" />
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
+	});
+
+	it("should not report error when tokens with character references in list attribute are valid", async () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<a href="#" accesskey="&#115;">Search</a>
+			<a href="#" accesskey="&amp; &#x1F600;">Ampersand</a>
+			<mock-element whitespace-list="&#102;oo b&#97;r" comma-list="&#49;,2"></mock-element>
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
+	});
+
+	it("should report error when attribute value with character references is invalid", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <input type="&#116;ex" /> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "type" has invalid value "&#116;ex" (attribute-allowed-values)
+			> 1 |  <input type="&#116;ex" />
+			    |               ^^^^^^^^
+			Selector: input"
+		`);
+	});
+
+	it("should report location of invalid token with character references in list attribute", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <a href="#" accesskey="&#115; &#115;&#116;">Link</a> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "accesskey" has invalid value "&#115;&#116;" (attribute-allowed-values)
+			> 1 |  <a href="#" accesskey="&#115; &#115;&#116;">Link</a>
+			    |                                ^^^^^^^^^^^^
+			Selector: a"
+		`);
+	});
+
+	it("should not decode legacy character reference followed by alphanumeric character", async () => {
+		expect.assertions(2);
+		const markup = /* HTML */ ` <input type="&ampx" /> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "type" has invalid value "&ampx" (attribute-allowed-values)
+			> 1 |  <input type="&ampx" />
+			    |               ^^^^^
+			Selector: input"
+		`);
+	});
+
 	it("smoketest", async () => {
 		expect.assertions(1);
 		const report = await htmlvalidate.validateFile(

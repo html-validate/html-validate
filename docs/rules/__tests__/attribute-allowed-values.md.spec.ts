@@ -11,7 +11,9 @@ markup["correct"] = `<a href="page.html">...</a>
 
 <input type="text" />
 
-<link rel="stylesheet" href="style.css" blocking="render" />`;
+<link rel="stylesheet" href="style.css" blocking="render" />
+
+<a href="#" accesskey="&amp;">...</a>`;
 
 describe("docs/rules/attribute-allowed-values.md", () => {
 	it("inline validation: incorrect", async () => {

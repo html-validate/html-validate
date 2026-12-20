@@ -1,4 +1,5 @@
 import { type Attribute, type HtmlElement, DOMTokenList, DynamicValue, TokenList } from "../dom";
+import { decodeCharacterReferences } from "../utils/decode-character-references";
 import {
 	type CategoryOrTag,
 	type MetaAttribute,
@@ -208,7 +209,7 @@ export class Validator {
 		/* if boolean is set the value can be either null, empty string or the
 		 * attribute key (attribute-boolean-style regulates style) */
 		if (rule.boolean) {
-			return empty || value === attr.key;
+			return empty || decodeCharacterReferences(value) === attr.key;
 		}
 
 		/* if omit is set the value can be either null or empty string
@@ -259,7 +260,10 @@ export class Validator {
 	 * Test if a single value (or a single token of a list attribute) matches
 	 * the enumerated values of the attribute metadata.
 	 *
-	 * @param value - Value to test.
+	 * Character references are decoded before matching, e.g. `&#115;` is
+	 * matched as `s`.
+	 *
+	 * @param value - Value to test, as written in the source.
 	 * @param rule - Attribute metadata.
 	 * @returns `true` if the value is allowed.
 	 */
@@ -273,7 +277,8 @@ export class Validator {
 			return false;
 		}
 
-		const caseInsensitiveValue = value.toLowerCase();
+		const decoded = decodeCharacterReferences(value);
+		const caseInsensitiveValue = decoded.toLowerCase();
 
 		return rule.enum.some((entry: string | RegExp | MetaAttributeNamedRegex) => {
 			if (typeof entry === "string") {
@@ -282,11 +287,11 @@ export class Validator {
 			}
 			if (entry instanceof RegExp) {
 				/* bare RegExp (pre-expansion path, e.g. direct API usage) */
-				return entry.test(value);
+				return entry.test(decoded);
 			}
 			if (entry.pattern instanceof RegExp) {
 				/* named pattern with RegExp */
-				return entry.pattern.test(value);
+				return entry.pattern.test(decoded);
 			}
 			throw new TypeError("RegExp was not precompiled when it should have been");
 		});

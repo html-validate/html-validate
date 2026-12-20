@@ -31,6 +31,8 @@ The requirements comes from the [element metadata](/usage/elements.html):
 For list attributes (when `list` is set in the metadata) the value is split into tokens, either by whitespace or by the given delimiter, and each token must match one of the allowed values.
 Each invalid token is reported separately.
 
+Character references are decoded before the value (or each token) is matched, e.g. `type="&#116;ext"` is matched as `text`.
+
 ## Rule details
 
 Examples of **incorrect** code for this rule:
@@ -51,9 +53,12 @@ Examples of **correct** code for this rule:
 <input type="text" />
 
 <link rel="stylesheet" href="style.css" blocking="render" />
+
+<a href="#" accesskey="&amp;">...</a>
 ```
 
 ## Version history
 
+- %version% - Decode character references before matching attribute values.
 - 11.29.0 - Treat form feed as separator in space-separated list attributes.
 - 11.28.0 - Each invalid token in list attributes is reported separately.
