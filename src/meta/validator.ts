@@ -206,10 +206,11 @@ export class Validator {
 
 		const empty = value === null || value === "";
 
-		/* if boolean is set the value can be either null, empty string or the
-		 * attribute key (attribute-boolean-style regulates style) */
+		/* if boolean is set the value can be either null, empty string or an
+		 * ASCII case-insensitive match for the attribute key (already lowercase)
+		 * (attribute-boolean-style regulates style) */
 		if (rule.boolean) {
-			return empty || decodeCharacterReferences(value) === attr.key;
+			return empty || asciiLowercase(decodeCharacterReferences(value)) === attr.key;
 		}
 
 		/* if omit is set the value can be either null or empty string
@@ -375,6 +376,15 @@ export class Validator {
 				throw new Error(`Invalid content category "${category}"`);
 		}
 	}
+}
+
+/**
+ * Lowercase ASCII letters only, other characters are kept as-is.
+ *
+ * @see https://infra.spec.whatwg.org/#ascii-lowercase
+ */
+function asciiLowercase(value: string): string {
+	return value.replaceAll(/[A-Z]+/g, (match) => match.toLowerCase());
 }
 
 function validateKeys(rule: PermittedGroup): void {

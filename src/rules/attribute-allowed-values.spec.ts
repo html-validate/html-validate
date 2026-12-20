@@ -82,6 +82,32 @@ describe("rule attribute-allowed-values", () => {
 		`);
 	});
 
+	it("should not report error when boolean attribute value is an ASCII case-insensitive match for the attribute name", async () => {
+		expect.assertions(1);
+		const markup = /* HTML */ `
+			<input required="required" />
+			<input required="REQUIRED" />
+			<input required="ReQuIrEd" />
+		`;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeValid();
+	});
+
+	it("should report error when boolean attribute value only matches attribute name with non-ASCII case folding", async () => {
+		expect.assertions(2);
+		/* KELVIN SIGN lowercases to "k" with toLowerCase() but is not an ASCII letter */
+		const kelvin = "\u{212A}";
+		const markup = /* HTML */ ` <input type="checkbox" checked="chec${kelvin}ed" /> `;
+		const report = await htmlvalidate.validateString(markup);
+		expect(report).toBeInvalid();
+		expect(report).toMatchInlineCodeframe(`
+			"error: Attribute "checked" has invalid value "chec\u{212A}ed" (attribute-allowed-values)
+			> 1 |  <input type="checkbox" checked="chec\u{212A}ed" />
+			    |                                  ^^^^^^^
+			Selector: input"
+		`);
+	});
+
 	it("should report error when non-empty attribute is empty", async () => {
 		expect.assertions(2);
 		const markup = /* HTML */ ` <mock-element non-empty=""></mock-element> `;

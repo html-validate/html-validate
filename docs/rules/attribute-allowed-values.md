@@ -59,6 +59,6 @@ Examples of **correct** code for this rule:
 
 ## Version history
 
-- %version% - Decode character references before matching attribute values.
+- %version% - Decode character references before matching attribute values and match boolean attribute values ASCII case-insensitive.
 - 11.29.0 - Treat form feed as separator in space-separated list attributes.
 - 11.28.0 - Each invalid token in list attributes is reported separately.
