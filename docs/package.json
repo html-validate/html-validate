@@ -20,7 +20,7 @@
     "jsdom": "31.3.0",
     "marked": "15.0.12",
     "memfs": "4.80.1",
-    "nunjucks": "3.2.4",
+    "nunjucks": "3.2.5",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "sass": "2.3.0",
