@@ -1,4 +1,4 @@
-import { type Attribute, type HtmlElement } from "../dom";
+import { type Attribute } from "../dom";
 import { type AttributeEvent, type DOMReadyEvent } from "../event";
 import { type Location } from "../location";
 import { type MetaAttribute } from "../meta/element";
@@ -64,7 +64,7 @@ export default class AttributeBooleanStyle extends Rule<void, RuleOptions> {
 
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const doc = event.document;
-			walk.depthFirst(doc, (node: HtmlElement) => {
+			walk.depthFirst(doc, (node) => {
 				const meta = node.meta;
 
 				/* ignore rule if element has no meta or meta does not specify attribute

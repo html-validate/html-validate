@@ -2,6 +2,11 @@
 import { describe, expect, it } from "@jest/globals";
 import { regexpEscape } from "./regexp-escape";
 
+const BYTE_ORDER_MARK = "\u{FEFF}";
+const LINE_SEPARATOR = "\u{2028}";
+const PARAGRAPH_SEPARATOR = "\u{2029}";
+const HIGH_SURROGATE = "\u{D800}";
+
 it("should return empty string unchanged", () => {
 	expect.assertions(1);
 	expect(regexpEscape("")).toBe("");
@@ -94,25 +99,25 @@ describe("whitespace", () => {
 
 	it("should unicode-escape BOM (U+FEFF)", () => {
 		expect.assertions(1);
-		expect(regexpEscape("\u{FEFF}")).toBe("\\ufeff");
+		expect(regexpEscape(BYTE_ORDER_MARK)).toBe("\\ufeff");
 	});
 });
 
 describe("line terminators", () => {
 	it("should unicode-escape line separator (U+2028)", () => {
 		expect.assertions(1);
-		expect(regexpEscape("\u{2028}")).toBe("\\u2028");
+		expect(regexpEscape(LINE_SEPARATOR)).toBe("\\u2028");
 	});
 
 	it("should unicode-escape paragraph separator (U+2029)", () => {
 		expect.assertions(1);
-		expect(regexpEscape("\u{2029}")).toBe("\\u2029");
+		expect(regexpEscape(PARAGRAPH_SEPARATOR)).toBe("\\u2029");
 	});
 });
 
 describe("surrogate characters", () => {
 	it("should unicode-escape a surrogate character", () => {
 		expect.assertions(1);
-		expect(regexpEscape("\u{D800}")).toBe("\\ud800");
+		expect(regexpEscape(HIGH_SURROGATE)).toBe("\\ud800");
 	});
 });

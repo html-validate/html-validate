@@ -1,6 +1,13 @@
 import { DynamicValue } from "../dynamic-value";
 import { type CSSStyleDeclaration } from "./css-style-declaration";
 
+const BACKSPACE = "\u{8}";
+const LINE_TABULATION = "\u{B}";
+const SHIFT_OUT = "\u{E}";
+const UNIT_SEPARATOR = "\u{1F}";
+const DELETE = "\u{7F}";
+const REPLACEMENT_CHARACTER = "\u{FFFD}";
+
 interface Declaration {
 	property: string;
 	value: string;
@@ -82,7 +89,12 @@ function isNewline(ch: string): boolean {
  * U+0008, U+000B, U+000E to U+001F or U+007F).
  */
 function isNonPrintable(ch: string): boolean {
-	return ch <= "\u{8}" || ch === "\u{B}" || (ch >= "\u{E}" && ch <= "\u{1F}") || ch === "\u{7F}";
+	return (
+		ch <= BACKSPACE ||
+		ch === LINE_TABULATION ||
+		(ch >= SHIFT_OUT && ch <= UNIT_SEPARATOR) ||
+		ch === DELETE
+	);
 }
 
 /**
@@ -200,7 +212,7 @@ function decodeEscape(escape: string): string {
 	const codePoint = Number.parseInt(match[1], 16);
 	const isSurrogate = codePoint >= 0xd800 && codePoint <= 0xdfff;
 	if (codePoint === 0 || codePoint > 0x10ffff || isSurrogate) {
-		return "\u{FFFD}";
+		return REPLACEMENT_CHARACTER;
 	}
 	return String.fromCodePoint(codePoint);
 }

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "@jest/globals";
+import { type ConfigData } from "../config";
 import { staticResolver } from "../config/resolver";
-import { type Source } from "../context";
 import { type Plugin } from "../plugin";
 import { type Transformer, TRANSFORMER_API } from "../transform";
 import { FlatCompat } from "./flat-compat";
 
 function createTransformer(): Transformer {
-	const transformer: Transformer = function transform(source: Source) {
+	const transformer: Transformer = function transform(source) {
 		return source;
 	};
 	transformer.api = TRANSFORMER_API.VERSION;
@@ -187,7 +187,7 @@ describe("FlatCompat", () => {
 
 		it("should throw a schema validation error for invalid configuration", async () => {
 			expect.assertions(1);
-			const invalid = { rules: { "no-self-closing": "invalid-severity" } } as never;
+			const invalid = { rules: { "no-self-closing": "invalid-severity" } } as unknown as ConfigData;
 			const compat = new FlatCompat([]);
 			await expect(compat.config(invalid)).rejects.toThrow();
 		});

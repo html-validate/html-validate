@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { type HtmlValidate, type Report, type Result, Reporter } from "../..";
+import { type HtmlValidate, type Report, Reporter } from "../..";
 import { type Autofix, getBoundSourceText } from "../../autofix";
 import { type PerformanceResult } from "../../performance";
 import { styleText } from "../../utils/style-text.nodejs";
@@ -111,7 +111,7 @@ function formatPerformanceResult(result: PerformanceResult): string {
 }
 
 function renameStdin(report: Report, filename: string): void {
-	const stdin = report.results.find((cur: Result) => cur.filePath === "/dev/stdin");
+	const stdin = report.results.find((cur) => cur.filePath === "/dev/stdin");
 	if (stdin) {
 		stdin.filePath = filename;
 	}

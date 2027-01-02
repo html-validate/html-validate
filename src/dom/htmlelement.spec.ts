@@ -119,7 +119,7 @@ describe("HtmlElement", () => {
 		it("should set metadata", () => {
 			expect.assertions(1);
 			const [startToken, endToken] = createTokens("foo"); // <foo>
-			const foo: MetaData = mockEntry();
+			const foo = mockEntry();
 			const table = new MetaTable();
 			table.loadFromObject({ foo });
 			const node = HtmlElement.fromTokens(startToken, endToken, null, table, { aria });
@@ -129,7 +129,7 @@ describe("HtmlElement", () => {
 		it("should set closed for omitted end tag", () => {
 			expect.assertions(1);
 			const [startToken, endToken] = createTokens("foo"); // <foo>
-			const foo: MetaData = mockEntry({ void: true });
+			const foo = mockEntry({ void: true });
 			const table = new MetaTable();
 			table.loadFromObject({ foo });
 			const node = HtmlElement.fromTokens(startToken, endToken, null, table, { aria });
@@ -146,8 +146,8 @@ describe("HtmlElement", () => {
 		it("should append namespace if given", () => {
 			expect.assertions(3);
 			const [startToken, endToken] = createTokens("title"); // <title>
-			const title: MetaData = mockEntry();
-			const svgTitle: MetaData = mockEntry();
+			const title = mockEntry();
+			const svgTitle = mockEntry();
 			const table = new MetaTable();
 			table.loadFromObject({ title, "svg:title": svgTitle });
 			const node = HtmlElement.fromTokens(startToken, endToken, null, table, {
@@ -855,7 +855,7 @@ describe("HtmlElement", () => {
 		it("should support universal selector", () => {
 			expect.assertions(2);
 			/* eslint-disable-next-line unicorn/prefer-query-selector -- testcases to ensure getElementsByTagName() works correctly */
-			const tagNames = document.getElementsByTagName("*").map((cur: HtmlElement) => cur.tagName);
+			const tagNames = document.getElementsByTagName("*").map((cur) => cur.tagName);
 			expect(tagNames).toHaveLength(6);
 			expect(tagNames).toEqual(["div", "ul", "li", "li", "p", "span"]);
 		});
@@ -1343,9 +1343,7 @@ describe("HtmlElement", () => {
 		it("should handle multiple selectors", () => {
 			expect.assertions(4);
 			const el = document.querySelectorAll(".bar, li");
-			el.sort(
-				(a: HtmlElement, b: HtmlElement) => a.unique - b.unique,
-			); /* selector may give results in any order */
+			el.sort((a, b) => a.unique - b.unique); /* selector may give results in any order */
 			expect(el).toHaveLength(3);
 			expect(el[0].tagName).toBe("li");
 			expect(el[1].tagName).toBe("li");
@@ -1385,7 +1383,7 @@ describe("HtmlElement", () => {
 			const a = HtmlElement.createElement("a", location, { parent: root, aria });
 			const b = HtmlElement.createElement("b", location, { parent: root, aria });
 			const c = HtmlElement.createElement("c", location, { parent: b, aria });
-			const result = root.someChildren((node: HtmlElement) => node.tagName === c.tagName);
+			const result = root.someChildren((node) => node.tagName === c.tagName);
 			expect(result).toBeTruthy();
 		});
 
@@ -1409,7 +1407,7 @@ describe("HtmlElement", () => {
 			/* eslint-disable-next-line @typescript-eslint/no-unused-vars -- for consistency */
 			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			const order: string[] = [];
-			root.someChildren((node: HtmlElement) => {
+			root.someChildren((node) => {
 				order.push(node.tagName);
 				return node.tagName === a.tagName;
 			});
@@ -1438,7 +1436,7 @@ describe("HtmlElement", () => {
 			const b = HtmlElement.createElement("b", location, { parent: root, aria });
 			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			/* eslint-enable @typescript-eslint/no-unused-vars */
-			const result = root.everyChildren((node: HtmlElement) => node.tagName !== b.tagName);
+			const result = root.everyChildren((node) => node.tagName !== b.tagName);
 			expect(result).toBeFalsy();
 		});
 	});
@@ -1452,7 +1450,7 @@ describe("HtmlElement", () => {
 			const b = HtmlElement.createElement("b", location, { parent: root, aria });
 			const c = HtmlElement.createElement("c", location, { parent: b, aria });
 			/* eslint-enable @typescript-eslint/no-unused-vars */
-			const result = root.find((node: HtmlElement) => node.tagName === b.tagName);
+			const result = root.find((node) => node.tagName === b.tagName);
 			expect(result?.tagName).toBe(b.tagName);
 		});
 	});

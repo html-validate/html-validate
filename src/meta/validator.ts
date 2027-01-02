@@ -4,7 +4,6 @@ import { decodeCharacterReferences } from "../utils/decode-character-references"
 import {
 	type CategoryOrTag,
 	type MetaAttribute,
-	type MetaAttributeNamedRegex,
 	type Permitted,
 	type PermittedEntry,
 	type PermittedGroup,
@@ -58,7 +57,7 @@ export class Validator {
 		if (!rules) {
 			return true;
 		}
-		let valid: boolean = true;
+		let valid = true;
 		for (const rule of rules) {
 			/** @todo handle complex rules and not just plain arrays (but as of now
 			 * there is no use-case for it) */
@@ -124,9 +123,7 @@ export class Validator {
 				 * - disallowed elements
 				 * - elements where the order doesn't matter
 				 * In both of these cases no error should be reported. */
-				const orderSpecified = rules.some((cur: string) =>
-					this.validatePermittedCategory(node, cur, true),
-				);
+				const orderSpecified = rules.some((cur) => this.validatePermittedCategory(node, cur, true));
 				if (orderSpecified) {
 					/* eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- technical debt, should never happen */
 					cb(node, prev!);
@@ -282,7 +279,7 @@ export class Validator {
 		const decoded = decodeCharacterReferences(value);
 		const caseInsensitiveValue = asciiLowercase(decoded);
 
-		return rule.enum.some((entry: string | RegExp | MetaAttributeNamedRegex) => {
+		return rule.enum.some((entry) => {
 			if (typeof entry === "string") {
 				/* strings matched ASCII case-insensitive */
 				return caseInsensitiveValue === asciiLowercase(entry);

@@ -730,9 +730,7 @@ export class Parser {
 		/* get callback to process attributes, default is to just return attribute
 		 * data right away but a transformer may override it to allow aliasing
 		 * attributes, e.g ng-attr-foo or v-bind:foo */
-		let processAttribute: ProcessAttributeCallback = (
-			attr: AttributeData,
-		): Iterable<AttributeData> => [attr];
+		let processAttribute: ProcessAttributeCallback = (attr): Iterable<AttributeData> => [attr];
 		if (source.hooks?.processAttribute) {
 			processAttribute = source.hooks.processAttribute;
 		}
@@ -866,7 +864,7 @@ export class Parser {
 		this.trigger("directive", {
 			action,
 			data,
-			comment: comment || "",
+			comment,
 			location,
 			actionLocation,
 			optionsLocation,

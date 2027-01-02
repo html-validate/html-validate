@@ -34,7 +34,10 @@ export interface CLIOptions {
 	rules?: string | string[];
 }
 
-async function getBaseConfig(preset?: string, filename?: string): Promise<ConfigData> {
+async function getBaseConfig(
+	preset: string = "recommended",
+	filename?: string,
+): Promise<ConfigData> {
 	if (filename) {
 		const configData = await resolver.resolveConfig(path.resolve(filename), { cache: false });
 		if (!configData) {
@@ -42,7 +45,7 @@ async function getBaseConfig(preset?: string, filename?: string): Promise<Config
 		}
 		return configData;
 	}
-	return defaultConfig(preset ?? "recommended");
+	return defaultConfig(preset);
 }
 
 /**
@@ -60,7 +63,7 @@ export class CLI {
 	 * Can be used to create tooling with similar properties to bundled CLI
 	 * script.
 	 */
-	public constructor(options?: CLIOptions) {
+	public constructor(options?: CLIOptions | null) {
 		this.options = options ?? {};
 		this.config = null;
 		this.loader = null;

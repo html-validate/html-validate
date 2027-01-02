@@ -1,4 +1,3 @@
-import { type HtmlElement } from "../dom";
 import { type DOMReadyEvent } from "../event";
 import { Validator } from "../meta";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
@@ -15,7 +14,7 @@ export default class ElementPermittedOccurrences extends Rule {
 	public setup(): void {
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const doc = event.document;
-			walk.depthFirst(doc, (node: HtmlElement) => {
+			walk.depthFirst(doc, (node) => {
 				if (!node.meta) {
 					return;
 				}
@@ -27,16 +26,12 @@ export default class ElementPermittedOccurrences extends Rule {
 				/* istanbul ignore next: MetaTable resolves callbacks before DOM ready */
 				const resolved = typeof rules === "function" ? rules(node._adapter) : rules;
 
-				Validator.validateOccurrences(
-					node.childElements,
-					resolved,
-					(child: HtmlElement, category: string) => {
-						this.report({
-							node: child,
-							message: `Element <${category}> can only appear once under ${node.annotatedName}`,
-						});
-					},
-				);
+				Validator.validateOccurrences(node.childElements, resolved, (child, category) => {
+					this.report({
+						node: child,
+						message: `Element <${category}> can only appear once under ${node.annotatedName}`,
+					});
+				});
 			});
 		});
 	}

@@ -48,7 +48,7 @@ function clone<T>(value: T): T {
  * @public
  */
 export class MetaTable {
-	private readonly elements: Record<string, MetaElement | undefined>;
+	private readonly elements: Record<string, MetaElement | undefined> = {};
 
 	private schema: SchemaObject;
 
@@ -56,7 +56,6 @@ export class MetaTable {
 	 * @internal
 	 */
 	public constructor() {
-		this.elements = {};
 		this.schema = clone(schema);
 	}
 

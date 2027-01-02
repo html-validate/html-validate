@@ -35,10 +35,10 @@ export async function transformSource(
 	resolvers: Resolver[],
 	config: ResolvedConfig,
 	source: Source,
-	filename?: string,
+	filename: string = source.filename,
 ): Promise<Source[]> {
 	const { cache } = config;
-	const transformer = config.findTransformer(filename ?? source.filename);
+	const transformer = config.findTransformer(filename);
 	if (!transformer) {
 		return [source];
 	}
@@ -89,10 +89,10 @@ export function transformSourceSync(
 	resolvers: Resolver[],
 	config: ResolvedConfig,
 	source: Source,
-	filename?: string,
+	filename: string = source.filename,
 ): Source[] {
 	const { cache } = config;
-	const transformer = config.findTransformer(filename ?? source.filename);
+	const transformer = config.findTransformer(filename);
 	if (!transformer) {
 		return [source];
 	}

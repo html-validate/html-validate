@@ -5,6 +5,8 @@ import { type Location } from "../location";
 import "html-validate/jest";
 import { processAttribute } from "../transform/mocks/attribute";
 
+const KELVIN_SIGN = "\u{212A}";
+
 describe("rule attribute-boolean-style", () => {
 	let htmlvalidate: HtmlValidate;
 
@@ -446,13 +448,12 @@ describe("rule attribute-boolean-style", () => {
 		it("should report error when value only matches attribute name with non-ASCII case folding", async () => {
 			expect.assertions(2);
 			/* KELVIN SIGN lowercases to "k" with toLowerCase() but is not an ASCII letter */
-			const kelvin = "\u{212A}";
-			const markup = /* HTML */ ` <input type="checkbox" checked="chec${kelvin}ed" /> `;
+			const markup = /* HTML */ ` <input type="checkbox" checked="chec${KELVIN_SIGN}ed" /> `;
 			const report = await htmlvalidate.validateString(markup);
 			expect(report).toBeInvalid();
 			expect(report).toMatchInlineCodeframe(`
 				"error: Attribute "checked" should be set to checked="checked" (attribute-boolean-style)
-				> 1 |  <input type="checkbox" checked="chec\u{212A}ed" />
+				> 1 |  <input type="checkbox" checked="chec${KELVIN_SIGN}ed" />
 				    |                         ^^^^^^^
 				Selector: input"
 			`);

@@ -232,7 +232,7 @@ async function run(): Promise<void> {
 	}
 
 	/* parse extensions (used when expanding directories) */
-	const extensions = argv.ext.split(",").map((cur: string) => {
+	const extensions = argv.ext.split(",").map((cur) => {
 		return cur.startsWith(".") ? cur.slice(1) : cur;
 	});
 

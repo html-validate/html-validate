@@ -1,5 +1,7 @@
 import entities from "../elements/entities.json";
 
+const REPLACEMENT_CHARACTER = "\u{FFFD}";
+
 const namedReferences: Partial<Record<string, string>> = entities;
 
 /* length of the longest named reference, excluding the leading "&" */
@@ -50,7 +52,7 @@ const alphanumeric = /^[\da-z]$/i;
 function decodeCodePoint(codePoint: number): string {
 	const isSurrogate = codePoint >= 0xd800 && codePoint <= 0xdfff;
 	if (codePoint === 0 || codePoint > 0x10ffff || isSurrogate) {
-		return "\u{FFFD}";
+		return REPLACEMENT_CHARACTER;
 	}
 	return String.fromCodePoint(c1Replacements[codePoint] ?? codePoint);
 }

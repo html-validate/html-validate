@@ -1,4 +1,3 @@
-import { type HtmlElement } from "../dom";
 import { type DOMReadyEvent } from "../event";
 import { type CategoryOrTag, Validator } from "../meta";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
@@ -25,7 +24,7 @@ export default class ElementRequiredContent extends Rule<RuleContext> {
 	public setup(): void {
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const doc = event.document;
-			walk.depthFirst(doc, (node: HtmlElement) => {
+			walk.depthFirst(doc, (node) => {
 				/* if element doesn't have metadata (unknown element) skip checking
 				 * required content */
 				if (!node.meta) {

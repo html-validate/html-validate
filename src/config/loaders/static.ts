@@ -65,7 +65,7 @@ export class StaticConfigLoader extends ConfigLoader {
 
 	public override getConfigFor(
 		_handle: string,
-		configOverride?: ConfigData,
+		configOverride?: ConfigData | null,
 	): ResolvedConfig | Promise<ResolvedConfig> {
 		const override = this.loadFromObject(configOverride ?? {});
 

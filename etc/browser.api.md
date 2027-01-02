@@ -549,7 +549,6 @@ export interface EventDump {
 
 // @public (undocumented)
 export class EventHandler {
-    constructor();
     on(event: string, callback: EventCallback): () => void;
     once(event: string, callback: EventCallback): () => void;
     // @internal
@@ -1300,8 +1299,6 @@ export { Report_2 as Report }
 
 // @public (undocumented)
 export class Reporter {
-    // @internal
-    constructor();
     // @internal (undocumented)
     add<ContextType>(options: {
         rule: {
@@ -1586,7 +1583,7 @@ export class StaticConfigLoader extends ConfigLoader {
     // (undocumented)
     flushCache(): void;
     // (undocumented)
-    getConfigFor(_handle: string, configOverride?: ConfigData): ResolvedConfig | Promise<ResolvedConfig>;
+    getConfigFor(_handle: string, configOverride?: ConfigData | null): ResolvedConfig | Promise<ResolvedConfig>;
     setConfig(config: ConfigData): void;
 }
 

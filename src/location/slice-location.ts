@@ -1,7 +1,8 @@
 import { type Location, type LocationRW } from "./location";
 
 function sliceSize(size: number, begin: number, end?: number): number {
-	if (typeof size !== "number") {
+	/* size might be missing when called from untyped code */
+	if (!Number.isFinite(size)) {
 		return size;
 	}
 	if (typeof end !== "number") {

@@ -5,6 +5,8 @@ import { type MetaDataTable } from "../meta";
 import { processAttribute } from "../transform/mocks/attribute";
 import { type RuleContext } from "./attribute-allowed-values";
 
+const KELVIN_SIGN = "\u{212A}";
+
 const metadata: MetaDataTable = {
 	"mock-element": {
 		attributes: {
@@ -99,13 +101,12 @@ describe("rule attribute-allowed-values", () => {
 	it("should report error when boolean attribute value only matches attribute name with non-ASCII case folding", async () => {
 		expect.assertions(2);
 		/* KELVIN SIGN lowercases to "k" with toLowerCase() but is not an ASCII letter */
-		const kelvin = "\u{212A}";
-		const markup = /* HTML */ ` <input type="checkbox" checked="chec${kelvin}ed" /> `;
+		const markup = /* HTML */ ` <input type="checkbox" checked="chec${KELVIN_SIGN}ed" /> `;
 		const report = await htmlvalidate.validateString(markup);
 		expect(report).toBeInvalid();
 		expect(report).toMatchInlineCodeframe(`
-			"error: Attribute "checked" has invalid value "chec\u{212A}ed" (attribute-allowed-values)
-			> 1 |  <input type="checkbox" checked="chec\u{212A}ed" />
+			"error: Attribute "checked" has invalid value "chec${KELVIN_SIGN}ed" (attribute-allowed-values)
+			> 1 |  <input type="checkbox" checked="chec${KELVIN_SIGN}ed" />
 			    |                                  ^^^^^^^
 			Selector: input"
 		`);
@@ -125,24 +126,23 @@ describe("rule attribute-allowed-values", () => {
 	it("should report error when enumerated value only matches with non-ASCII case folding", async () => {
 		expect.assertions(2);
 		/* KELVIN SIGN lowercases to "k" with toLowerCase() but is not an ASCII letter */
-		const kelvin = "\u{212A}";
 		const markup = /* HTML */ `
-			<input type="chec${kelvin}box" />
+			<input type="chec${KELVIN_SIGN}box" />
 			<input type="chec&#x212A;box" />
 		`;
 		const report = await htmlvalidate.validateString(markup);
 		expect(report).toBeInvalid();
 		expect(report).toMatchInlineCodeframe(`
-			"error: Attribute "type" has invalid value "chec\u{212A}box" (attribute-allowed-values)
+			"error: Attribute "type" has invalid value "chec${KELVIN_SIGN}box" (attribute-allowed-values)
 			  1 |
-			> 2 | 			<input type="chec\u{212A}box" />
+			> 2 | 			<input type="chec${KELVIN_SIGN}box" />
 			    | 			             ^^^^^^^^
 			  3 | 			<input type="chec&#x212A;box" />
 			  4 |
 			Selector: input:nth-child(1)
 			error: Attribute "type" has invalid value "chec&#x212A;box" (attribute-allowed-values)
 			  1 |
-			  2 | 			<input type="chec\u{212A}box" />
+			  2 | 			<input type="chec${KELVIN_SIGN}box" />
 			> 3 | 			<input type="chec&#x212A;box" />
 			    | 			             ^^^^^^^^^^^^^^^
 			  4 |

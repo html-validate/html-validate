@@ -159,6 +159,17 @@ describe("FileSystemConfigLoader", () => {
 			);
 		});
 
+		it("should handle null as override", async () => {
+			expect.assertions(1);
+			const loader = new FileSystemConfigLoader([], {
+				rules: {
+					a: "error",
+				},
+			});
+			const config = await loader.getConfigFor("my-file.html", null);
+			expect(config.getConfigData()).toEqual(expect.objectContaining({ rules: { a: "error" } }));
+		});
+
 		it("should merge global configuration with override if provided (sync)", async () => {
 			expect.assertions(1);
 			volume = Volume.fromJSON({});

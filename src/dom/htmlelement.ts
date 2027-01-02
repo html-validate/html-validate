@@ -124,7 +124,7 @@ export class HtmlElement extends DOMNode {
 		this.tagName = tagName ?? "#document";
 		this._parent = null;
 		this.attr = {};
-		this.metaElement = meta ?? null;
+		this.metaElement = meta;
 		this.closed = closed;
 		this.voidElement = meta ? Boolean(meta.void) : false;
 		this.depth = 0;

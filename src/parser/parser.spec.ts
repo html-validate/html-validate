@@ -22,6 +22,9 @@ import { dumpTree } from "../utils/dump-tree";
 import { type AttributeData } from "./attribute-data";
 import { Parser, canOmitEndTag } from "./parser";
 
+/* Byte-Order-Mark */
+const BOM = "\u{FEFF}";
+
 const codeframePrefix = "codeframe:";
 
 /* removes " around strings in snapshot */
@@ -2212,7 +2215,7 @@ describe("parser", () => {
 	describe("should parse", () => {
 		it("unicode bom", () => {
 			expect.assertions(2);
-			parser.parseHtml("\u{FEFF}<!DOCTYPE html>");
+			parser.parseHtml(`${BOM}<!DOCTYPE html>`);
 			expect(events.shift()).toEqual({
 				event: "doctype",
 				tag: "DOCTYPE",
@@ -2520,8 +2523,8 @@ describe("parser", () => {
 			expect.assertions(8);
 			const document = parser.parseHtml("<b>foo</b> <u>bar</ul>");
 			expect(document.childNodes).toHaveLength(3);
-			expect(document.childNodes[0]).toBeInstanceOf(HtmlElement); // eslint-disable-line unicorn/better-dom-traversing -- for consistency
-			expect(document.childNodes[0].textContent).toBe("foo"); // eslint-disable-line unicorn/better-dom-traversing -- for consistency
+			expect(document.childNodes[0]).toBeInstanceOf(HtmlElement);
+			expect(document.childNodes[0].textContent).toBe("foo");
 			expect(document.childNodes[1]).toBeInstanceOf(TextNode);
 			expect(document.childNodes[1].textContent).toBe(" ");
 			expect(document.childNodes[2]).toBeInstanceOf(HtmlElement);

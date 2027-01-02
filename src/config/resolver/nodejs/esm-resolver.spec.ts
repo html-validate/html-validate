@@ -9,6 +9,8 @@ import { esmResolver } from "./esm-resolver";
 import * as ImportFunctionModule from "./import-function";
 import { type ImportError } from "./internal-import";
 
+const NULL = "\u{0}";
+
 let mockModules: Record<string, unknown>;
 const mockResolve = jest.spyOn(ResolveModule, "importResolve");
 const mockImport = ImportFunctionModule.importFunction as jest.Mock<(id: string) => unknown>; // mocked in jest.setup.cjs
@@ -33,13 +35,13 @@ beforeEach(() => {
 	mockModules = {};
 	mockResolve.mockReset().mockImplementation((name: string) => {
 		if (Object.hasOwn(mockModules, name)) {
-			return new URL(`file:///\u{0}${name}`);
+			return new URL(`file:///${NULL}${name}`);
 		}
 		moduleNotFound(name);
 	});
-	mockImport.mockReset().mockImplementation((name: string) => {
+	mockImport.mockReset().mockImplementation((name) => {
 		name = fileURLToPath(name);
-		if (name.startsWith("/\u{0}")) {
+		if (name.startsWith(`/${NULL}`)) {
 			name = name.slice(2);
 		}
 		if (Object.hasOwn(mockModules, name)) {

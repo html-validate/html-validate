@@ -66,7 +66,7 @@ it("should compute correct line, column and offset when using transformed source
 	/* create a mock transformer which will create a new source for each line */
 	function transformer(source: Source): Source[] {
 		const lines = source.data.split("\n");
-		return lines.filter(Boolean).map((line: string, index: number): Source => {
+		return lines.filter(Boolean).map((line, index): Source => {
 			/* all lines have the same length */
 			const offset = (line.length + 1) * index;
 			return {
@@ -323,7 +323,7 @@ describe("configuration smoketest", () => {
 
 	const files = fs.globSync("test-files/config/**/*.html").map((it) => it.replaceAll("\\", "/"));
 
-	it.each(files)("%s", async (filename: string) => {
+	it.each(files)("%s", async (filename) => {
 		expect.assertions(2);
 		const loader = new FileSystemConfigLoader();
 		const htmlvalidate = new HtmlValidate(loader);
@@ -338,7 +338,7 @@ describe("configuration smoketest", () => {
 		.globSync("test-files/flat-config/**/*.html")
 		.map((it) => it.replaceAll("\\", "/"));
 
-	it.each(flatFiles)("%s", async (filename: string) => {
+	it.each(flatFiles)("%s", async (filename) => {
 		expect.assertions(1);
 		const loader = FlatConfigLoader.fromDirectory(path.dirname(path.resolve(filename)))!;
 		const htmlvalidate = new HtmlValidate(loader);

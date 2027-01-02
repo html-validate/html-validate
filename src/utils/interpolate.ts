@@ -8,7 +8,7 @@ function format(value: unknown, quote: boolean = false): string {
 	}
 
 	if (typeof value === "number") {
-		return value.toString();
+		return String(value);
 	}
 
 	if (typeof value === "string") {

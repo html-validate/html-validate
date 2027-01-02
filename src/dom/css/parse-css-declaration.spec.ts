@@ -2,6 +2,10 @@ import { expect, it } from "@jest/globals";
 import { DynamicValue } from "../dynamic-value";
 import { parseCssDeclaration } from "./parse-css-declaration";
 
+const KELVIN_SIGN = "\u{212A}";
+const NO_BREAK_SPACE = "\u{A0}";
+const START_OF_HEADING = "\u{1}";
+
 it("should parse declaration", () => {
 	expect.assertions(1);
 	const decl = parseCssDeclaration("color: red");
@@ -95,20 +99,20 @@ it("should decode escapes in property names", () => {
 		"--Foo": "1",
 		"--Bar": "2",
 		"--Baz": "3",
-		"\u{212A}": "4",
+		[KELVIN_SIGN]: "4",
 	});
 });
 
 it("should only trim CSS whitespace", () => {
 	expect.assertions(1);
 	const decl = parseCssDeclaration(
-		"\tcolor\t:\nred\f;\r--a\u{A0}: 1; --b: \u{A0}b\u{A0}; --c: c !\u{A0}important",
+		`\tcolor\t:\nred\f;\r--a${NO_BREAK_SPACE}: 1; --b: ${NO_BREAK_SPACE}b${NO_BREAK_SPACE}; --c: c !${NO_BREAK_SPACE}important`,
 	);
 	expect(decl).toEqual({
 		color: "red",
-		"--a\u{A0}": "1",
-		"--b": "\u{A0}b\u{A0}",
-		"--c": "c !\u{A0}important",
+		[`--a${NO_BREAK_SPACE}`]: "1",
+		"--b": `${NO_BREAK_SPACE}b${NO_BREAK_SPACE}`,
+		"--c": `c !${NO_BREAK_SPACE}important`,
 	});
 });
 
@@ -303,7 +307,13 @@ it("should ignore declaration with bad url", () => {
 		display: "none",
 	});
 	expect(parseCssDeclaration('display: none; display: url(a"b)')).toEqual({ display: "none" });
-	for (const bad of ["url(a'b)", "url(a(b)", "url(a b)", "url(a\\\nb)", "url(a\u{1}b)"]) {
+	for (const bad of [
+		"url(a'b)",
+		"url(a(b)",
+		"url(a b)",
+		"url(a\\\nb)",
+		`url(a${START_OF_HEADING}b)`,
+	]) {
 		expect(parseCssDeclaration(`--x: a; --x: ${bad}`)).toEqual({ "--x": "a" });
 	}
 });
@@ -454,9 +464,9 @@ it("should lowercase property names", () => {
 it("should only lowercase ASCII letters in property names", () => {
 	expect.assertions(1);
 	/* U+212A KELVIN SIGN lowercases to ASCII "k" with Unicode case mapping */
-	const decl = parseCssDeclaration("\u{212A}olor: red");
+	const decl = parseCssDeclaration(`${KELVIN_SIGN}olor: red`);
 	expect(decl).toEqual({
-		"\u{212A}olor": "red",
+		[`${KELVIN_SIGN}olor`]: "red",
 	});
 });
 
