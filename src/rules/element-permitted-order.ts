@@ -1,4 +1,3 @@
-import { type HtmlElement } from "../dom";
 import { type DOMReadyEvent } from "../event";
 import { Validator } from "../meta";
 import { type RuleDocumentation, Rule, ruleDocumentationUrl } from "../rule";
@@ -15,7 +14,7 @@ export default class ElementPermittedOrder extends Rule {
 	public setup(): void {
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const doc = event.document;
-			walk.depthFirst(doc, (node: HtmlElement) => {
+			walk.depthFirst(doc, (node) => {
 				if (!node.meta) {
 					return;
 				}
@@ -25,17 +24,13 @@ export default class ElementPermittedOrder extends Rule {
 					return;
 				}
 
-				Validator.validateOrder(
-					node.childElements,
-					rules,
-					(child: HtmlElement, prev: HtmlElement) => {
-						this.report({
-							node: child,
-							message: `Element <${child.tagName}> must be used before <${prev.tagName}> in this context`,
-							related: [{ kind: "element", node: prev }],
-						});
-					},
-				);
+				Validator.validateOrder(node.childElements, rules, (child, prev) => {
+					this.report({
+						node: child,
+						message: `Element <${child.tagName}> must be used before <${prev.tagName}> in this context`,
+						related: [{ kind: "element", node: prev }],
+					});
+				});
 			});
 		});
 	}

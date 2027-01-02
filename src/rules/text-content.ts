@@ -95,7 +95,7 @@ function haveAccessibleText(node: HtmlElement): boolean {
 		return true;
 	}
 
-	return node.childElements.some((child: HtmlElement) => {
+	return node.childElements.some((child) => {
 		return haveAccessibleText(child);
 	});
 }

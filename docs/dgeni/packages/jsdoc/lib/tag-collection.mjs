@@ -2,13 +2,13 @@
  * A collection of tags that can be looked up by their tagDefinition.
  */
 class TagCollection {
-	constructor(tags) {
-		this.tags = [];
-		this.tagsByName = new Map();
-		this.badTags = [];
-		this.description = "";
-		/* eslint-disable-next-line unicorn/no-unreadable-for-of-expression -- technical debt */
-		for (const tag of tags || []) {
+	tags = [];
+	tagsByName = new Map();
+	badTags = [];
+	description = "";
+
+	constructor(tags = []) {
+		for (const tag of tags) {
 			this.addTag(tag);
 		}
 	}

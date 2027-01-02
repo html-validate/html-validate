@@ -4,6 +4,9 @@ import "../jest-internal";
 import { Lexer } from "./lexer";
 import { TokenType } from "./token";
 
+/* Byte-Order-Mark */
+const BOM = "\u{FEFF}";
+
 function inlineSource(source: string, { line = 1, column = 1 } = {}): Source {
 	return {
 		data: source,
@@ -157,7 +160,7 @@ describe("lexer", () => {
 	describe("should tokenize", () => {
 		it("unicode bom", () => {
 			expect.assertions(6);
-			const token = lexer.tokenize(inlineSource("\u{FEFF}<!DOCTYPE html>"));
+			const token = lexer.tokenize(inlineSource(`${BOM}<!DOCTYPE html>`));
 			expect(token.next()).toBeToken({ type: TokenType.UNICODE_BOM });
 			expect(token.next()).toBeToken({ type: TokenType.DOCTYPE_OPEN });
 			expect(token.next()).toBeToken({ type: TokenType.DOCTYPE_VALUE });
@@ -399,7 +402,7 @@ describe("lexer", () => {
 			/* while some of these characters are technically illegal the lexer
 			 * shouldn't choke on them, instead there are rules such as
 			 * no-raw-characters that yields useful errors */
-			it.each(Array.from("?/&=`"))("with '%s' character", (char: string) => {
+			it.each(Array.from("?/&=`"))("with '%s' character", (char) => {
 				expect.assertions(7);
 				const token = lexer.tokenize(inlineSource(`<a href=${char}>`));
 				expect(token.next()).toBeToken({ type: TokenType.TAG_OPEN });

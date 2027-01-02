@@ -165,7 +165,7 @@ export function classifyNodeText(node: HtmlElement, options?: TextClassification
 
 // @public (undocumented)
 export class CLI {
-    constructor(options?: CLIOptions);
+    constructor(options?: CLIOptions | null);
     clearCache(): Promise<void>;
     expandFiles(patterns: string[], options?: ExpandOptions): Promise<string[]>;
     // @internal (undocumented)
@@ -601,7 +601,6 @@ export interface EventDump {
 
 // @public (undocumented)
 export class EventHandler {
-    constructor();
     on(event: string, callback: EventCallback): () => void;
     once(event: string, callback: EventCallback): () => void;
     // @internal
@@ -636,7 +635,7 @@ export class FileSystemConfigLoader extends ConfigLoader {
     fromFilename(filename: string): Config | Promise<Config | null> | null;
     // @internal
     fromFilenameAsync(filename: string): Promise<Config | null>;
-    getConfigFor(filename: string, configOverride?: ConfigData): ResolvedConfig | Promise<ResolvedConfig>;
+    getConfigFor(filename: string, configOverride?: ConfigData | null): ResolvedConfig | Promise<ResolvedConfig>;
     // @internal
     _getInternalCache(): Map<string, Config | null>;
 }
@@ -1414,8 +1413,6 @@ export { Report_2 as Report }
 
 // @public (undocumented)
 export class Reporter {
-    // @internal
-    constructor();
     // @internal (undocumented)
     add<ContextType>(options: {
         rule: {
@@ -1700,7 +1697,7 @@ export class StaticConfigLoader extends ConfigLoader {
     // (undocumented)
     flushCache(): void;
     // (undocumented)
-    getConfigFor(_handle: string, configOverride?: ConfigData): ResolvedConfig | Promise<ResolvedConfig>;
+    getConfigFor(_handle: string, configOverride?: ConfigData | null): ResolvedConfig | Promise<ResolvedConfig>;
     setConfig(config: ConfigData): void;
 }
 

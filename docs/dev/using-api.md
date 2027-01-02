@@ -218,7 +218,7 @@ export class MyCustomLoader extends ConfigLoader {
     configOverride?: ConfigData,
   ): Promise<ResolvedConfig> {
     /* return config for given handle (e.g. filename passed to validateFile) */
-    const override = await this.loadFromObject(configOverride || {});
+    const override = await this.loadFromObject({ ...configOverride });
     const globalConfig = await this.getGlobalConfig();
     const merged = await globalConfig.merge(this.resolvers, override);
     return merged.resolve();

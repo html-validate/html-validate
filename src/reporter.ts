@@ -120,14 +120,7 @@ export class Reporter {
 	/**
 	 * @internal
 	 */
-	protected result: Record<string, DeferredMessage[]>;
-
-	/**
-	 * @internal
-	 */
-	public constructor() {
-		this.result = {};
-	}
+	protected result: Record<string, DeferredMessage[]> = {};
 
 	/**
 	 * Merge two or more reports into a single one.
@@ -171,7 +164,7 @@ export class Reporter {
 				}
 			}
 		}
-		const results: Result[] = Object.values(merged).map((result: Result) => {
+		const results: Result[] = Object.values(merged).map((result) => {
 			/* recalculate error- and warning-count */
 			result.errorCount = countErrors(result.messages);
 			result.warningCount = countWarnings(result.messages);
@@ -261,7 +254,7 @@ export class Reporter {
 			valid: this.isValid(),
 			/* eslint-disable-next-line unicorn/prefer-object-iterable-methods -- technical debt */
 			results: Object.keys(this.result).map((filePath) => {
-				const source = (sources ?? []).find((source: Source) => filePath === source.filename);
+				const source = (sources ?? []).find((source) => filePath === source.filename);
 				const text = source ? (source.originalData ?? source.data) : "";
 				const messages = this.result[filePath]
 					.map((message) => freeze(message, text))

@@ -136,7 +136,7 @@ export class FileSystemConfigLoader extends ConfigLoader {
 	 */
 	public override getConfigFor(
 		filename: string,
-		configOverride?: ConfigData,
+		configOverride?: ConfigData | null,
 	): ResolvedConfig | Promise<ResolvedConfig> {
 		const normalizedFilename = normalizeFilename(filename);
 		const override = this.loadFromObject(configOverride ?? {});

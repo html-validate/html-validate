@@ -136,7 +136,7 @@ describe("MetaTable", () => {
 		expect.assertions(1);
 		const table = new MetaTable();
 		const data = { foo: {} };
-		/* eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unnecessary-type-assertion -- technical debt, addEntry should be public but internal */
+		/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- technical debt, addEntry should be public but internal */
 		jest.spyOn(table as unknown as any, "addEntry").mockImplementation(() => {
 			throw new Error("Mock error");
 		});
@@ -149,7 +149,7 @@ describe("MetaTable", () => {
 		expect.assertions(1);
 		const table = new MetaTable();
 		const data = { foo: {} };
-		/* eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unnecessary-type-assertion -- technical debt, addEntry should be public but internal */
+		/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- technical debt, addEntry should be public but internal */
 		jest.spyOn(table as unknown as any, "addEntry").mockImplementation(() => {
 			throw new Error("Mock error");
 		});

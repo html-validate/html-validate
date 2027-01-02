@@ -1,5 +1,5 @@
 import { type AriaModule, type AriaRole, type NormalizedRole } from "@html-validate/w3c-data/aria";
-import Ajv, { type ErrorObject, type SchemaObject, type ValidateFunction } from "ajv";
+import Ajv, { type SchemaObject, type ValidateFunction } from "ajv";
 import ajvSchemaDraft from "ajv/lib/refs/json-schema-draft-06.json";
 import { type AriaVersion, type ConfigData, type ResolvedConfig } from "./config";
 import { Severity } from "./config/severity";
@@ -587,7 +587,7 @@ export abstract class Rule<ContextType = void, OptionsType = void> {
 
 		/* istanbul ignore next: it is always set when validation fails */
 		const errors = isValid.errors ?? [];
-		const mapped = errors.map((error: ErrorObject) => {
+		const mapped = errors.map((error) => {
 			error.instancePath = `${jsonPath}${error.instancePath}`;
 			return error;
 		});

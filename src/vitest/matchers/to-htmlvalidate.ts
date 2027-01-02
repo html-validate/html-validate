@@ -105,7 +105,7 @@ function toHTMLValidateImpl(
 	expect: VitestExpect,
 	actual: string,
 	expectedError?: Partial<Message>,
-	userConfig?: ConfigData,
+	userConfig?: ConfigData | null,
 	filename?: string,
 ): SyncExpectationResult {
 	const defaultConfig = {

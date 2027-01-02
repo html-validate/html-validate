@@ -67,9 +67,9 @@ const ReferrerPolicy = [
 ];
 
 function isInsideLandmark(node: HtmlElementLike): boolean {
-	/* § 4: https://www.w3.org/TR/html-aria/#docconformance */
-	/* § 3.4.42: https://w3c.github.io/html-aam/#el-footer */
-	/* § 3.4.48: https://w3c.github.io/html-aam/#el-header */
+	/* § 4: https://www.w3.org/TR/html-aria/#docconformance
+	 * § 3.4.42: https://w3c.github.io/html-aam/#el-footer
+	 * § 3.4.48: https://w3c.github.io/html-aam/#el-header */
 	const selectors = [
 		"article",
 		"aside",
@@ -2737,8 +2737,8 @@ export default {
 			return node.hasAttribute("label") && node.hasAttribute("value") ? "none" : "default";
 		},
 		permittedContent(node) {
-			/* "If the element has a label attribute and a value attribute: Nothing."" */
-			/* "If the element has a label attribute but no value attribute: Text." */
+			/* "If the element has a label attribute and a value attribute: Nothing."
+			 * "If the element has a label attribute but no value attribute: Text." */
 			if (node.hasAttribute("label")) {
 				return [];
 			}

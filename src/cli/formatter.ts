@@ -65,7 +65,7 @@ export function getFormatter(formatters: string): (report: Report) => string {
 	});
 	return (report: Report) => {
 		return fn
-			.map((formatter: WrappedFormatter) => formatter(report.results))
+			.map((formatter) => formatter(report.results))
 			.filter(Boolean)
 			.join("\n");
 	};

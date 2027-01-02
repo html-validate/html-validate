@@ -2,6 +2,8 @@ import type * as util from "node:util";
 import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { getColorMode, setColorMode, styleText } from "./style-text.nodejs";
 
+const ESCAPE = "\u{1B}";
+
 jest.mock("node:util", (): typeof util => {
 	const actual = jest.requireActual<typeof util>("node:util");
 	return {
@@ -60,7 +62,9 @@ describe(`"always"`, () => {
 	it("should color output", () => {
 		expect.assertions(1);
 		setColorMode("always");
-		expect(styleText(["red", "bold"], "foo")).toBe("\u{1B}[31m\u{1B}[1mfoo\u{1B}[22m\u{1B}[39m");
+		expect(styleText(["red", "bold"], "foo")).toBe(
+			`${ESCAPE}[31m${ESCAPE}[1mfoo${ESCAPE}[22m${ESCAPE}[39m`,
+		);
 	});
 });
 

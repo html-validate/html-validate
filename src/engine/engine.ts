@@ -145,7 +145,7 @@ export class Engine<T extends Parser = Parser> {
 			});
 
 			/* setup parse error handling for non-fatal errors */
-			parser.on("parse:error", (_: string, event) => {
+			parser.on("parse:error", (_, event) => {
 				this.reportError("parser-error", event.message, event.location);
 			});
 

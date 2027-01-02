@@ -109,7 +109,7 @@ export class ResolvedConfig {
 	 * @internal
 	 */
 	public findTransformer(filename: string): TransformerEntry | null {
-		const match = this.transformers.find((entry: TransformerEntry) => entry.pattern.test(filename));
+		const match = this.transformers.find((entry) => entry.pattern.test(filename));
 		return match ?? null;
 	}
 }

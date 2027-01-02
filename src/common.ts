@@ -23,7 +23,6 @@ export {
 	type TextEditRemove,
 	type TextEditReplace,
 	TextEditKind,
-	/* eslint-disable-next-line @typescript-eslint/no-deprecated -- re-exporting, not calling, the deprecated overload */
 	autofixCollectEdits,
 	createAutofix,
 	isAutofix,
@@ -151,7 +150,6 @@ export {
 	type IncludeExcludeOptions,
 	type TextClassificationOptions,
 	TextClassification,
-	/* eslint-disable-next-line @typescript-eslint/no-deprecated -- re-exporting, not calling, the deprecated overload */
 	ariaNaming,
 	classifyNodeText,
 	keywordPatternMatcher,

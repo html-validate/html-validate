@@ -68,7 +68,7 @@ export default class ElementPermittedContent extends Rule<RuleContext> {
 	public setup(): void {
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const doc = event.document;
-			walk.depthFirst(doc, (node: HtmlElement) => {
+			walk.depthFirst(doc, (node) => {
 				const parent = node.parent;
 
 				/* istanbul ignore next: satisfy TypeScript but will visitDepthFirst()
@@ -131,7 +131,7 @@ export default class ElementPermittedContent extends Rule<RuleContext> {
 		if (cur.meta?.transparent) {
 			const children = getTransparentChildren(cur, cur.meta.transparent);
 			return children
-				.map((child: HtmlElement) => {
+				.map((child) => {
 					return this.validatePermittedContentImpl(child, parent, rules);
 				})
 				.some(Boolean);
@@ -144,7 +144,7 @@ export default class ElementPermittedContent extends Rule<RuleContext> {
 		for (
 			let cur = parent;
 			cur && !cur.isRootElement() && !isNativeTemplate(cur);
-			cur = /* istanbul ignore next */ cur.parent ?? null
+			cur = cur.parent
 		) {
 			const meta = cur.meta;
 

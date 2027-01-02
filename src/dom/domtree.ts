@@ -69,7 +69,7 @@ export class DOMTree {
 	 */
 	public resolveMeta(table: MetaTable): void {
 		this._readyState = "complete";
-		walk.depthFirst(this, (node: HtmlElement) => {
+		walk.depthFirst(this, (node) => {
 			table.resolve(node);
 		});
 	}

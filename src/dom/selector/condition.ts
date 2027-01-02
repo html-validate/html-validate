@@ -1,4 +1,3 @@
-import { type Attribute } from "../attribute";
 import { type HtmlElement } from "../htmlelement";
 import { factory as pseudoClassFunction } from "../pseudoclass";
 import { type SelectorContext } from "./selector-context";
@@ -99,7 +98,7 @@ export function createAttributeCondition(attr: string): AttributeCondition {
 		value,
 		match(node) {
 			const attrs = node.getAttribute(key, true);
-			return attrs.some((cur: Attribute) => {
+			return attrs.some((cur) => {
 				switch (op) {
 					case undefined:
 						return true; /* attribute exists */

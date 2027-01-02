@@ -3,6 +3,8 @@ import { type Location } from "../location";
 import { DynamicValue } from "./dynamic-value";
 import { TokenList } from "./tokenlist";
 
+const NBSP = "\u{A0}";
+
 const location: Location = {
 	filename: "mock",
 	line: 1,
@@ -134,8 +136,11 @@ describe("TokenList", () => {
 
 		it("should only remove ASCII whitespace", () => {
 			expect.assertions(1);
-			const list = new TokenList("\u{A0}foo\u{A0}", location, { delimiter: ",", trim: true });
-			expect(Array.from(list)).toEqual(["\u{A0}foo\u{A0}"]);
+			const list = new TokenList(`${NBSP}foo${NBSP}`, location, {
+				delimiter: ",",
+				trim: true,
+			});
+			expect(Array.from(list)).toEqual([`${NBSP}foo${NBSP}`]);
 		});
 	});
 

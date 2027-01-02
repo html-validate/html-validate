@@ -3,6 +3,8 @@ import { HtmlValidate } from "../htmlvalidate";
 import "html-validate/jest";
 import { processAttribute } from "../transform/mocks/attribute";
 
+const NBSP = "\u{A0}";
+
 describe("rule no-inline-style", () => {
 	let htmlvalidate: HtmlValidate;
 
@@ -298,7 +300,7 @@ describe("rule no-inline-style", () => {
 				rules: {
 					"no-inline-style": [
 						"error",
-						{ allowedProperties: ["--Foo\u{A0}"], allowVariables: false },
+						{ allowedProperties: [`--Foo${NBSP}`], allowVariables: false },
 					],
 				},
 			});

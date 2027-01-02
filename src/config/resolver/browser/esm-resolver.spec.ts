@@ -3,6 +3,8 @@ import { type Source } from "../../../context";
 import { esmResolver } from "./esm-resolver";
 import * as ImportFunctionModule from "./import-function";
 
+const NULL = "\u{0}";
+
 let mockModules: Record<string, unknown>;
 const mockImport = jest.spyOn(ImportFunctionModule, "importFunction");
 const resolver = esmResolver();
@@ -23,7 +25,7 @@ function moduleNotFound(name: string): never {
 beforeEach(() => {
 	mockModules = {};
 	mockImport.mockReset().mockImplementation((name: string) => {
-		if (name.startsWith("/\u{0}")) {
+		if (name.startsWith(`/${NULL}`)) {
 			name = name.slice(2);
 		}
 		if (Object.hasOwn(mockModules, name)) {

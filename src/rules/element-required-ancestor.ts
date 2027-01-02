@@ -30,7 +30,7 @@ export default class ElementRequiredAncestor extends Rule<RuleContext> {
 	public setup(): void {
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const doc = event.document;
-			walk.depthFirst(doc, (node: HtmlElement) => {
+			walk.depthFirst(doc, (node) => {
 				const parent = node.parent;
 
 				/* istanbul ignore next: satisfy TypeScript but will visitDepthFirst()

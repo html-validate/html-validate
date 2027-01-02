@@ -10,13 +10,8 @@ export type EventCallback = (event: string, data: any) => void;
  * @public
  */
 export class EventHandler {
-	private listeners: Record<string, EventCallback[] | undefined>;
-	private tracker: PerformanceTracker | null;
-
-	public constructor() {
-		this.listeners = {};
-		this.tracker = null;
-	}
+	private listeners: Record<string, EventCallback[] | undefined> = {};
+	private tracker: PerformanceTracker | null = null;
 
 	/**
 	 * Add an event listener.

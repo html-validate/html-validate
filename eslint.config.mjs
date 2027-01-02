@@ -1,5 +1,5 @@
-/* This file is managed by @html-validate/eslint-config */
-/* Changes may be overwritten */
+/* This file is managed by @html-validate/eslint-config
+ * Changes may be overwritten */
 
 import defaultConfig from "@html-validate/eslint-config";
 import jestConfig from "@html-validate/eslint-config-jest";

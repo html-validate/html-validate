@@ -100,8 +100,8 @@ export class Lexer {
 		const context = new Context(source);
 
 		/* for sanity check */
-		let previousState: State = context.state;
-		let previousLength: number = context.string.length;
+		let previousState = context.state;
+		let previousLength = context.string.length;
 
 		while (context.string.length > 0) {
 			switch (context.state) {

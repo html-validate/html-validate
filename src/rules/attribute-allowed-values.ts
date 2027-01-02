@@ -75,7 +75,7 @@ export default class AttributeAllowedValues extends Rule<RuleContext> {
 	public setup(): void {
 		this.on("dom:ready", (event: DOMReadyEvent) => {
 			const doc = event.document;
-			walk.depthFirst(doc, (node: HtmlElement) => {
+			walk.depthFirst(doc, (node) => {
 				const meta = node.meta;
 
 				/* ignore rule if element has no meta or meta does not specify attribute

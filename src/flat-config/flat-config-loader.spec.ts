@@ -20,7 +20,7 @@ function serializeFlatConfig(config: FlatConfig): string {
 
 beforeEach(() => {
 	vol.reset();
-	mockLoadFlatConfigFile.mockReset().mockImplementation((filename: string) => {
+	mockLoadFlatConfigFile.mockReset().mockImplementation((filename) => {
 		const content = fs.readFileSync(filename);
 		const parsed = JSON.parse(content.toString()) as FlatConfig;
 		return Promise.resolve(parsed);
